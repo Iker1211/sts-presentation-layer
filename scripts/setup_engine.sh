@@ -18,10 +18,10 @@ fi
 
 echo "[setup_engine.sh] Checking out pinned upstream commit ${STS_COMMIT}..."
 git -C "${STS_DIR}" fetch origin
-git -C "${STS_DIR}" checkout "${STS_COMMIT}"
+git -C "${STS_DIR}" -c advice.detachedHead=false checkout "${STS_COMMIT}"
 
 echo "[setup_engine.sh] Initializing nlohmann/json submodule..."
-git -C "${STS_DIR}" submodule update --init json
+git -C "${STS_DIR}" submodule update --init --depth 1 json || git -C "${STS_DIR}" submodule update --init json
 
 STS_DIR="${STS_DIR}" "${REPO_ROOT}/engine/build.sh"
 echo "[setup_engine.sh] Done. Start viewer with: python3 server.py"

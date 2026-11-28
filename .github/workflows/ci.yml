@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    name: Build C++17 Bridge & Verify API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install C++17 compiler & Python test client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ python3-requests
+
+      - name: Compile-check Python scripts
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -m py_compile \
+            server.py \
+            qa/*.py \
+            tools/*.py \
+            scripts/*.py \
+            ironclad-cards-svg/scripts/*.py
+
+      - name: Verify deterministic 75-card SVG generation
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 ironclad-cards-svg/scripts/generate_cards.py
+          git diff --exit-code ironclad-cards-svg/
+
+      - name: Setup upstream sts_lightspeed & build trace runner
+        run: ./scripts/setup_engine.sh
+
+      - name: Run C++ trace & HTTP API verification suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 qa/verify_engine_api.py

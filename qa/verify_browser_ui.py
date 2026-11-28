@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Real-browser (headless Firefox via geckodriver) visual & interactive QA for sts-2d-viewer."""
+"""Real-browser (headless Firefox via geckodriver) visual & interactive QA for sts-presentation-layer."""
 import base64
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -13,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SERVER = os.path.join(ROOT, "server.py")
 QA_DIR = os.path.join(ROOT, "qa")
 os.makedirs(QA_DIR, exist_ok=True)
+GECKODRIVER = os.environ.get("GECKODRIVER") or shutil.which("geckodriver") or "/snap/bin/geckodriver"
 
 SERVER_PORT = 18767
 GD_PORT = 14445
@@ -248,7 +250,7 @@ def main():
         text=True,
     )
     gd = subprocess.Popen(
-        ["/snap/bin/geckodriver", "--port", str(GD_PORT)],
+        [GECKODRIVER, "--port", str(GD_PORT)],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )

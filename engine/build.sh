@@ -7,8 +7,6 @@ if [[ -n "${STS_DIR:-}" ]]; then
     STS_DIR="${STS_DIR}"
 elif [[ -d "${REPO_ROOT}/third_party/sts_lightspeed" ]]; then
     STS_DIR="${REPO_ROOT}/third_party/sts_lightspeed"
-elif [[ -d "${HOME}/SlayTheSpire-research/sts_lightspeed" ]]; then
-    STS_DIR="${HOME}/SlayTheSpire-research/sts_lightspeed"
 else
     echo "[build.sh] ERROR: sts_lightspeed not found. Run ./scripts/setup_engine.sh or set STS_DIR." >&2
     exit 1

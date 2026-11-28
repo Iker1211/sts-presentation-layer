@@ -1,7 +1,7 @@
 # Conversation Archive Index — `Slay the Spire 1` Presentation Layer
 
 - **Sanitized from**: 954 raw transcript events -> 288 curated dialogue/action records
-- **Sanitization applied**: Home paths, OS usernames, email addresses, API keys/tokens, and internal system prompts removed/redacted.
+- **Sanitization applied**: Home paths, OS usernames, session UUIDs, local `file://` URIs, email addresses, API keys/tokens, and internal system prompts removed/redacted.
 - **Companion files**:
   - [`HANDOFF.md`](../HANDOFF.md) — Current architectural state, verified QA commands, and next milestones.
   - [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) — End-to-end runtime and HD-2D compositor pipeline.
@@ -19,9 +19,9 @@
 6. **`step 90` (2026-11-26T22:17:17Z)**: Okay, because you have the headless Engine of this Game, recrearte the presentation layer of it in 2D, in a webpage. Make sure to recreate each individual game simulation in user time so it can be apreciated. When a Game...
 7. **`step 90` (2026-11-26T22:20:15Z)**: /swarm  Okay, because you have the headless Engine of this Game, recrearte the presentation layer of it in 2D, in a webpage. Make sure to recreate each individual game simulation in user time so it can be apreciated. Whe...
 8. **`step 119` (2026-11-27T05:04:55Z)**: test exhaustively this new thing and correct errors.
-9. **`step 255` (2026-11-27T09:00:10Z)**: now take the content and work of the converation 32492200-9ee2-442b-83f4-d6a2939d49a3 to create a presentation layer of that style. the user should be able to select between the "themes" of the game in the web.
+9. **`step 255` (2026-11-27T09:00:10Z)**: now take the content and work of the converation <CONV_ID> to create a presentation layer of that style. the user should be able to select between the "themes" of the game in the web.
 10. **`step 465` (2026-11-27T21:19:25Z)**: /world-building-3d and use the Summer Engine tools to enrich and improve the augmented 8-bit presentation. The result should be like a work of a plus ultra world dominance indie Game dev studio.  PD: that OST is pure woo...
-11. **`step 545` (2026-11-27T22:51:14Z)**: Bro WTF just happened. I think I forgot to specify Summer Engine MCP and Skills. Also, in this WSL2 I have a set of tools premade called 3d-heavy-lifting. Use it if it's worth it.
+11. **`step 545` (2026-11-27T22:51:14Z)**: Bro what just happened. I think I forgot to specify Summer Engine MCP and Skills. Also, in this WSL2 I have a set of tools premade called 3d-heavy-lifting. Use it if it's worth it.
 12. **`step 861` (2026-11-28T02:12:36Z)**: how can I export all the work, context and material (ALL) of a conversation to another conversation/project? same question but for entire cloud projects
 13. **`step 866` (2026-11-28T07:42:22Z)**: bro, just figure it out to add ALL ABOUT THIS in the antigravity cloud project universo 4. use my github account or something. you can present the repo as a "I put presentation layer to this "cite the headless project" o...
 

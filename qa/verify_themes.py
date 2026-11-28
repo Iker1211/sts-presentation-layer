@@ -3,6 +3,7 @@
 import base64
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SERVER = os.path.join(ROOT, "server.py")
 QA_DIR = os.path.join(ROOT, "qa")
 os.makedirs(QA_DIR, exist_ok=True)
+GECKODRIVER = os.environ.get("GECKODRIVER") or shutil.which("geckodriver") or "/snap/bin/geckodriver"
 
 SERVER_PORT = 18768
 GD_PORT = 14446
@@ -310,7 +312,7 @@ def main():
         stderr=subprocess.STDOUT,
     )
     gd = subprocess.Popen(
-        ["/snap/bin/geckodriver", "--port", str(GD_PORT)],
+        [GECKODRIVER, "--port", str(GD_PORT)],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )

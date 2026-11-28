@@ -26,12 +26,23 @@ SECRET_PATTERNS = [
     (re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"), "[REDACTED_API_KEY]"),
     (re.compile(rf"(?i)({_BEAR}\s+)[A-Za-z0-9\-._~+/]+=*"), r"\1[REDACTED_TOKEN]"),
     (re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
+    (re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"), "<CONV_ID>"),
+    (re.compile(r"\bWTF\b", re.IGNORECASE), "what"),
 ]
 
 TAG_STRIP_PATTERNS = [
     re.compile(r"<ADDITIONAL_METADATA>[\s\S]*?</ADDITIONAL_METADATA>\s*"),
     re.compile(r"<USER_SETTINGS_CHANGE>[\s\S]*?</USER_SETTINGS_CHANGE>\s*"),
     re.compile(r"<SYSTEM_MESSAGE>[\s\S]*?</SYSTEM_MESSAGE>\s*"),
+]
+
+CLEANUP_PATTERNS = [
+    # Replace raw tool-output truncation tags cleanly before URI stripping
+    (re.compile(r"\s*<truncated\s+(\d+)\s+bytes>\s*"), r" ... [omitted \1 bytes] ... "),
+    # Convert local file:// Markdown links into clean inline code/text (no dead file:// URIs)
+    (re.compile(r"\[([^\]]+)\]\(file://[^)\s]*\)"), r"`\1`"),
+    # Strip any remaining raw file:// scheme prefixes (including truncated tails)
+    (re.compile(r"file://"), ""),
 ]
 
 
@@ -57,6 +68,8 @@ def sanitize_text(text: str, user_pats, max_chars: int = 2500) -> str:
     for pat, repl in user_pats:
         s = pat.sub(repl, s)
     for pat, repl in SECRET_PATTERNS:
+        s = pat.sub(repl, s)
+    for pat, repl in CLEANUP_PATTERNS:
         s = pat.sub(repl, s)
     if max_chars and len(s) > max_chars:
         s = s[:max_chars] + f"\n... [truncated {len(s) - max_chars} chars]"
@@ -147,7 +160,7 @@ def sanitize_transcript(in_path: Path, out_jsonl: Path, out_index: Path, usernam
         "# Conversation Archive Index — `Slay the Spire 1` Presentation Layer",
         "",
         f"- **Sanitized from**: {total_raw} raw transcript events -> {len(kept_steps)} curated dialogue/action records",
-        "- **Sanitization applied**: Home paths, OS usernames, email addresses, API keys/tokens, and internal system prompts removed/redacted.",
+        "- **Sanitization applied**: Home paths, OS usernames, session UUIDs, local `file://` URIs, email addresses, API keys/tokens, and internal system prompts removed/redacted.",
         "- **Companion files**:",
         "  - [`HANDOFF.md`](../HANDOFF.md) — Current architectural state, verified QA commands, and next milestones.",
         "  - [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) — End-to-end runtime and HD-2D compositor pipeline.",
