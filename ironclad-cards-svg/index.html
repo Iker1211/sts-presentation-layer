@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ironclad SVG Card Collection (75 Cards)</title>
+  <style>
+    :root {
+      --bg: #12090a;
+      --panel: #1e1011;
+      --border: #4a2624;
+      --text: #f3e6da;
+      --muted: #b89a91;
+      --accent: #e86b3a;
+      --gold: #f5ca61;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #2c1012 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 28px 24px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 9, 10, 0.78);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: Georgia, serif;
+      font-size: 28px;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+    }
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+    input, select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    input { width: 240px; }
+    .count-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #2e1516;
+      border: 1px solid #6b312d;
+      color: #ffd7c2;
+    }
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 26px 22px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card-tile {
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card-tile:hover {
+      transform: translateY(-6px) scale(1.03);
+      filter: drop-shadow(0 12px 22px rgba(232, 95, 42, 0.35));
+    }
+    .card-tile img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 4, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #1c0f10;
+      border: 1px solid #6b3630;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 680px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .modal-box img { width: 100%; height: auto; }
+    .meta h2 { margin: 0 0 8px; font-family: Georgia, serif; color: var(--gold); }
+    .meta p { margin: 6px 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+    .meta code { background: #2c1718; padding: 2px 6px; border-radius: 4px; color: #ffcf96; }
+    .quirk {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #2e1b10;
+      border: 1px solid #8a5524;
+      color: #ffd599;
+      font-size: 12px;
+    }
+    .close-btn {
+      margin-top: 14px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #7d3c34;
+      background: #3d1816;
+      color: var(--text);
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .modal-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ironclad Complete SVG Collection</h1>
+    <p class="subtitle">All 75 Ironclad Cards mapped 1:1 to <code>sts_lightspeed</code> CardId enums</p>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search name, text, or enum..." />
+      <select id="rarity">
+        <option value="ALL">All Rarities</option>
+        <option value="Basic">Basic (3)</option>
+        <option value="Common">Common (20)</option>
+        <option value="Uncommon">Uncommon (36)</option>
+        <option value="Rare">Rare (16)</option>
+      </select>
+      <select id="type">
+        <option value="ALL">All Types</option>
+        <option value="Attack">Attack (32)</option>
+        <option value="Skill">Skill (29)</option>
+        <option value="Power">Power (14)</option>
+      </select>
+      <span class="count-pill" id="count">75 / 75 cards</span>
+    </div>
+  </header>
+  <main id="grid"></main>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <img id="modal-img" alt="" />
+      <div class="meta">
+        <h2 id="modal-title"></h2>
+        <p><strong>Enum ID:</strong> <code id="modal-enum"></code></p>
+        <p><strong>File:</strong> <code id="modal-file"></code></p>
+        <p><strong>Type / Rarity:</strong> <span id="modal-tr"></span></p>
+        <p><strong>Cost:</strong> <span id="modal-cost"></span> &nbsp;|&nbsp; <strong>Upgrade (+):</strong> <span id="modal-upg" style="color:#82e585"></span></p>
+        <p id="modal-desc"></p>
+        <div class="quirk" id="modal-quirk" style="display:none"></div>
+        <button class="close-btn" id="close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allCards = [];
+    const grid = document.getElementById('grid');
+    const searchEl = document.getElementById('search');
+    const rarityEl = document.getElementById('rarity');
+    const typeEl = document.getElementById('type');
+    const countEl = document.getElementById('count');
+    const modal = document.getElementById('modal');
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const r = rarityEl.value;
+      const t = typeEl.value;
+      const filtered = allCards.filter(c => {
+        if (r !== 'ALL' && c.rarity !== r) return false;
+        if (t !== 'ALL' && c.type !== t) return false;
+        if (q && !(c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q) || c.enum_id.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      countEl.textContent = `${filtered.length} / ${allCards.length} cards`;
+      grid.innerHTML = '';
+      for (const c of filtered) {
+        const div = document.createElement('div');
+        div.className = 'card-tile';
+        div.innerHTML = `<img src="${c.file}" alt="${c.name}" loading="lazy" />`;
+        div.addEventListener('click', () => openModal(c));
+        grid.appendChild(div);
+      }
+    }
+
+    function openModal(c) {
+      document.getElementById('modal-img').src = c.file;
+      document.getElementById('modal-title').textContent = `#${String(c.num).padStart(2, '0')} ${c.name}`;
+      document.getElementById('modal-enum').textContent = `CardId::${c.enum_id}`;
+      document.getElementById('modal-file').textContent = c.file;
+      document.getElementById('modal-tr').textContent = `${c.rarity} ${c.type}`;
+      document.getElementById('modal-cost').textContent = c.cost === c.upgraded_cost ? c.cost : `${c.cost} -> ${c.upgraded_cost}`;
+      document.getElementById('modal-upg').textContent = c.upgrade_note;
+      document.getElementById('modal-desc').textContent = c.description;
+      const qEl = document.getElementById('modal-quirk');
+      if (c.sim_quirk) {
+        qEl.textContent = `sts_lightspeed note: ${c.sim_quirk}`;
+        qEl.style.display = 'block';
+      } else {
+        qEl.style.display = 'none';
+      }
+      modal.classList.add('open');
+    }
+
+    document.getElementById('close-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    [searchEl, rarityEl, typeEl].forEach(el => el.addEventListener('input', render));
+
+    fetch('manifest.json').then(r => r.json()).then(data => {
+      allCards = data.cards;
+      render();
+    });
+  </script>
+</body>
+</html>

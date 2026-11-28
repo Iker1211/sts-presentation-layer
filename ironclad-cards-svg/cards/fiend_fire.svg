@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Fiend Fire - Ironclad Rare Attack">
+  <title>Fiend Fire (FIEND_FIRE)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_fiend_fire_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_fiend_fire_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_fiend_fire_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#8c2c23"/>
+      <stop offset="100%" stop-color="#40110e"/>
+    </linearGradient>
+    <linearGradient id="c_fiend_fire_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8be4a"/>
+      <stop offset="52%" stop-color="#b37714"/>
+      <stop offset="100%" stop-color="#633c06"/>
+    </linearGradient>
+    <linearGradient id="c_fiend_fire_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_fiend_fire_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_fiend_fire_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_fiend_fire_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_fiend_fire_artclip"><path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_fiend_fire_bg" cx="52%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#c43308"/>
+      <stop offset="48%" stop-color="#4d0b08"/>
+      <stop offset="100%" stop-color="#110305"/>
+    </radialGradient>
+    <radialGradient id="a_fiend_fire_ball" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="28%" stop-color="#ffea66"/>
+      <stop offset="62%" stop-color="#ff5e0a"/>
+      <stop offset="100%" stop-color="#9e0e06" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a_fiend_fire_torrent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#991008"/>
+      <stop offset="45%" stop-color="#ff4d0a"/>
+      <stop offset="85%" stop-color="#ffd24d"/>
+      <stop offset="100%" stop-color="#fff8cc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_fiend_fire_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_fiend_fire_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_fiend_fire_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_fiend_fire_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_fiend_fire_bg)"/>
+    <!-- Sweeping Dragon-Like Torrent of Hellfire -->
+    <path d="M 28 214 C 54 148 92 104 148 94 C 194 86 226 68 258 58 C 234 114 218 158 176 184 C 134 210 74 214 28 214 Z" fill="url(#a_fiend_fire_torrent)" opacity="0.82"/>
+    <circle cx="152" cy="134" r="66" fill="url(#a_fiend_fire_ball)"/>
+    <!-- Floating Cards Being Engulfed into the Fireball -->
+    <g>
+      <polygon points="44,82 68,74 78,104 54,112" fill="#2e1112" stroke="#ffaa33" stroke-width="1.5"/>
+      <path d="M 68 74 Q 82 78 78 104" fill="#ff5e0a" opacity="0.7"/>
+      <polygon points="222,74 246,84 236,114 212,104" fill="#2e1112" stroke="#ffaa33" stroke-width="1.5"/>
+      <path d="M 222 74 Q 210 88 212 104" fill="#ff5e0a" opacity="0.7"/>
+      <polygon points="46,160 72,154 78,184 52,190" fill="#290e10" stroke="#ff7314" stroke-width="1.4"/>
+      <polygon points="218,156 244,162 238,192 212,186" fill="#290e10" stroke="#ff7314" stroke-width="1.4"/>
+      <!-- Fiery Suction Trails From Cards -->
+      <path d="M 74 96 Q 102 108 124 120" fill="none" stroke="#ffe066" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 218 96 Q 194 110 176 122" fill="none" stroke="#ffe066" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 76 168 Q 104 156 126 148" fill="none" stroke="#ff8524" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 216 168 Q 192 156 174 148" fill="none" stroke="#ff8524" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- Burning Horned Fiend Skull Inside the Fireball -->
+    <path d="M 122 114 C 102 98 96 76 108 62 C 114 78 122 88 134 98 Z" fill="#ff6e14" stroke="#fff099" stroke-width="1.4"/>
+    <path d="M 182 114 C 202 98 208 76 196 62 C 190 78 182 88 170 98 Z" fill="#ff6e14" stroke="#fff099" stroke-width="1.4"/>
+    <path d="M 120 124 C 120 92 184 92 184 124 L 178 158 L 166 178 L 138 178 L 126 158 Z" fill="#ff3b05" stroke="#fff299" stroke-width="1.8"/>
+    <path d="M 128 124 C 128 102 176 102 176 124 L 170 154 L 152 168 L 134 154 Z" fill="#ffb824" opacity="0.88"/>
+    <!-- Fiend Blazing Eyes & Roaring Jaw -->
+    <polygon points="130,126 146,132 138,138 128,133" fill="#2b0405"/>
+    <polygon points="174,126 158,132 166,138 176,133" fill="#2b0405"/>
+    <circle cx="137" cy="132" r="3" fill="#ffffff"/>
+    <circle cx="167" cy="132" r="3" fill="#ffffff"/>
+    <polygon points="136,154 144,168 152,156 160,168 168,154 162,174 142,174" fill="#260305"/>
+    <!-- Swirling Hellfire Embers -->
+    <circle cx="96" cy="134" r="3" fill="#fff299"/>
+    <circle cx="208" cy="132" r="3" fill="#fff299"/>
+    <circle cx="152" cy="70" r="3.2" fill="#ffffff"/>
+    <circle cx="118" cy="196" r="2.6" fill="#ff8c24"/>
+    <circle cx="186" cy="194" r="2.6" fill="#ff8c24"/>
+  </g>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="#120708" stroke-width="6"/>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="url(#c_fiend_fire_frame)" stroke-width="3.2"/>
+    <path d="M 41 61 L 259 61 L 266 71 L 266 201 L 251 215 L 49 215 L 34 201 L 34 71 Z" fill="none" stroke="#ffd8c4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_fiend_fire_banner)" stroke="#ffe894" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Fiend Fire</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Fiend Fire</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_fiend_fire_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_fiend_fire_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">2</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">2</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_fiend_fire_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#d97a58" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#4d1512" stroke="#d97a58" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffd5c2" letter-spacing="1.8">ATTACK</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Exhaust</tspan> your hand. Deal <tspan fill="#ffffff" font-weight="700">7</tspan></text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">damage for each card</text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Exhausted</tspan>. <tspan fill="#f7ca65" font-weight="700">Exhaust</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#f5c547" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#fff6c7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#f6d16e" letter-spacing="1.1">RARE</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 10 dmg/card</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">67/75</text>
+</svg>

@@ -1,0 +1,67 @@
+Dual Non-Commercial License Notice
+================================================================================
+
+Copyright (c) 2026 Iker (@Iker1211). All commercial rights reserved.
+
+STRICTLY NO COMMERCIAL USE / NO MONETIZATION
+-------------------------------------------
+Nobody may use, copy, modify (where permitted), distribute, host as a paid or
+ad-supported service, sell, sublicense, or otherwise exploit the author's code
+or creative assets in this repository for any commercial advantage or monetary
+compensation without prior written commercial licensing from Iker (@Iker1211).
+
+This repository provides a custom 2D & HD-2D presentation layer, original SVG
+artwork, procedural pixel sprites, 3D diorama stages, tooling, and documentation
+built on top of the open-source headless simulator gamerpuppy/sts_lightspeed
+(see THIRD_PARTY_NOTICES.md).
+
+--------------------------------------------------------------------------------
+1. Original Source Code — PolyForm Noncommercial License 1.0.0
+--------------------------------------------------------------------------------
+Full license text: LICENSE-CODE.txt
+
+Applies to all original source code created by Iker (@Iker1211), including:
+- server.py
+- engine/sts_trace_runner.cpp & engine/build.sh
+- web/*.html, web/*.css, web/*.js
+- web/themes/*.js, web/themes/solarpunk.css
+- web/assets/*.js
+- tools/*.py, qa/*.py, scripts/*.sh, scripts/*.py
+- summer-3d-stage/scripts/*.gd
+- ironclad-cards-svg/scripts/*.py, ironclad-cards-svg/index.html
+
+You may inspect, study, compile, and run the source code for strictly
+non-commercial personal, educational, and research purposes in accordance with
+PolyForm Noncommercial License 1.0.0. Commercial use is expressly prohibited.
+
+--------------------------------------------------------------------------------
+2. Original Creative Assets & Artwork — CC BY-NC-ND 4.0
+--------------------------------------------------------------------------------
+Full license text: LICENSE-ASSETS.txt
+
+Applies to all original visual assets, artwork, layouts, and rendered media
+created by Iker (@Iker1211), including:
+- All 75 Ironclad SVG card illustrations (ironclad-cards-svg/cards/*.svg)
+- All 3D Summer Engine stages & D3D12 HD-2D renders (summer-3d-stage/,
+  web/assets/solarpunk/hd2d/)
+- Original vector/SVG assets, landscapes, pixel art sprites, and showcase
+  screenshots (web/assets/ironclad.svg, web/assets/solarpunk/landscapes/,
+  docs/screenshots/)
+
+Under CC BY-NC-ND 4.0:
+- Attribution required (credit Iker / @Iker1211).
+- NonCommercial: You may NOT use the material for commercial purposes.
+- NoDerivatives: If you remix, transform, or build upon the material, you may
+  NOT distribute the modified material.
+
+--------------------------------------------------------------------------------
+3. Third-Party Components & Trademark Notice
+--------------------------------------------------------------------------------
+Upstream open-source libraries, fonts, sound effects, and third-party audio
+tracks remain governed by their respective licenses and terms. See
+THIRD_PARTY_NOTICES.md for complete attributions and licenses.
+
+"Slay the Spire" is copyright and a trademark of Mega Crit Games, LLC. This
+project is an independent, unofficial, strictly non-commercial presentation and
+visualization layer for gamerpuppy/sts_lightspeed and is not affiliated with or
+endorsed by Mega Crit Games.

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Impervious - Ironclad Rare Skill">
+  <title>Impervious (IMPERVIOUS)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_impervious_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_impervious_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_impervious_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_impervious_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8be4a"/>
+      <stop offset="52%" stop-color="#b37714"/>
+      <stop offset="100%" stop-color="#633c06"/>
+    </linearGradient>
+    <linearGradient id="c_impervious_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_impervious_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_impervious_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_impervious_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_impervious_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_impervious_bg" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#4d3d29"/>
+      <stop offset="52%" stop-color="#1e2330"/>
+      <stop offset="100%" stop-color="#0a0c12"/>
+    </radialGradient>
+    <linearGradient id="a_impervious_shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6b768c"/>
+      <stop offset="48%" stop-color="#353b4a"/>
+      <stop offset="100%" stop-color="#171a24"/>
+    </linearGradient>
+    <linearGradient id="a_impervious_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6c7"/>
+      <stop offset="45%" stop-color="#e6b03c"/>
+      <stop offset="100%" stop-color="#784f10"/>
+    </linearGradient>
+    <radialGradient id="a_impervious_dome" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe899" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#e09a24" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1e2330" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_impervious_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_impervious_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_impervious_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_impervious_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_impervious_bg)"/>
+    <!-- Radiant Golden Aegis Energy Dome -->
+    <ellipse cx="150" cy="136" rx="94" ry="76" fill="url(#a_impervious_dome)"/>
+    <ellipse cx="150" cy="136" rx="84" ry="68" fill="none" stroke="#ffd866" stroke-opacity="0.38" stroke-width="2"/>
+    <!-- Colossal Ornate Golden-Iron Tower Shield -->
+    <path d="M 102 70 Q 150 56 198 70 L 204 150 Q 202 188 150 212 Q 98 188 96 150 Z" fill="url(#a_impervious_shield)" stroke="url(#a_impervious_gold)" stroke-width="4.2"/>
+    <!-- Inner Filigree Frame -->
+    <path d="M 112 80 Q 150 69 188 80 L 192 148 Q 190 178 150 198 Q 110 178 108 148 Z" fill="none" stroke="#f5cb62" stroke-opacity="0.72" stroke-width="1.6"/>
+    <!-- Structural Cross Straps & Sunburst Boss -->
+    <line x1="150" y1="68" x2="150" y2="202" stroke="url(#a_impervious_gold)" stroke-width="4"/>
+    <line x1="104" y1="130" x2="196" y2="130" stroke="url(#a_impervious_gold)" stroke-width="4"/>
+    <polygon points="150,104 160,122 178,130 160,138 150,156 140,138 122,130 140,122" fill="url(#a_impervious_gold)" stroke="#261808" stroke-width="1.3"/>
+    <circle cx="150" cy="130" r="10" fill="#fff7cc" stroke="#8f5d12" stroke-width="1.5"/>
+    <!-- Incoming Barrage of Fiery Bolts Deflected Off the Shield -->
+    <!-- Left Bolts Ricocheting -->
+    <line x1="34" y1="84" x2="96" y2="108" stroke="#ff4814" stroke-width="3" stroke-linecap="round"/>
+    <line x1="96" y1="108" x2="64" y2="66" stroke="#ffdf70" stroke-width="2" stroke-linecap="round"/>
+    <line x1="28" y1="146" x2="94" y2="140" stroke="#ff5e1a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="94" y1="140" x2="54" y2="178" stroke="#ffdf70" stroke-width="2" stroke-linecap="round"/>
+    <!-- Right Bolts Ricocheting -->
+    <line x1="266" y1="88" x2="204" y2="112" stroke="#ff4814" stroke-width="3" stroke-linecap="round"/>
+    <line x1="204" y1="112" x2="240" y2="68" stroke="#ffdf70" stroke-width="2" stroke-linecap="round"/>
+    <line x1="270" y1="158" x2="202" y2="148" stroke="#ff5e1a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="202" y1="148" x2="246" y2="188" stroke="#ffdf70" stroke-width="2" stroke-linecap="round"/>
+    <!-- Brilliant Deflection Spark Bursts -->
+    <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="96" cy="108" r="5" fill="#fff6b8" stroke="none"/>
+      <line x1="88" y1="108" x2="104" y2="108"/>
+      <line x1="96" y1="100" x2="96" y2="116"/>
+      <circle cx="94" cy="140" r="5.5" fill="#fff6b8" stroke="none"/>
+      <line x1="86" y1="140" x2="102" y2="140"/>
+      <line x1="94" y1="132" x2="94" y2="148"/>
+      <circle cx="204" cy="112" r="5" fill="#fff6b8" stroke="none"/>
+      <line x1="196" y1="112" x2="212" y2="112"/>
+      <line x1="204" y1="104" x2="204" y2="120"/>
+      <circle cx="202" cy="148" r="5.5" fill="#fff6b8" stroke="none"/>
+      <line x1="194" y1="148" x2="210" y2="148"/>
+      <line x1="202" y1="140" x2="202" y2="156"/>
+    </g>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_impervious_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_impervious_banner)" stroke="#ffe894" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Impervious</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Impervious</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_impervious_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_impervious_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">2</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">2</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_impervious_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="311.9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6">Gain <tspan fill="#ffffff" font-weight="700">30</tspan> <tspan fill="#f7ca65" font-weight="700">Block</tspan>. <tspan fill="#f7ca65" font-weight="700">Exhaust</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#f5c547" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#fff6c7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#f6d16e" letter-spacing="1.1">RARE</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 40 Block</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">69/75</text>
+</svg>

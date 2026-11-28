@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Feed - Ironclad Rare Attack">
+  <title>Feed (FEED)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_feed_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_feed_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_feed_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#8c2c23"/>
+      <stop offset="100%" stop-color="#40110e"/>
+    </linearGradient>
+    <linearGradient id="c_feed_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8be4a"/>
+      <stop offset="52%" stop-color="#b37714"/>
+      <stop offset="100%" stop-color="#633c06"/>
+    </linearGradient>
+    <linearGradient id="c_feed_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_feed_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_feed_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_feed_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_feed_artclip"><path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_feed_bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#8c0b1e"/>
+      <stop offset="46%" stop-color="#38050f"/>
+      <stop offset="100%" stop-color="#0a0205"/>
+    </radialGradient>
+    <radialGradient id="a_feed_gullet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d63"/>
+      <stop offset="42%" stop-color="#9e081c"/>
+      <stop offset="80%" stop-color="#290309"/>
+      <stop offset="100%" stop-color="#0d0104"/>
+    </radialGradient>
+    <linearGradient id="a_feed_fang" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e8"/>
+      <stop offset="68%" stop-color="#d6c5b3"/>
+      <stop offset="100%" stop-color="#8c2b33"/>
+    </linearGradient>
+    <linearGradient id="a_feed_fang_up" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fff8e8"/>
+      <stop offset="68%" stop-color="#d6c5b3"/>
+      <stop offset="100%" stop-color="#8c2b33"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_feed_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_feed_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_feed_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_feed_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_feed_bg)"/>
+    <!-- Cavernous Glowing Crimson Maw Interior -->
+    <ellipse cx="150" cy="137" rx="94" ry="62" fill="url(#a_feed_gullet)"/>
+    <ellipse cx="150" cy="137" rx="52" ry="32" fill="#170206" opacity="0.72"/>
+    <!-- Glowing Red Life-Force Wisps Drawn Inward -->
+    <path d="M 38 124 Q 84 116 144 134" fill="none" stroke="#ff5c72" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
+    <path d="M 262 124 Q 216 116 156 134" fill="none" stroke="#ff5c72" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
+    <path d="M 46 154 Q 94 156 146 139" fill="none" stroke="#ff9aa8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 254 154 Q 206 156 154 139" fill="none" stroke="#ff9aa8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="150" cy="137" r="14" fill="#ff3b52" opacity="0.65"/>
+    <circle cx="150" cy="137" r="6" fill="#ffd6dc"/>
+    <!-- Upper Monstrous Demonic Jaw & Gums -->
+    <path d="M 24 50 L 276 50 L 276 106 Q 232 82 150 80 Q 68 82 24 106 Z" fill="#1b050a" stroke="#780d1e" stroke-width="2"/>
+    <path d="M 42 96 Q 150 74 258 96 L 248 106 Q 150 86 52 106 Z" fill="#6e0b1a"/>
+    <!-- Upper Gleaming Fangs -->
+    <polygon points="62,98 76,124 88,94" fill="url(#a_feed_fang)" stroke="#240509" stroke-width="1.3"/>
+    <polygon points="94,90 112,134 124,88" fill="url(#a_feed_fang)" stroke="#240509" stroke-width="1.4"/>
+    <polygon points="128,87 139,114 148,86" fill="url(#a_feed_fang)" stroke="#240509" stroke-width="1.2"/>
+    <polygon points="152,86 161,114 172,87" fill="url(#a_feed_fang)" stroke="#240509" stroke-width="1.2"/>
+    <polygon points="176,88 188,134 206,90" fill="url(#a_feed_fang)" stroke="#240509" stroke-width="1.4"/>
+    <polygon points="212,94 224,124 238,98" fill="url(#a_feed_fang)" stroke="#240509" stroke-width="1.3"/>
+    <!-- Lower Monstrous Demonic Jaw & Gums -->
+    <path d="M 24 224 L 276 224 L 276 168 Q 232 192 150 194 Q 68 192 24 168 Z" fill="#1b050a" stroke="#780d1e" stroke-width="2"/>
+    <path d="M 42 178 Q 150 200 258 178 L 248 168 Q 150 188 52 168 Z" fill="#6e0b1a"/>
+    <!-- Lower Gleaming Fangs -->
+    <polygon points="64,176 78,150 90,180" fill="url(#a_feed_fang_up)" stroke="#240509" stroke-width="1.3"/>
+    <polygon points="98,184 114,144 128,186" fill="url(#a_feed_fang_up)" stroke="#240509" stroke-width="1.4"/>
+    <polygon points="134,187 150,154 166,187" fill="url(#a_feed_fang_up)" stroke="#240509" stroke-width="1.4"/>
+    <polygon points="172,186 186,144 202,184" fill="url(#a_feed_fang_up)" stroke="#240509" stroke-width="1.4"/>
+    <polygon points="210,180 222,150 236,176" fill="url(#a_feed_fang_up)" stroke="#240509" stroke-width="1.3"/>
+    <!-- Life-Force Essence Motes -->
+    <circle cx="88" cy="136" r="3.2" fill="#ff7a8c"/>
+    <circle cx="212" cy="136" r="3.2" fill="#ff7a8c"/>
+    <circle cx="126" cy="144" r="2.4" fill="#ffc2cc"/>
+    <circle cx="174" cy="130" r="2.4" fill="#ffc2cc"/>
+  </g>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="#120708" stroke-width="6"/>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="url(#c_feed_frame)" stroke-width="3.2"/>
+    <path d="M 41 61 L 259 61 L 266 71 L 266 201 L 251 215 L 49 215 L 34 201 L 34 71 Z" fill="none" stroke="#ffd8c4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_feed_banner)" stroke="#ffe894" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Feed</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Feed</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_feed_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_feed_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_feed_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#d97a58" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#4d1512" stroke="#d97a58" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffd5c2" letter-spacing="1.8">ATTACK</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Deal <tspan fill="#ffffff" font-weight="700">10</tspan> damage. If <tspan fill="#f7ca65" font-weight="700">Fatal</tspan>,</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">raise your Max HP by <tspan fill="#ffffff" font-weight="700">3</tspan>.</text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Exhaust</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#f5c547" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#fff6c7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#f6d16e" letter-spacing="1.1">RARE</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 12 dmg, +4 HP</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">63/75</text>
+</svg>

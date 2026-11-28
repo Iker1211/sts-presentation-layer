@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Infernal Blade - Ironclad Uncommon Skill">
+  <title>Infernal Blade (INFERNAL_BLADE)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_infernal_blade_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_infernal_blade_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_infernal_blade_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_infernal_blade_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57c1ec"/>
+      <stop offset="52%" stop-color="#267ba3"/>
+      <stop offset="100%" stop-color="#144864"/>
+    </linearGradient>
+    <linearGradient id="c_infernal_blade_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_infernal_blade_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_infernal_blade_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_infernal_blade_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_infernal_blade_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_infernal_blade_bg" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#5c1318"/>
+      <stop offset="50%" stop-color="#260817"/>
+      <stop offset="100%" stop-color="#0b030c"/>
+    </radialGradient>
+    <radialGradient id="a_infernal_blade_rift" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8c4"/>
+      <stop offset="32%" stop-color="#ff8c1a"/>
+      <stop offset="70%" stop-color="#c4190e"/>
+      <stop offset="100%" stop-color="#380612" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a_infernal_blade_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="30%" stop-color="#ff6a14"/>
+      <stop offset="68%" stop-color="#7a1212"/>
+      <stop offset="100%" stop-color="#21060a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_infernal_blade_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_infernal_blade_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_infernal_blade_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_infernal_blade_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_infernal_blade_bg)"/>
+    <!-- Summoning Rift Tear in Mid-Air -->
+    <ellipse cx="150" cy="136" rx="68" ry="62" fill="url(#a_infernal_blade_rift)"/>
+    <path d="M 150 56 Q 178 96 172 136 Q 178 178 150 218 Q 122 178 128 136 Q 122 96 150 56 Z" fill="#21040b" stroke="#ff7a1f" stroke-width="2"/>
+    <path d="M 150 66 Q 168 100 163 136 Q 168 172 150 208 Q 132 172 137 136 Q 132 100 150 66 Z" fill="#ff4d0a" opacity="0.55"/>
+    <!-- Orbiting Summoning Rune Arcs -->
+    <ellipse cx="150" cy="144" rx="82" ry="22" transform="rotate(-14 150 144)" fill="none" stroke="#ff9d2e" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="10 5"/>
+    <ellipse cx="150" cy="144" rx="64" ry="16" transform="rotate(14 150 144)" fill="none" stroke="#ff4824" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <!-- Roaring Hellfire Flame Plumes -->
+    <path d="M 134 156 Q 112 126 128 96 Q 136 114 142 98 Q 146 72 154 58 Q 162 82 164 102 Q 176 92 176 118 Q 180 142 164 158 Z" fill="#ff5500" opacity="0.72"/>
+    <path d="M 140 150 Q 128 124 142 102 Q 150 82 156 68 Q 164 96 168 122 Q 170 144 158 154 Z" fill="#ffbe33" opacity="0.82"/>
+    <!-- Jagged Demon-Forged Hellfire Sword -->
+    <path d="M 150 64 L 160 88 L 155 96 L 164 114 L 156 122 L 162 142 L 158 164 L 142 164 L 138 142 L 144 122 L 136 114 L 145 96 L 140 88 Z" fill="url(#a_infernal_blade_steel)" stroke="#290406" stroke-width="1.5"/>
+    <line x1="150" y1="74" x2="150" y2="160" stroke="#fff7c2" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Horned Demon Crossguard & Hilt -->
+    <path d="M 116 158 Q 134 166 150 162 Q 166 166 184 158 L 174 172 Q 150 174 126 172 Z" fill="#3b1316" stroke="#ff8526" stroke-width="1.4"/>
+    <rect x="145" y="170" width="10" height="28" rx="2" fill="#260b0f" stroke="#c9401a" stroke-width="1.2"/>
+    <polygon points="150,208 142,198 150,193 158,198" fill="#ff9e2b" stroke="#2b080a" stroke-width="1.2"/>
+    <circle cx="150" cy="166" r="4.5" fill="#fff099" stroke="#d92b0a" stroke-width="1.2"/>
+    <!-- Summoning Embers -->
+    <circle cx="96" cy="108" r="2.6" fill="#ffaa33"/>
+    <circle cx="206" cy="102" r="2.8" fill="#ffaa33"/>
+    <circle cx="110" cy="176" r="2.2" fill="#ff5522"/>
+    <circle cx="194" cy="174" r="2.4" fill="#ff5522"/>
+    <circle cx="122" cy="76" r="2" fill="#ffe680"/>
+    <circle cx="182" cy="78" r="2" fill="#ffe680"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_infernal_blade_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_infernal_blade_banner)" stroke="#8be0ff" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15.8" font-weight="700" fill="#1a0c0a" opacity="0.75">Infernal Blade</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15.8" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Infernal Blade</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_infernal_blade_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_infernal_blade_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_infernal_blade_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Add a random <tspan fill="#f7ca65" font-weight="700">Attack</tspan> into</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">your hand. It costs <tspan fill="#ffffff" font-weight="700">0</tspan> this</text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">turn. <tspan fill="#f7ca65" font-weight="700">Exhaust</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#4bc2f0" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#c9f2ff" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#7fd4f7" letter-spacing="1.1">UNCOMMON</text>
+
+  <text x="183" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ Cost 0</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">55/75</text>
+</svg>

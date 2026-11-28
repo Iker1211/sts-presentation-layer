@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "resolution": [
+    1280,
+    720
+  ],
+  "stages": {
+    "act1": {
+      "image": "/assets/solarpunk/hd2d/act1_brass_citadel_hd2d.jpg",
+      "scene_path": "res://stages/act1_brass_citadel.tscn",
+      "lanterns": [
+        {
+          "color": "#ffb954",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.1,
+          "v": 0.39
+        },
+        {
+          "color": "#ffb954",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.366,
+          "v": 0.357
+        },
+        {
+          "color": "#ffb954",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.634,
+          "v": 0.357
+        },
+        {
+          "color": "#ffb954",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.9,
+          "v": 0.39
+        },
+        {
+          "color": "#ffbe5e",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": -0.087,
+          "v": 0.515
+        },
+        {
+          "color": "#ffbe5e",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 1.087,
+          "v": 0.515
+        },
+        {
+          "color": "#ffaa44",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": 0.176,
+          "v": 0.504
+        },
+        {
+          "color": "#ffaa44",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": 0.824,
+          "v": 0.504
+        },
+        {
+          "color": "#7cf2a8",
+          "energy": 2.2,
+          "name": "CrystalLight",
+          "u": 0.063,
+          "v": 0.588
+        },
+        {
+          "color": "#7cf2a8",
+          "energy": 2.2,
+          "name": "CrystalLight",
+          "u": 0.937,
+          "v": 0.588
+        },
+        {
+          "color": "#ffbe55",
+          "energy": 3.1,
+          "name": "SolarHubLight",
+          "u": 0.5,
+          "v": 0.176
+        }
+      ],
+      "anchors": [
+        {
+          "path": "./Anchors/AlchemistAnchor",
+          "pos": [
+            -3,
+            0.02,
+            0.18
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_0",
+          "pos": [
+            2.35,
+            0.02,
+            0.12
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_1",
+          "pos": [
+            3.35,
+            0.02,
+            -0.6
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_2",
+          "pos": [
+            4.25,
+            0.02,
+            0.55
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        }
+      ]
+    },
+    "act2": {
+      "image": "/assets/solarpunk/hd2d/act2_cinder_caldera_hd2d.jpg",
+      "scene_path": "res://stages/act2_cinder_caldera.tscn",
+      "lanterns": [
+        {
+          "color": "#ff8330",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.1,
+          "v": 0.39
+        },
+        {
+          "color": "#ff8330",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.366,
+          "v": 0.365
+        },
+        {
+          "color": "#ff8330",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.634,
+          "v": 0.365
+        },
+        {
+          "color": "#ff8330",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.9,
+          "v": 0.39
+        },
+        {
+          "color": "#ff9842",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": -0.087,
+          "v": 0.515
+        },
+        {
+          "color": "#ff9842",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 1.087,
+          "v": 0.515
+        },
+        {
+          "color": "#ff7e26",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": -0.035,
+          "v": 0.631
+        },
+        {
+          "color": "#ff7e26",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": 1.035,
+          "v": 0.631
+        },
+        {
+          "color": "#ff9c38",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": 0.176,
+          "v": 0.504
+        },
+        {
+          "color": "#ff9c38",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": 0.824,
+          "v": 0.504
+        },
+        {
+          "color": "#ff7626",
+          "energy": 4.2,
+          "name": "FurnaceMawLight",
+          "u": 0.5,
+          "v": 0.328
+        }
+      ],
+      "anchors": [
+        {
+          "path": "./Anchors/AlchemistAnchor",
+          "pos": [
+            -3,
+            0.02,
+            0.18
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_0",
+          "pos": [
+            2.35,
+            0.02,
+            0.12
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_1",
+          "pos": [
+            3.35,
+            0.02,
+            -0.6
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_2",
+          "pos": [
+            4.25,
+            0.02,
+            0.55
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        }
+      ]
+    },
+    "act3": {
+      "image": "/assets/solarpunk/hd2d/act3_aether_zenith_hd2d.jpg",
+      "scene_path": "res://stages/act3_aether_zenith.tscn",
+      "lanterns": [
+        {
+          "color": "#b57ad4",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.1,
+          "v": 0.381
+        },
+        {
+          "color": "#efbf4c",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.366,
+          "v": 0.348
+        },
+        {
+          "color": "#efbf4c",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.634,
+          "v": 0.348
+        },
+        {
+          "color": "#b57ad4",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.9,
+          "v": 0.381
+        },
+        {
+          "color": "#8fd3e8",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": -0.088,
+          "v": 0.508
+        },
+        {
+          "color": "#8fd3e8",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 1.088,
+          "v": 0.508
+        },
+        {
+          "color": "#c486ff",
+          "energy": 2.2,
+          "name": "CrystalLight",
+          "u": -0.032,
+          "v": 0.679
+        },
+        {
+          "color": "#c486ff",
+          "energy": 2.2,
+          "name": "CrystalLight",
+          "u": 1.032,
+          "v": 0.679
+        },
+        {
+          "color": "#79f2a8",
+          "energy": 2.2,
+          "name": "CrystalLight",
+          "u": 0.178,
+          "v": 0.536
+        },
+        {
+          "color": "#79f2a8",
+          "energy": 2.2,
+          "name": "CrystalLight",
+          "u": 0.822,
+          "v": 0.536
+        },
+        {
+          "color": "#c88cff",
+          "energy": 3.6,
+          "name": "SingularityLight",
+          "u": 0.5,
+          "v": 0.196
+        }
+      ],
+      "anchors": [
+        {
+          "path": "./Anchors/AlchemistAnchor",
+          "pos": [
+            -3,
+            0.02,
+            0.18
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_0",
+          "pos": [
+            2.35,
+            0.02,
+            0.12
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_1",
+          "pos": [
+            3.35,
+            0.02,
+            -0.6
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_2",
+          "pos": [
+            4.25,
+            0.02,
+            0.55
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        }
+      ]
+    },
+    "title": {
+      "image": "/assets/solarpunk/hd2d/title_cathedral_hd2d.jpg",
+      "scene_path": "res://stages/title_cathedral.tscn",
+      "lanterns": [
+        {
+          "color": "#ffbe5c",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.081,
+          "v": 0.454
+        },
+        {
+          "color": "#ffbe5c",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.36,
+          "v": 0.454
+        },
+        {
+          "color": "#ffbe5c",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.64,
+          "v": 0.454
+        },
+        {
+          "color": "#ffbe5c",
+          "energy": 3.2,
+          "name": "LanternLight",
+          "u": 0.919,
+          "v": 0.454
+        },
+        {
+          "color": "#ffb048",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": 0.162,
+          "v": 0.624
+        },
+        {
+          "color": "#ffb048",
+          "energy": 2.9,
+          "name": "BrazierLight",
+          "u": 0.838,
+          "v": 0.624
+        },
+        {
+          "color": "#ffcf6b",
+          "energy": 3.4,
+          "name": "RoseWindowLight",
+          "u": 0.5,
+          "v": 0.286
+        }
+      ],
+      "anchors": [
+        {
+          "path": "./Anchors/AlchemistAnchor",
+          "pos": [
+            -3,
+            0.02,
+            0.18
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        },
+        {
+          "path": "./Anchors/EnemySlot_0",
+          "pos": [
+            2.35,
+            0.02,
+            0.12
+          ],
+          "grounded": true,
+          "fits": true,
+          "overlap": 0
+        }
+      ]
+    }
+  }
+}

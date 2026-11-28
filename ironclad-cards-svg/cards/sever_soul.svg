@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Sever Soul - Ironclad Uncommon Attack">
+  <title>Sever Soul (SEVER_SOUL)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_sever_soul_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_sever_soul_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_sever_soul_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#8c2c23"/>
+      <stop offset="100%" stop-color="#40110e"/>
+    </linearGradient>
+    <linearGradient id="c_sever_soul_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57c1ec"/>
+      <stop offset="52%" stop-color="#267ba3"/>
+      <stop offset="100%" stop-color="#144864"/>
+    </linearGradient>
+    <linearGradient id="c_sever_soul_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_sever_soul_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_sever_soul_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_sever_soul_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_sever_soul_artclip"><path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_sever_soul_bg" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#26133b"/>
+      <stop offset="52%" stop-color="#110921"/>
+      <stop offset="100%" stop-color="#06040d"/>
+    </radialGradient>
+    <radialGradient id="a_sever_soul_orb" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#8cf4ff"/>
+      <stop offset="72%" stop-color="#5d63f0"/>
+      <stop offset="100%" stop-color="#2c1669" stop-opacity="0.2"/>
+    </radialGradient>
+    <linearGradient id="a_sever_soul_blade" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#21060f"/>
+      <stop offset="48%" stop-color="#7a0d26"/>
+      <stop offset="100%" stop-color="#ff294c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_sever_soul_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_sever_soul_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_sever_soul_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_sever_soul_artclip)">
+      <rect x="24" y="50" width="252" height="174" fill="url(#a_sever_soul_bg)"/>
+      <!-- Escaping ghostly soul wisps -->
+      <path d="M 116 98 C 90 78 66 86 48 68 C 72 72 96 70 124 88 Z" fill="#70dfff" fill-opacity="0.4"/>
+      <path d="M 184 176 C 210 194 234 186 254 206 C 228 202 204 204 176 186 Z" fill="#8f63ff" fill-opacity="0.4"/>
+      <ellipse cx="150" cy="138" rx="68" ry="56" fill="#4f99ff" fill-opacity="0.16"/>
+      <!-- Upper-left cleaved half of glowing ghostly soul-orb -->
+      <path d="M 110 162 A 42 42 0 0 1 174 100 L 146 124 L 140 138 Z" fill="url(#a_sever_soul_orb)" stroke="#b8fbff" stroke-width="1.6"/>
+      <!-- Lower-right cleaved half drifting apart -->
+      <path d="M 190 114 A 42 42 0 0 1 126 176 L 154 152 L 160 138 Z" fill="url(#a_sever_soul_orb)" stroke="#9e85ff" stroke-width="1.6"/>
+      <!-- Hollow spectral eyes inside the split soul -->
+      <ellipse cx="132" cy="120" rx="5" ry="7" fill="#180a30" fill-opacity="0.72"/>
+      <ellipse cx="168" cy="156" rx="5" ry="7" fill="#180a30" fill-opacity="0.72"/>
+      <!-- Glowing cyan-white energy rift inside the cleave -->
+      <path d="M 102 174 L 198 98" stroke="#c7fcff" stroke-width="6" stroke-opacity="0.45" stroke-linecap="round"/>
+      <!-- Vivid blood-red crescent energy wake of the slash -->
+      <path d="M 46 212 C 110 176 174 128 250 58 C 194 128 128 182 58 218 Z" fill="#e61938" fill-opacity="0.65"/>
+      <!-- Spectral dark-crimson blade slicing straight through the orb -->
+      <polygon points="56,204 226,66 250,58 238,78 72,212" fill="url(#a_sever_soul_blade)" stroke="#ff5c78" stroke-width="1.5"/>
+      <line x1="64" y1="206" x2="244" y2="62" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Dark-crimson rift sparks & spectral fragments -->
+      <polygon points="150,118 153,134 168,138 153,142 150,158 147,142 132,138 147,134" fill="#ffffff"/>
+      <circle cx="94" cy="144" r="2.6" fill="#8cf4ff"/>
+      <circle cx="206" cy="132" r="2.6" fill="#b88cff"/>
+      <circle cx="122" cy="192" r="2.4" fill="#ff3355"/>
+      <circle cx="178" cy="84" r="2.4" fill="#ff3355"/>
+      <circle cx="150" cy="88" r="2" fill="#d9feff"/>
+  </g>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="#120708" stroke-width="6"/>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="url(#c_sever_soul_frame)" stroke-width="3.2"/>
+    <path d="M 41 61 L 259 61 L 266 71 L 266 201 L 251 215 L 49 215 L 34 201 L 34 71 Z" fill="none" stroke="#ffd8c4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_sever_soul_banner)" stroke="#8be0ff" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Sever Soul</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Sever Soul</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_sever_soul_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_sever_soul_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">2</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">2</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_sever_soul_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#d97a58" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#4d1512" stroke="#d97a58" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffd5c2" letter-spacing="1.8">ATTACK</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Exhaust</tspan> all non-<tspan fill="#f7ca65" font-weight="700">Attack</tspan> cards</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">in your hand. Deal <tspan fill="#ffffff" font-weight="700">16</tspan></text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">damage.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#4bc2f0" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#c9f2ff" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#7fd4f7" letter-spacing="1.1">UNCOMMON</text>
+
+  <text x="183" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 22 dmg</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">44/75</text>
+</svg>

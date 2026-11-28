@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Dropkick - Ironclad Uncommon Attack">
+  <title>Dropkick (DROPKICK)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_dropkick_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_dropkick_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_dropkick_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#8c2c23"/>
+      <stop offset="100%" stop-color="#40110e"/>
+    </linearGradient>
+    <linearGradient id="c_dropkick_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57c1ec"/>
+      <stop offset="52%" stop-color="#267ba3"/>
+      <stop offset="100%" stop-color="#144864"/>
+    </linearGradient>
+    <linearGradient id="c_dropkick_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_dropkick_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_dropkick_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_dropkick_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_dropkick_artclip"><path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <linearGradient id="a_dropkick_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19080c"/>
+      <stop offset="52%" stop-color="#4d1210"/>
+      <stop offset="100%" stop-color="#1c0608"/>
+    </linearGradient>
+    <linearGradient id="a_dropkick_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c6d0de"/>
+      <stop offset="45%" stop-color="#687385"/>
+      <stop offset="100%" stop-color="#222630"/>
+    </linearGradient>
+    <radialGradient id="a_dropkick_burst" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="32%" stop-color="#ffe57a"/>
+      <stop offset="68%" stop-color="#ff621c"/>
+      <stop offset="100%" stop-color="#a80e0e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_dropkick_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_dropkick_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_dropkick_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_dropkick_artclip)">
+      <rect x="24" y="50" width="252" height="174" fill="url(#a_dropkick_bg)"/>
+      <!-- Blazing diagonal speed streaks -->
+      <g stroke-linecap="round">
+        <line x1="32" y1="62" x2="146" y2="120" stroke="#ff7a2e" stroke-opacity="0.55" stroke-width="3"/>
+        <line x1="28" y1="88" x2="132" y2="140" stroke="#ffd266" stroke-opacity="0.45" stroke-width="2"/>
+        <line x1="56" y1="54" x2="178" y2="112" stroke="#e62929" stroke-opacity="0.5" stroke-width="2.5"/>
+        <line x1="34" y1="128" x2="128" y2="174" stroke="#ff5224" stroke-opacity="0.4" stroke-width="2.2"/>
+        <line x1="94" y1="54" x2="196" y2="102" stroke="#ffb84d" stroke-opacity="0.35" stroke-width="1.6"/>
+      </g>
+      <!-- Impact radial glow & shock ring -->
+      <circle cx="196" cy="154" r="66" fill="url(#a_dropkick_burst)"/>
+      <ellipse cx="198" cy="155" rx="34" ry="52" transform="rotate(-26 198 155)" fill="none" stroke="#ffd873" stroke-opacity="0.7" stroke-width="2.5"/>
+      <!-- Exploding jagged crimson-gold star-burst -->
+      <polygon points="196,90 206,132 246,110 218,144 262,154 218,164 246,198 204,174 192,216 184,174 148,196 174,160 144,142 182,138" fill="#e6221c" fill-opacity="0.9"/>
+      <polygon points="196,106 204,136 234,122 214,146 246,154 212,162 232,186 202,168 192,198 186,168 162,182 180,158 160,144 186,142" fill="#ffd966"/>
+      <circle cx="194" cy="153" r="14" fill="#ffffff"/>
+      <!-- Trailing scarlet cape/tunic cloth -->
+      <path d="M 32 108 Q 74 96 108 118 L 88 144 Q 56 132 32 140 Z" fill="#8f1717" stroke="#e04631" stroke-width="1.4"/>
+      <!-- Dynamic airborne armored leg & greave -->
+      <path d="M 36 62 L 88 80 L 146 116 L 128 146 L 68 112 L 28 96 Z" fill="url(#a_dropkick_steel)" stroke="#171921" stroke-width="2"/>
+      <!-- Knee poleyn armor cap -->
+      <polygon points="84,74 106,86 102,114 78,104" fill="#b4bfcf" stroke="#242936" stroke-width="1.6"/>
+      <line x1="86" y1="84" x2="100" y2="92" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.6"/>
+      <!-- Heavy riveted armored sabaton / boot kicking diagonally -->
+      <path d="M 140 112 L 180 124 L 194 146 L 182 174 L 164 176 L 154 156 L 126 144 Z" fill="url(#a_dropkick_steel)" stroke="#161820" stroke-width="2.2"/>
+      <!-- Articulated boot plates & spiked sole -->
+      <path d="M 146 122 L 168 130 M 142 132 L 176 144 M 156 148 L 184 156" stroke="#1e222b" stroke-width="1.8"/>
+      <polygon points="180,124 196,146 186,174 178,172 186,148 174,130" fill="#ffe6a8" fill-opacity="0.88"/>
+      <!-- Rivets & bright rim highlight -->
+      <circle cx="136" cy="124" r="1.8" fill="#eef4fc"/>
+      <circle cx="152" cy="134" r="1.8" fill="#eef4fc"/>
+      <circle cx="164" cy="146" r="1.8" fill="#eef4fc"/>
+      <path d="M 52 72 L 138 114" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+      <!-- Flying impact debris & sparks -->
+      <polygon points="228,118 242,108 238,124" fill="#fff2a6"/>
+      <polygon points="236,174 252,184 234,186" fill="#ff9e2b"/>
+      <polygon points="168,194 178,208 162,204" fill="#ff5424"/>
+      <circle cx="252" cy="138" r="2.4" fill="#ffffff"/>
+      <circle cx="222" cy="88" r="2.2" fill="#ffd966"/>
+  </g>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="#120708" stroke-width="6"/>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="url(#c_dropkick_frame)" stroke-width="3.2"/>
+    <path d="M 41 61 L 259 61 L 266 71 L 266 201 L 251 215 L 49 215 L 34 201 L 34 71 Z" fill="none" stroke="#ffd8c4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_dropkick_banner)" stroke="#8be0ff" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Dropkick</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Dropkick</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_dropkick_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_dropkick_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_dropkick_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#d97a58" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#4d1512" stroke="#d97a58" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffd5c2" letter-spacing="1.8">ATTACK</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Deal <tspan fill="#ffffff" font-weight="700">5</tspan> damage. If the enemy</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">has <tspan fill="#f7ca65" font-weight="700">Vulnerable</tspan>, gain <tspan fill="#ffffff" font-weight="700">1</tspan></text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Energy</tspan> and draw <tspan fill="#ffffff" font-weight="700">1</tspan> card.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#4bc2f0" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#c9f2ff" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#7fd4f7" letter-spacing="1.1">UNCOMMON</text>
+
+  <text x="183" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 8 dmg</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">28/75</text>
+</svg>

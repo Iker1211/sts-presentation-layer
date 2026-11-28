@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Perfected Strike - Ironclad Common Attack">
+  <title>Perfected Strike (PERFECTED_STRIKE)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_perfected_strike_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_perfected_strike_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_perfected_strike_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#8c2c23"/>
+      <stop offset="100%" stop-color="#40110e"/>
+    </linearGradient>
+    <linearGradient id="c_perfected_strike_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9ba3ae"/>
+      <stop offset="52%" stop-color="#68707a"/>
+      <stop offset="100%" stop-color="#3e434b"/>
+    </linearGradient>
+    <linearGradient id="c_perfected_strike_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_perfected_strike_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_perfected_strike_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_perfected_strike_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_perfected_strike_artclip"><path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_perfected_strike_bg" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#9e3a16"/>
+      <stop offset="46%" stop-color="#421014"/>
+      <stop offset="100%" stop-color="#120508"/>
+    </radialGradient>
+    <linearGradient id="a_perfected_strike_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8cc"/>
+      <stop offset="45%" stop-color="#f2b842"/>
+      <stop offset="100%" stop-color="#8c4e12"/>
+    </linearGradient>
+    <linearGradient id="a_perfected_strike_blade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff5e0"/>
+      <stop offset="48%" stop-color="#e8c488"/>
+      <stop offset="52%" stop-color="#8c3224"/>
+      <stop offset="100%" stop-color="#451210"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_perfected_strike_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_perfected_strike_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_perfected_strike_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_perfected_strike_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_perfected_strike_bg)"/>
+    <!-- Regal Geometric Sunburst Rays -->
+    <g opacity="0.28" fill="#ffcf66">
+      <polygon points="150,136 142,50 158,50"/>
+      <polygon points="150,136 226,50 244,64"/>
+      <polygon points="150,136 276,126 276,146"/>
+      <polygon points="150,136 242,214 224,224"/>
+      <polygon points="150,136 56,64 74,50"/>
+      <polygon points="150,136 24,146 24,126"/>
+      <polygon points="150,136 76,224 58,214"/>
+    </g>
+    <!-- Golden Arcane Orbital Ring -->
+    <circle cx="150" cy="136" r="56" fill="none" stroke="#ffd878" stroke-width="2" stroke-opacity="0.72"/>
+    <circle cx="150" cy="136" r="46" fill="none" stroke="#ff7c2c" stroke-width="1.2" stroke-opacity="0.5" stroke-dasharray="8 6"/>
+    <!-- Orbital Halo of 6 Smaller Ethereal Glowing Strike Blades -->
+    <g fill="#ffe9a6" stroke="#b82418" stroke-width="1">
+      <g transform="translate(150,136) rotate(-52) translate(0,-56)">
+        <polygon points="0,-16 4,6 0,10 -4,6"/>
+        <rect x="-7" y="6" width="14" height="2.6" fill="#f2b842"/>
+      </g>
+      <g transform="translate(150,136) rotate(52) translate(0,-56)">
+        <polygon points="0,-16 4,6 0,10 -4,6"/>
+        <rect x="-7" y="6" width="14" height="2.6" fill="#f2b842"/>
+      </g>
+      <g transform="translate(150,136) rotate(-102) translate(0,-56)">
+        <polygon points="0,-16 4,6 0,10 -4,6"/>
+        <rect x="-7" y="6" width="14" height="2.6" fill="#f2b842"/>
+      </g>
+      <g transform="translate(150,136) rotate(102) translate(0,-56)">
+        <polygon points="0,-16 4,6 0,10 -4,6"/>
+        <rect x="-7" y="6" width="14" height="2.6" fill="#f2b842"/>
+      </g>
+      <g transform="translate(150,136) rotate(-146) translate(0,-56)">
+        <polygon points="0,-16 4,6 0,10 -4,6"/>
+        <rect x="-7" y="6" width="14" height="2.6" fill="#f2b842"/>
+      </g>
+      <g transform="translate(150,136) rotate(146) translate(0,-56)">
+        <polygon points="0,-16 4,6 0,10 -4,6"/>
+        <rect x="-7" y="6" width="14" height="2.6" fill="#f2b842"/>
+      </g>
+    </g>
+    <!-- Central Masterwork Crimson-Gold Sword -->
+    <g>
+      <!-- Gleaming precision blade -->
+      <polygon points="150,58 161,80 159,166 141,166 139,80" fill="url(#a_perfected_strike_blade)" stroke="#240a08" stroke-width="1.6" stroke-linejoin="round"/>
+      <line x1="150" y1="62" x2="150" y2="164" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.85"/>
+      <!-- Gilded winged crossguard -->
+      <path d="M 116 164 L 136 156 L 150 162 L 164 156 L 184 164 L 166 174 L 150 170 L 134 174 Z" fill="url(#a_perfected_strike_gold)" stroke="#2b1208" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="150,159 156,166 150,173 144,166" fill="#e61c24" stroke="#fff4b8" stroke-width="1"/>
+      <!-- Crimson velvet grip & ruby pommel -->
+      <rect x="145" y="172" width="10" height="24" fill="#6b1014" stroke="#220808" stroke-width="1.3"/>
+      <line x1="145" y1="180" x2="155" y2="180" stroke="#f5c547" stroke-width="1.6"/>
+      <line x1="145" y1="188" x2="155" y2="188" stroke="#f5c547" stroke-width="1.6"/>
+      <polygon points="150,194 158,202 150,210 142,202" fill="url(#a_perfected_strike_gold)" stroke="#261008" stroke-width="1.3"/>
+    </g>
+    <!-- Crisp masterwork star glints -->
+    <polygon points="150,62 153,72 163,75 153,78 150,88 147,78 137,75 147,72" fill="#ffffff"/>
+    <circle cx="96" cy="98" r="2.2" fill="#fff5b8"/>
+    <circle cx="204" cy="98" r="2.2" fill="#fff5b8"/>
+  </g>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="#120708" stroke-width="6"/>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="url(#c_perfected_strike_frame)" stroke-width="3.2"/>
+    <path d="M 41 61 L 259 61 L 266 71 L 266 201 L 251 215 L 49 215 L 34 201 L 34 71 Z" fill="none" stroke="#ffd8c4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_perfected_strike_banner)" stroke="#cdd4de" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15.8" font-weight="700" fill="#1a0c0a" opacity="0.75">Perfected Strike</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15.8" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Perfected Strike</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_perfected_strike_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_perfected_strike_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">2</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">2</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_perfected_strike_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#d97a58" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#4d1512" stroke="#d97a58" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffd5c2" letter-spacing="1.8">ATTACK</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="293.8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#efe3d6">Deal <tspan fill="#ffffff" font-weight="700">6</tspan> damage. Deals <tspan fill="#ffffff" font-weight="700">2</tspan></text>
+    <text x="150" y="311.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#efe3d6">additional damage for ALL your</text>
+    <text x="150" y="328.8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#efe3d6">cards containing <tspan fill="#f7ca65" font-weight="700">"Strike"</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#b5bec9" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#eef2f7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#c9d0da" letter-spacing="1.1">COMMON</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ +3 per Strike</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">22/75</text>
+</svg>

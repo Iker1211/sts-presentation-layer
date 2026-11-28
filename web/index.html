@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slay the Spire — 2D Simulation Viewer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b1114' stroke='%23f0b84b' stroke-width='4'/%3E%3Cpath d='M16 26 L10 10 L24 18 L32 12 L40 18 L54 10 L48 26 L44 46 L32 54 L20 46 Z' fill='%23b82924' stroke='%23ffe082' stroke-width='2.5'/%3E%3Ccircle cx='25' cy='31' r='3' fill='%23ffe082'/%3E%3Ccircle cx='39' cy='31' r='3' fill='%23ffe082'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./themes/solarpunk.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Spire HUD -->
+    <header id="spire-hud" class="spire-hud" aria-label="Run HUD">
+      <div class="hud-left">
+        <div class="hud-crest" title="Character">
+          <span class="crest-sigil" id="hud-crest-sigil" aria-hidden="true">⚔</span>
+          <span class="crest-name" id="hud-crest-name">IRONCLAD</span>
+        </div>
+
+        <div class="hud-stat hud-hp" title="Hit Points">
+          <span class="hud-icon" id="hud-icon-heart"></span>
+          <div class="hp-meter">
+            <div class="hp-meter-track">
+              <div class="hp-meter-fill" id="hud-hp-fill" style="width: 100%"></div>
+            </div>
+            <span class="hp-meter-text" id="hud-hp-text">80 / 80</span>
+          </div>
+        </div>
+
+        <div class="hud-stat hud-gold" title="Gold">
+          <span class="hud-icon" id="hud-icon-gold"></span>
+          <span class="hud-value" id="hud-gold-text">99</span>
+        </div>
+
+        <div class="hud-potions" id="hud-potions" aria-label="Potion Belt"></div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-location">
+          <span class="hud-act" id="hud-act-text">ACT I · EXORDIUM</span>
+          <span class="hud-sep">·</span>
+          <span class="hud-floor" id="hud-floor-text">FLOOR 0</span>
+          <span class="hud-room-pill" id="hud-room-pill">START</span>
+        </div>
+        <div class="hud-meta-chips">
+          <span class="meta-chip" id="hud-seed-chip" title="Run Seed">SEED —</span>
+          <span class="meta-chip" id="hud-agent-chip" title="Ascension & Agent">A0 · SimpleAgent</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="theme-switcher" class="theme-switcher" role="group" aria-label="Presentation Theme">
+          <button type="button" class="theme-pill active" data-theme-choice="ironclad" title="Ironclad Spire (Dark Fantasy)">⚔ Spire</button>
+          <button type="button" class="theme-pill" data-theme-choice="solarpunk" title="Solarpunk Alquemy (8-Bit Pixel)">☀ Solarpunk</button>
+        </div>
+        <button id="btn-toggle-audio" class="hud-btn hidden" type="button" title="Toggle Solarpunk Soundtrack &amp; SFX">
+          <span class="btn-icon" id="audio-icon">🔇</span>
+          <span class="btn-label" id="audio-label">Audio</span>
+        </button>
+        <button id="btn-view-map" class="hud-btn" type="button" title="Toggle Map Peek (M)" disabled>
+          <span class="btn-icon">🗺</span>
+          <span class="btn-label">Map</span>
+        </button>
+        <button id="btn-view-deck" class="hud-btn" type="button" title="Inspect Master Deck (D)" disabled>
+          <span class="btn-icon">🂠</span>
+          <span class="btn-label">Deck</span>
+          <span class="hud-badge" id="hud-deck-count">10</span>
+        </button>
+        <button id="btn-toggle-log" class="hud-btn" type="button" title="Toggle Live Run Log (L)">
+          <span class="btn-icon">📜</span>
+          <span class="btn-label">Log</span>
+        </button>
+        <button id="btn-open-launch" class="hud-btn hud-btn-accent" type="button" title="Configure & Start New Simulation">
+          <span class="btn-icon">✦</span>
+          <span class="btn-label">New Run</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Relic Shelf -->
+    <section id="relic-shelf" class="relic-shelf" aria-label="Relics">
+      <span class="relic-shelf-label">RELICS</span>
+      <div id="relic-list" class="relic-list"></div>
+    </section>
+
+    <!-- Main 2D Stage + Collapsible Log Drawer -->
+    <div class="workspace-body">
+      <main id="stage-container" class="stage-container">
+        <!-- 2D Spire Map View -->
+        <section id="view-map" class="stage-view view-map hidden" aria-label="Spire Map"></section>
+
+        <!-- 2D Combat Arena View -->
+        <section id="view-battle" class="stage-view view-battle hidden" aria-label="Combat Arena"></section>
+
+        <!-- 2D Non-Combat Room View (Neow, Event, Campfire, Shop, Treasure, Rewards) -->
+        <section id="view-room" class="stage-view view-room hidden" aria-label="Room Encounter"></section>
+
+        <!-- Floating Solarpunk Sun-Motes Canvas (active in Solarpunk theme) -->
+        <canvas id="motes-canvas" class="motes-canvas hidden" aria-hidden="true"></canvas>
+
+        <!-- Visual FX Overlay Layer (floating numbers, slashes, played card arc, turn banners) -->
+        <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+        <!-- Map Peek Overlay (when user peeks at map during combat) -->
+        <div id="map-peek-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Spire Map Overview">
+          <div class="modal-card modal-map-peek">
+            <div class="modal-header">
+              <h2 id="map-peek-title">Spire Map</h2>
+              <button type="button" class="modal-close" id="btn-close-map-peek" aria-label="Close Map">✕</button>
+            </div>
+            <div id="map-peek-body" class="modal-body map-peek-body"></div>
+          </div>
+        </div>
+
+        <!-- Launch / Start Simulation Overlay -->
+        <div id="launch-overlay" class="launch-overlay" role="dialog" aria-modal="true" aria-label="Launch Simulation">
+          <div class="launch-theme-bg" id="launch-theme-bg" aria-hidden="true"></div>
+          <div class="launch-backdrop-glow" aria-hidden="true"></div>
+          <div class="launch-panel">
+            <div class="launch-emblem" id="launch-emblem" aria-hidden="true"></div>
+            <div class="launch-kicker" id="launch-kicker">HEADLESS STS_LIGHTSPEED · LIVE 2D PRESENTATION</div>
+            <h1 class="launch-title" id="launch-title">SLAY THE SPIRE</h1>
+            <p class="launch-subtitle" id="launch-subtitle">
+              Watch the Ironclad ascend the Spire decision by decision in real user time —
+              complete with illustrated 2D combat, Spire DAG navigation, and full SVG card replays.
+            </p>
+
+            <form id="launch-form" class="launch-form">
+              <div class="form-grid">
+                <label class="form-field">
+                  <span class="field-label">Seed <small>(blank = random)</small></span>
+                  <div class="seed-input-row">
+                    <input
+                      type="text"
+                      id="input-seed"
+                      name="seed"
+                      placeholder="Random seed"
+                      autocomplete="off"
+                      spellcheck="false"
+                    />
+                    <button type="button" id="btn-random-seed" class="icon-btn" title="Generate random seed">🎲</button>
+                  </div>
+                </label>
+
+                <label class="form-field">
+                  <span class="field-label">Ascension</span>
+                  <select id="input-ascension" name="ascension">
+                    <option value="0" selected>Ascension 0 (Standard)</option>
+                    <option value="1">Ascension 1</option>
+                    <option value="2">Ascension 2</option>
+                    <option value="3">Ascension 3</option>
+                    <option value="4">Ascension 4</option>
+                    <option value="5">Ascension 5</option>
+                    <option value="6">Ascension 6</option>
+                    <option value="7">Ascension 7</option>
+                    <option value="8">Ascension 8</option>
+                    <option value="9">Ascension 9</option>
+                    <option value="10">Ascension 10</option>
+                    <option value="11">Ascension 11</option>
+                    <option value="12">Ascension 12</option>
+                    <option value="13">Ascension 13</option>
+                    <option value="14">Ascension 14</option>
+                    <option value="15">Ascension 15</option>
+                    <option value="16">Ascension 16</option>
+                    <option value="17">Ascension 17</option>
+                    <option value="18">Ascension 18</option>
+                    <option value="19">Ascension 19</option>
+                    <option value="20">Ascension 20 (Max)</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span class="field-label">AI Agent</span>
+                  <select id="input-agent" name="agent">
+                    <option value="simple" selected>SimpleAgent (Fast Heuristic)</option>
+                    <option value="mcts">MCTS (Monte Carlo Search)</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span class="field-label">Presentation Theme</span>
+                  <select id="input-theme" name="theme">
+                    <option value="ironclad">Ironclad Spire (Dark Fantasy)</option>
+                    <option value="solarpunk">Solarpunk Alquemy (8-Bit Pixel)</option>
+                  </select>
+                </label>
+
+                <label class="form-field hidden" id="field-sims">
+                  <span class="field-label">MCTS Simulations</span>
+                  <input type="number" id="input-sims" name="sims" min="20" max="2000" step="20" value="200" />
+                </label>
+              </div>
+
+              <div id="launch-error" class="launch-error hidden" role="alert"></div>
+
+              <div class="launch-actions">
+                <button type="submit" id="btn-start-run" class="btn-primary-fire">
+                  <span class="btn-fire-glow" aria-hidden="true"></span>
+                  <span id="btn-start-label">Begin Ascension</span>
+                </button>
+                <button type="button" id="btn-cancel-launch" class="btn-secondary hidden">
+                  Resume Current Run
+                </button>
+              </div>
+            </form>
+
+            <div class="launch-footnote">
+              <span>Playback pauses automatically at Run End — you choose when to launch the next run.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Run Complete Summary Overlay (Stops cleanly; NEVER auto-restarts) -->
+        <div id="run-end-overlay" class="run-end-overlay hidden" role="dialog" aria-modal="true" aria-label="Run Complete Summary">
+          <div class="run-end-panel">
+            <div class="run-end-banner" id="run-end-banner">
+              <div class="run-end-kicker" id="run-end-kicker">RUN COMPLETE</div>
+              <h2 class="run-end-title" id="run-end-title">DEFEAT</h2>
+              <p class="run-end-subtitle" id="run-end-subtitle"></p>
+            </div>
+
+            <div class="run-end-body">
+              <div class="run-end-stats" id="run-end-stats"></div>
+
+              <div class="run-end-section">
+                <h3 class="section-heading">Relics Collected</h3>
+                <div class="run-end-relics" id="run-end-relics"></div>
+              </div>
+
+              <div class="run-end-section run-end-deck-section">
+                <h3 class="section-heading">Final Deck (<span id="run-end-deck-count">0</span> Cards)</h3>
+                <div class="run-end-deck-grid" id="run-end-deck-grid"></div>
+              </div>
+            </div>
+
+            <div class="run-end-controls">
+              <div class="run-end-next-config">
+                <input
+                  type="text"
+                  id="end-input-seed"
+                  placeholder="Next seed (blank = random)"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <select id="end-input-ascension" aria-label="Next Ascension">
+                  <option value="0">A0</option>
+                  <option value="1">A1</option>
+                  <option value="2">A2</option>
+                  <option value="3">A3</option>
+                  <option value="4">A4</option>
+                  <option value="5">A5</option>
+                  <option value="6">A6</option>
+                  <option value="7">A7</option>
+                  <option value="8">A8</option>
+                  <option value="9">A9</option>
+                  <option value="10">A10</option>
+                  <option value="11">A11</option>
+                  <option value="12">A12</option>
+                  <option value="13">A13</option>
+                  <option value="14">A14</option>
+                  <option value="15">A15</option>
+                  <option value="16">A16</option>
+                  <option value="17">A17</option>
+                  <option value="18">A18</option>
+                  <option value="19">A19</option>
+                  <option value="20">A20</option>
+                </select>
+                <select id="end-input-agent" aria-label="Next Agent">
+                  <option value="simple">SimpleAgent</option>
+                  <option value="mcts">MCTS</option>
+                </select>
+              </div>
+              <div class="run-end-buttons">
+                <button type="button" id="btn-end-new-run" class="btn-primary-fire">
+                  Start New Simulation
+                </button>
+                <button type="button" id="btn-end-replay" class="btn-secondary">
+                  ↺ Replay This Run
+                </button>
+                <button type="button" id="btn-end-inspect" class="btn-ghost">
+                  Inspect Stage
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Collapsible Live Run Log Sidebar -->
+      <aside id="log-drawer" class="log-drawer collapsed" aria-label="Live Run Log">
+        <div class="log-header">
+          <h3>Live Run Log</h3>
+          <button type="button" id="btn-close-log" class="icon-btn-sm" aria-label="Close Log">✕</button>
+        </div>
+        <div id="log-list" class="log-list"></div>
+      </aside>
+    </div>
+
+    <!-- Bottom Playback Control Bar -->
+    <footer id="playback-bar" class="playback-bar" aria-label="Playback Controls">
+      <div class="pb-transport">
+        <button type="button" id="btn-pb-restart" class="pb-btn" title="Restart Playback from Event 1" disabled>⏮</button>
+        <button type="button" id="btn-pb-prev" class="pb-btn" title="Step Back (←)" disabled>⏪</button>
+        <button type="button" id="btn-pb-play" class="pb-btn pb-btn-play" title="Play / Pause (Space)" disabled>▶</button>
+        <button type="button" id="btn-pb-next" class="pb-btn" title="Step Forward (→)" disabled>⏩</button>
+      </div>
+
+      <div class="pb-timeline-wrap">
+        <div class="pb-caption-row">
+          <span id="pb-caption" class="pb-caption">Ready — click Begin Ascension to start a run</span>
+          <span id="pb-counter" class="pb-counter">0 / 0</span>
+        </div>
+        <div class="pb-scrubber-wrap">
+          <input
+            type="range"
+            id="pb-scrubber"
+            class="pb-scrubber"
+            min="0"
+            max="0"
+            value="0"
+            disabled
+            aria-label="Run event timeline"
+          />
+        </div>
+      </div>
+
+      <div class="pb-speed-group" role="group" aria-label="Playback Speed">
+        <button type="button" class="speed-pill" data-speed="0.5">0.5×</button>
+        <button type="button" class="speed-pill active" data-speed="1">1×</button>
+        <button type="button" class="speed-pill" data-speed="2">2×</button>
+        <button type="button" class="speed-pill" data-speed="4">4×</button>
+        <button type="button" class="speed-pill" data-speed="8">8×</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Deck / Pile Inspector Modal -->
+  <div id="deck-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Card Pile Inspector">
+    <div class="modal-card modal-deck">
+      <div class="modal-header">
+        <h2 id="deck-modal-title">Master Deck</h2>
+        <button type="button" class="modal-close" id="btn-close-deck" aria-label="Close Deck">✕</button>
+      </div>
+      <div id="deck-modal-grid" class="modal-body deck-grid"></div>
+    </div>
+  </div>
+
+  <!-- Rich Tooltip Element -->
+  <div id="tooltip" class="spire-tooltip hidden" role="tooltip"></div>
+
+  <!-- Optional Theme CRT Scanlines Overlay -->
+  <div id="crt-overlay" class="crt-overlay" aria-hidden="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

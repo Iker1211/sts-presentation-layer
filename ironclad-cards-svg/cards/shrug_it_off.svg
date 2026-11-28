@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Shrug It Off - Ironclad Common Skill">
+  <title>Shrug It Off (SHRUG_IT_OFF)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_shrug_it_off_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_shrug_it_off_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_shrug_it_off_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_shrug_it_off_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9ba3ae"/>
+      <stop offset="52%" stop-color="#68707a"/>
+      <stop offset="100%" stop-color="#3e434b"/>
+    </linearGradient>
+    <linearGradient id="c_shrug_it_off_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_shrug_it_off_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_shrug_it_off_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_shrug_it_off_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_shrug_it_off_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_shrug_it_off_bg" cx="50%" cy="40%" r="74%">
+      <stop offset="0%" stop-color="#3c4352"/>
+      <stop offset="52%" stop-color="#1e1c26"/>
+      <stop offset="100%" stop-color="#0b0a0f"/>
+    </radialGradient>
+    <linearGradient id="a_shrug_it_off_armor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96a3b5"/>
+      <stop offset="36%" stop-color="#4e5868"/>
+      <stop offset="100%" stop-color="#1c2028"/>
+    </linearGradient>
+    <linearGradient id="a_shrug_it_off_cape" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c191c"/>
+      <stop offset="100%" stop-color="#2c070b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_shrug_it_off_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_shrug_it_off_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_shrug_it_off_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_shrug_it_off_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_shrug_it_off_bg)"/>
+    <!-- Subtle steel defensive halo behind shoulders -->
+    <ellipse cx="150" cy="144" rx="92" ry="56" fill="#7da4c8" opacity="0.1"/>
+    <!-- Broad-shouldered Ironclad Upper Torso -->
+    <g>
+      <!-- Crimson battle cloak drape -->
+      <path d="M 68 176 L 54 222 L 246 222 L 232 176 Z" fill="url(#a_shrug_it_off_cape)"/>
+      <!-- Heavy chestplate -->
+      <path d="M 94 146 L 206 146 L 196 222 L 104 222 Z" fill="#2e3440" stroke="#11141a" stroke-width="2"/>
+      <polygon points="150,154 176,174 168,216 150,222 132,216 124,174" fill="#3f4756" stroke="#11141a" stroke-width="1.5"/>
+      <!-- Massive Left Pauldron -->
+      <path d="M 62 184 Q 58 134 94 122 Q 124 114 134 148 Q 112 162 96 188 Z" fill="url(#a_shrug_it_off_armor)" stroke="#11141a" stroke-width="2.2"/>
+      <path d="M 68 152 Q 94 134 128 140" fill="none" stroke="#dce8f5" stroke-width="2" stroke-opacity="0.72"/>
+      <!-- Massive Right Pauldron -->
+      <path d="M 238 184 Q 242 134 206 122 Q 176 114 166 148 Q 188 162 204 188 Z" fill="url(#a_shrug_it_off_armor)" stroke="#11141a" stroke-width="2.2"/>
+      <path d="M 232 152 Q 206 134 172 140" fill="none" stroke="#dce8f5" stroke-width="2" stroke-opacity="0.72"/>
+      <!-- Defiant slightly tilted horned Ironclad helm -->
+      <path d="M 128 136 L 128 102 Q 134 82 152 82 Q 170 84 174 104 L 172 138 L 150 148 Z" fill="url(#a_shrug_it_off_armor)" stroke="#11141a" stroke-width="2"/>
+      <path d="M 130 98 Q 112 86 110 68 Q 122 80 134 90 Z" fill="#6b7585" stroke="#11141a" stroke-width="1.4"/>
+      <path d="M 172 98 Q 190 86 192 68 Q 180 80 168 90 Z" fill="#6b7585" stroke="#11141a" stroke-width="1.4"/>
+      <polygon points="134,110 168,112 164,120 136,118" fill="#100b10"/>
+      <line x1="140" y1="114" x2="148" y2="115" stroke="#ff7a38" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="156" y1="115" x2="164" y2="115" stroke="#ff7a38" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <!-- Incoming Arrow #1 bouncing off Left Pauldron -->
+    <line x1="36" y1="88" x2="90" y2="124" stroke="#8592a6" stroke-width="1.8" stroke-dasharray="5 3" stroke-opacity="0.65"/>
+    <g transform="translate(88, 122) rotate(-42)">
+      <line x1="0" y1="0" x2="0" y2="-48" stroke="#c49a6c" stroke-width="2.4"/>
+      <polygon points="0,4 -4,-6 4,-6" fill="#dce6f2"/>
+      <polygon points="0,-46 -6,-56 0,-52 6,-56" fill="#b82424"/>
+    </g>
+    <!-- Incoming Throwing Blade bouncing off Right Pauldron -->
+    <line x1="264" y1="84" x2="210" y2="122" stroke="#8592a6" stroke-width="1.8" stroke-dasharray="5 3" stroke-opacity="0.65"/>
+    <g transform="translate(212, 120) rotate(36)">
+      <polygon points="0,0 -5,-26 0,-36 5,-26" fill="#d8e4f2" stroke="#151922" stroke-width="1.2"/>
+      <rect x="-7" y="-26" width="14" height="3.5" fill="#705038"/>
+      <rect x="-2.2" y="-38" width="4.4" height="12" fill="#3a221a"/>
+    </g>
+    <!-- Crisp metallic clang starbursts & bouncing sparks -->
+    <polygon points="90,124 98,112 96,124 108,124 96,130 98,140 88,130 76,132 86,124 78,114" fill="#fff8d0"/>
+    <polygon points="210,122 218,110 216,122 228,122 216,128 218,138 208,128 196,130 206,122 198,112" fill="#fff8d0"/>
+    <circle cx="64" cy="108" r="2.2" fill="#ffe18c"/>
+    <circle cx="104" cy="102" r="2" fill="#ffae38"/>
+    <circle cx="236" cy="106" r="2.2" fill="#ffe18c"/>
+    <circle cx="196" cy="100" r="2" fill="#ffae38"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_shrug_it_off_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_shrug_it_off_banner)" stroke="#cdd4de" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Shrug It Off</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Shrug It Off</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_shrug_it_off_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_shrug_it_off_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_shrug_it_off_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="311.9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6">Gain <tspan fill="#ffffff" font-weight="700">8</tspan> <tspan fill="#f7ca65" font-weight="700">Block</tspan>. Draw <tspan fill="#ffffff" font-weight="700">1</tspan> card.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#b5bec9" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#eef2f7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#c9d0da" letter-spacing="1.1">COMMON</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 11 Block</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">11/75</text>
+</svg>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Entrench - Ironclad Uncommon Skill">
+  <title>Entrench (ENTRENCH)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_entrench_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_entrench_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_entrench_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_entrench_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57c1ec"/>
+      <stop offset="52%" stop-color="#267ba3"/>
+      <stop offset="100%" stop-color="#144864"/>
+    </linearGradient>
+    <linearGradient id="c_entrench_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_entrench_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_entrench_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_entrench_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_entrench_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <linearGradient id="a_entrench_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17202e"/>
+      <stop offset="55%" stop-color="#273447"/>
+      <stop offset="100%" stop-color="#0d121a"/>
+    </linearGradient>
+    <linearGradient id="a_entrench_steel_hi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3edf7"/>
+      <stop offset="40%" stop-color="#92a1b5"/>
+      <stop offset="78%" stop-color="#4b5769"/>
+      <stop offset="100%" stop-color="#232a36"/>
+    </linearGradient>
+    <linearGradient id="a_entrench_steel_mid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9aa9bd"/>
+      <stop offset="55%" stop-color="#4e5b6e"/>
+      <stop offset="100%" stop-color="#1c232e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_entrench_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_entrench_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_entrench_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_entrench_artclip)">
+      <rect x="24" y="50" width="252" height="174" fill="url(#a_entrench_bg)"/>
+      <!-- Atmospheric bastion glow behind chevron wall -->
+      <ellipse cx="150" cy="116" rx="108" ry="64" fill="#82b4e6" fill-opacity="0.16"/>
+      <!-- Rear outer fortress shields (left & right wings) -->
+      <path d="M 30 96 L 78 86 L 84 198 L 42 214 L 30 184 Z" fill="#323d4d" stroke="#8596ad" stroke-width="1.8"/>
+      <path d="M 270 96 L 222 86 L 216 198 L 258 214 L 270 184 Z" fill="#323d4d" stroke="#8596ad" stroke-width="1.8"/>
+      <!-- Mid interlocking chevron shields -->
+      <path d="M 62 82 L 118 72 L 122 194 L 84 216 L 56 186 Z" fill="url(#a_entrench_steel_mid)" stroke="#d4a657" stroke-width="2"/>
+      <path d="M 238 82 L 182 72 L 178 194 L 216 216 L 244 186 Z" fill="url(#a_entrench_steel_mid)" stroke="#d4a657" stroke-width="2"/>
+      <!-- Chevron reinforcement ribs on mid shields -->
+      <polyline points="68,124 90,108 114,124" fill="none" stroke="#dbe7f5" stroke-opacity="0.55" stroke-width="2.5"/>
+      <polyline points="68,154 90,138 114,154" fill="none" stroke="#dbe7f5" stroke-opacity="0.45" stroke-width="2.5"/>
+      <polyline points="232,124 210,108 186,124" fill="none" stroke="#dbe7f5" stroke-opacity="0.55" stroke-width="2.5"/>
+      <polyline points="232,154 210,138 186,154" fill="none" stroke="#dbe7f5" stroke-opacity="0.45" stroke-width="2.5"/>
+      <!-- Massive central keystone fortress shield -->
+      <path d="M 104 72 L 150 58 L 196 72 L 192 178 L 150 218 L 108 178 Z" fill="url(#a_entrench_steel_hi)" stroke="#1a2029" stroke-width="2.8"/>
+      <path d="M 112 80 L 150 68 L 188 80 L 184 172 L 150 206 L 116 172 Z" fill="none" stroke="#e0b25e" stroke-width="2.2"/>
+      <!-- Central bold raised ridge & metallic sheen band -->
+      <polygon points="150,68 188,80 184,172 150,206" fill="#18202c" fill-opacity="0.28"/>
+      <polygon points="114,114 186,84 186,102 114,132" fill="#ffffff" fill-opacity="0.24"/>
+      <line x1="150" y1="66" x2="150" y2="208" stroke="#f0f7ff" stroke-opacity="0.85" stroke-width="2.2"/>
+      <!-- Interlocking central chevron brace & iron rivets -->
+      <polygon points="118,126 150,104 182,126 182,140 150,118 118,140" fill="#323d4f" stroke="#d4a657" stroke-width="1.4"/>
+      <circle cx="120" cy="86" r="2.2" fill="#edf4fc"/>
+      <circle cx="180" cy="86" r="2.2" fill="#edf4fc"/>
+      <circle cx="122" cy="166" r="2.2" fill="#edf4fc"/>
+      <circle cx="178" cy="166" r="2.2" fill="#edf4fc"/>
+      <circle cx="150" cy="84" r="2.6" fill="#ffd984"/>
+      <!-- Deflection glint star at upper crest -->
+      <polygon points="150,52 153,62 163,65 153,68 150,78 147,68 137,65 147,62" fill="#ffffff"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_entrench_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_entrench_banner)" stroke="#8be0ff" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Entrench</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Entrench</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_entrench_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_entrench_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">2</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">2</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_entrench_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="311.9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6">Double your <tspan fill="#f7ca65" font-weight="700">Block</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#4bc2f0" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#c9f2ff" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#7fd4f7" letter-spacing="1.1">UNCOMMON</text>
+
+  <text x="183" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ Cost 1</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">36/75</text>
+</svg>

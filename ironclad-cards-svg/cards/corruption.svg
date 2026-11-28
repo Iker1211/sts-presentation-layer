@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Corruption - Ironclad Rare Power">
+  <title>Corruption (CORRUPTION)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_corruption_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_corruption_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_corruption_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2cb6b"/>
+      <stop offset="50%" stop-color="#9e6821"/>
+      <stop offset="100%" stop-color="#4a2c09"/>
+    </linearGradient>
+    <linearGradient id="c_corruption_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8be4a"/>
+      <stop offset="52%" stop-color="#b37714"/>
+      <stop offset="100%" stop-color="#633c06"/>
+    </linearGradient>
+    <linearGradient id="c_corruption_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_corruption_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_corruption_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_corruption_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_corruption_artclip"><ellipse cx="150" cy="138" rx="108" ry="82"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_corruption_bg" cx="50%" cy="50%" r="62%">
+      <stop offset="0%" stop-color="#69125c"/>
+      <stop offset="48%" stop-color="#2c0738"/>
+      <stop offset="100%" stop-color="#0b0214"/>
+    </radialGradient>
+    <linearGradient id="a_corruption_flame" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5e0d8c"/>
+      <stop offset="50%" stop-color="#c9186b"/>
+      <stop offset="100%" stop-color="#ff85c0"/>
+    </linearGradient>
+    <linearGradient id="a_corruption_skull" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dfd0e8"/>
+      <stop offset="55%" stop-color="#8b7699"/>
+      <stop offset="100%" stop-color="#362442"/>
+    </linearGradient>
+    <radialGradient id="a_corruption_eye" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#ff66b8"/>
+      <stop offset="100%" stop-color="#9e0d6e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_corruption_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_corruption_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_corruption_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_corruption_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_corruption_bg)"/>
+    <!-- Spiraling Violet-Crimson Cursed Flames -->
+    <path d="M 82 178 C 56 138 78 76 144 68 C 110 88 94 128 110 166 Z" fill="url(#a_corruption_flame)" opacity="0.78"/>
+    <path d="M 218 96 C 244 136 222 198 156 206 C 190 186 206 146 190 108 Z" fill="url(#a_corruption_flame)" opacity="0.78"/>
+    <path d="M 96 76 C 142 54 198 66 218 108 C 186 84 146 78 106 96 Z" fill="#a61472" opacity="0.65"/>
+    <path d="M 204 196 C 158 218 102 206 82 164 C 114 188 154 194 194 176 Z" fill="#7c109e" opacity="0.65"/>
+    <!-- Dissolving Burning Card Shards Orbiting the Skull -->
+    <g>
+      <polygon points="72,110 92,102 98,128 78,136" fill="#2e1238" stroke="#ff66b8" stroke-width="1.3"/>
+      <path d="M 74 114 L 84 122 L 94 116" fill="none" stroke="#ff99d6" stroke-width="1.2"/>
+      <polygon points="208,100 228,110 220,136 200,126" fill="#2e1238" stroke="#ff66b8" stroke-width="1.3"/>
+      <path d="M 206 112 L 216 118 L 222 110" fill="none" stroke="#ff99d6" stroke-width="1.2"/>
+      <polygon points="84,162 102,156 106,178 90,184" fill="#240e2e" stroke="#cc33ff" stroke-width="1.2"/>
+      <polygon points="198,158 216,164 210,186 192,178" fill="#240e2e" stroke="#cc33ff" stroke-width="1.2"/>
+    </g>
+    <!-- Horned Cracked Demonic Skull -->
+    <path d="M 124 106 Q 108 86 106 72 Q 120 84 134 96 Z" fill="#4f3661" stroke="#1b0926" stroke-width="1.3"/>
+    <path d="M 176 106 Q 192 86 194 72 Q 180 84 166 96 Z" fill="#4f3661" stroke="#1b0926" stroke-width="1.3"/>
+    <path d="M 118 124 C 118 92 182 92 182 124 C 182 142 174 154 168 164 L 166 184 L 134 184 L 132 164 C 126 154 118 142 118 124 Z" fill="url(#a_corruption_skull)" stroke="#1b0826" stroke-width="1.8"/>
+    <!-- Glowing Cursed Skull Cracks -->
+    <path d="M 150 98 L 145 114 L 154 124 L 148 134" fill="none" stroke="#ff409c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 168 106 L 162 118 L 172 124" fill="none" stroke="#d94dff" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Blazing Amethyst-Crimson Eye Sockets -->
+    <ellipse cx="136" cy="134" rx="11" ry="9" fill="#180421"/>
+    <ellipse cx="164" cy="134" rx="11" ry="9" fill="#180421"/>
+    <circle cx="136" cy="134" r="9" fill="url(#a_corruption_eye)"/>
+    <circle cx="164" cy="134" r="9" fill="url(#a_corruption_eye)"/>
+    <!-- Nasal Cavity & Grinning Teeth -->
+    <polygon points="150,144 145,155 155,155" fill="#1a0524"/>
+    <line x1="140" y1="168" x2="140" y2="182" stroke="#1e0729" stroke-width="2"/>
+    <line x1="147" y1="169" x2="147" y2="183" stroke="#1e0729" stroke-width="2"/>
+    <line x1="153" y1="169" x2="153" y2="183" stroke="#1e0729" stroke-width="2"/>
+    <line x1="160" y1="168" x2="160" y2="182" stroke="#1e0729" stroke-width="2"/>
+    <!-- Dissolving Ash Sparks -->
+    <circle cx="88" cy="94" r="2.5" fill="#ff85d0"/>
+    <circle cx="214" cy="92" r="2.5" fill="#ff85d0"/>
+    <circle cx="122" cy="196" r="2.2" fill="#d966ff"/>
+    <circle cx="178" cy="194" r="2.2" fill="#d966ff"/>
+  </g>
+    <ellipse cx="150" cy="138" rx="109" ry="83" fill="none" stroke="#140908" stroke-width="7"/>
+    <ellipse cx="150" cy="138" rx="109" ry="83" fill="none" stroke="url(#c_corruption_frame)" stroke-width="3.8"/>
+    <ellipse cx="150" cy="138" rx="103" ry="77" fill="none" stroke="#fff0b5" stroke-opacity="0.28" stroke-width="1"/>
+    <circle cx="42" cy="138" r="4" fill="url(#c_corruption_frame)" stroke="#1b0c09" stroke-width="1"/>
+    <circle cx="258" cy="138" r="4" fill="url(#c_corruption_frame)" stroke="#1b0c09" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_corruption_banner)" stroke="#ffe894" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Corruption</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Corruption</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_corruption_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_corruption_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">3</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">3</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_corruption_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#e8ba55" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#3b230b" stroke="#e8ba55" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffe7a8" letter-spacing="1.8">POWER</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="302.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Skills</tspan> cost <tspan fill="#ffffff" font-weight="700">0</tspan>. Whenever you</text>
+    <text x="150" y="321.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">play a <tspan fill="#f7ca65" font-weight="700">Skill</tspan>, <tspan fill="#f7ca65" font-weight="700">Exhaust</tspan> it.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#f5c547" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#fff6c7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#f6d16e" letter-spacing="1.1">RARE</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ Cost 2</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">65/75</text>
+</svg>

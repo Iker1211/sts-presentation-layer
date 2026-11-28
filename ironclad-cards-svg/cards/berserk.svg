@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Berserk - Ironclad Rare Power">
+  <title>Berserk (BERSERK)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_berserk_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_berserk_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_berserk_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2cb6b"/>
+      <stop offset="50%" stop-color="#9e6821"/>
+      <stop offset="100%" stop-color="#4a2c09"/>
+    </linearGradient>
+    <linearGradient id="c_berserk_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8be4a"/>
+      <stop offset="52%" stop-color="#b37714"/>
+      <stop offset="100%" stop-color="#633c06"/>
+    </linearGradient>
+    <linearGradient id="c_berserk_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_berserk_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_berserk_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_berserk_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_berserk_artclip"><ellipse cx="150" cy="138" rx="108" ry="82"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_berserk_bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#b81b0c"/>
+      <stop offset="48%" stop-color="#4d080d"/>
+      <stop offset="100%" stop-color="#120205"/>
+    </radialGradient>
+    <linearGradient id="a_berserk_mask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a7c7a"/>
+      <stop offset="45%" stop-color="#45393c"/>
+      <stop offset="100%" stop-color="#171014"/>
+    </linearGradient>
+    <radialGradient id="a_berserk_rage" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe878" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#ff3814" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#360408" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_berserk_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_berserk_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_berserk_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_berserk_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_berserk_bg)"/>
+    <!-- Fierce Spiky Radial Rage Energy -->
+    <circle cx="150" cy="136" r="76" fill="url(#a_berserk_rage)"/>
+    <polygon points="150,56 162,92 198,68 182,106 232,102 196,132 238,158 192,162 212,202 168,180 150,216 132,180 88,202 108,162 62,158 104,132 68,102 118,106 102,68 138,92" fill="#ff3b14" opacity="0.34"/>
+    <!-- Crackling Crimson-Orange Lightning Bolts -->
+    <polyline points="62,92 86,104 78,118 106,126" fill="none" stroke="#ffdd66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="238,92 214,104 222,118 194,126" fill="none" stroke="#ffdd66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="72,184 96,166 90,152 114,148" fill="none" stroke="#ff882b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="228,184 204,166 210,152 186,148" fill="none" stroke="#ff882b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Unhinged Fractured Ironclad War Mask -->
+    <path d="M 110 102 Q 150 76 190 102 L 196 154 L 174 190 L 150 202 L 126 190 L 104 154 Z" fill="url(#a_berserk_mask)" stroke="#ff6624" stroke-width="2"/>
+    <!-- Jagged Broken Horn Stubs -->
+    <polygon points="116,98 96,74 128,88" fill="#3a2f33" stroke="#ff8533" stroke-width="1.3"/>
+    <polygon points="184,98 204,74 172,88" fill="#3a2f33" stroke="#ff8533" stroke-width="1.3"/>
+    <!-- Molten Energy Cracks Splitting the Mask -->
+    <path d="M 150 86 L 146 106 L 154 118 L 150 132" fill="none" stroke="#ffae2b" stroke-width="2.2"/>
+    <path d="M 110 136 L 124 146 L 118 162" fill="none" stroke="#ff6614" stroke-width="2"/>
+    <path d="M 190 136 L 176 146 L 182 162" fill="none" stroke="#ff6614" stroke-width="2"/>
+    <!-- Blazing Manic Eyes -->
+    <polygon points="118,118 144,128 136,136 120,130" fill="#1c0406" stroke="#ff7c1f" stroke-width="1.2"/>
+    <polygon points="182,118 156,128 164,136 180,130" fill="#1c0406" stroke="#ff7c1f" stroke-width="1.2"/>
+    <polygon points="122,122 140,129 134,133 123,128" fill="#fff8c4"/>
+    <polygon points="178,122 160,129 166,133 177,128" fill="#fff8c4"/>
+    <!-- Roaring Open Mask Maw & Jagged Grille Fangs -->
+    <path d="M 122 156 Q 150 144 178 156 L 172 184 Q 150 194 128 184 Z" fill="#240408" stroke="#ff8524" stroke-width="1.6"/>
+    <polygon points="130,156 136,170 142,154" fill="#ffe699"/>
+    <polygon points="144,154 150,172 156,154" fill="#ffffff"/>
+    <polygon points="158,154 164,170 170,156" fill="#ffe699"/>
+    <polygon points="134,184 140,172 146,186" fill="#ff9e33"/>
+    <polygon points="154,186 160,172 166,184" fill="#ff9e33"/>
+    <!-- Flying Fractured Armor Chips -->
+    <polygon points="88,124 98,118 96,130" fill="#635458" stroke="#ff8c2b" stroke-width="1"/>
+    <polygon points="212,124 202,118 204,130" fill="#635458" stroke="#ff8c2b" stroke-width="1"/>
+  </g>
+    <ellipse cx="150" cy="138" rx="109" ry="83" fill="none" stroke="#140908" stroke-width="7"/>
+    <ellipse cx="150" cy="138" rx="109" ry="83" fill="none" stroke="url(#c_berserk_frame)" stroke-width="3.8"/>
+    <ellipse cx="150" cy="138" rx="103" ry="77" fill="none" stroke="#fff0b5" stroke-opacity="0.28" stroke-width="1"/>
+    <circle cx="42" cy="138" r="4" fill="url(#c_berserk_frame)" stroke="#1b0c09" stroke-width="1"/>
+    <circle cx="258" cy="138" r="4" fill="url(#c_berserk_frame)" stroke="#1b0c09" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_berserk_banner)" stroke="#ffe894" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Berserk</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Berserk</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_berserk_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_berserk_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">0</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">0</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_berserk_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#e8ba55" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#3b230b" stroke="#e8ba55" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffe7a8" letter-spacing="1.8">POWER</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Gain <tspan fill="#ffffff" font-weight="700">2</tspan> <tspan fill="#f7ca65" font-weight="700">Vulnerable</tspan>. At the</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">start of your turn, gain <tspan fill="#ffffff" font-weight="700">1</tspan></text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Energy</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#f5c547" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#fff6c7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#f6d16e" letter-spacing="1.1">RARE</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 1 Vulnerable</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">68/75</text>
+</svg>

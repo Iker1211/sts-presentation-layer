@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Pommel Strike - Ironclad Common Attack">
+  <title>Pommel Strike (POMMEL_STRIKE)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_pommel_strike_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_pommel_strike_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_pommel_strike_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#8c2c23"/>
+      <stop offset="100%" stop-color="#40110e"/>
+    </linearGradient>
+    <linearGradient id="c_pommel_strike_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9ba3ae"/>
+      <stop offset="52%" stop-color="#68707a"/>
+      <stop offset="100%" stop-color="#3e434b"/>
+    </linearGradient>
+    <linearGradient id="c_pommel_strike_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_pommel_strike_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_pommel_strike_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_pommel_strike_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_pommel_strike_artclip"><path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_pommel_strike_bg" cx="56%" cy="54%" r="72%">
+      <stop offset="0%" stop-color="#802216"/>
+      <stop offset="48%" stop-color="#2e0c10"/>
+      <stop offset="100%" stop-color="#0d0508"/>
+    </radialGradient>
+    <radialGradient id="a_pommel_strike_orb" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#e8eff7"/>
+      <stop offset="42%" stop-color="#7c8796"/>
+      <stop offset="82%" stop-color="#313742"/>
+      <stop offset="100%" stop-color="#14171d"/>
+    </radialGradient>
+    <linearGradient id="a_pommel_strike_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe099"/>
+      <stop offset="50%" stop-color="#b87c34"/>
+      <stop offset="100%" stop-color="#452710"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_pommel_strike_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_pommel_strike_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_pommel_strike_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_pommel_strike_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_pommel_strike_bg)"/>
+    <!-- Perspective zoom convergence lines -->
+    <g stroke="#ff8232" stroke-opacity="0.34" stroke-width="1.6">
+      <line x1="162" y1="146" x2="36" y2="62"/>
+      <line x1="162" y1="146" x2="262" y2="64"/>
+      <line x1="162" y1="146" x2="268" y2="150"/>
+      <line x1="162" y1="146" x2="254" y2="218"/>
+      <line x1="162" y1="146" x2="46" y2="212"/>
+    </g>
+    <!-- Receding Sword Blade & Crossguard in dramatic foreshortening (upper-left) -->
+    <g>
+      <polygon points="38,54 68,54 114,98 96,112" fill="#636d7c" stroke="#13161c" stroke-width="1.6"/>
+      <line x1="52" y1="54" x2="104" y2="104" stroke="#dce6f2" stroke-width="1.6" stroke-opacity="0.65"/>
+      <!-- Horned crossguard receding -->
+      <path d="M 68 122 L 122 72 L 134 82 L 80 132 Z" fill="url(#a_pommel_strike_brass)" stroke="#180c08" stroke-width="1.8"/>
+      <!-- Leather-wrapped grip thickening toward viewer -->
+      <polygon points="94,108 118,86 154,122 126,148" fill="#421b14" stroke="#140908" stroke-width="2"/>
+      <line x1="102" y1="116" x2="126" y2="94" stroke="#a66b32" stroke-width="2.4"/>
+      <line x1="112" y1="126" x2="136" y2="104" stroke="#a66b32" stroke-width="2.4"/>
+      <line x1="122" y1="136" x2="146" y2="114" stroke="#a66b32" stroke-width="2.4"/>
+    </g>
+    <!-- Concentric Impact Shockwave Rings around Pommel Head -->
+    <circle cx="164" cy="148" r="56" fill="none" stroke="#ff7c24" stroke-width="2.2" stroke-opacity="0.52"/>
+    <circle cx="164" cy="148" r="40" fill="none" stroke="#ffd266" stroke-width="2.6" stroke-opacity="0.78"/>
+    <!-- Massive Ornate Spiked Iron Pommel smashing forward -->
+    <g>
+      <!-- Outer radiating iron spikes -->
+      <polygon points="158,108 168,84 178,108" fill="#c8d4e2" stroke="#14171e" stroke-width="1.5"/>
+      <polygon points="196,134 222,138 198,154" fill="#ffe6b0" stroke="#14171e" stroke-width="1.5"/>
+      <polygon points="184,174 202,196 168,184" fill="#9ea8b8" stroke="#14171e" stroke-width="1.5"/>
+      <polygon points="134,166 116,188 148,180" fill="#7c8696" stroke="#14171e" stroke-width="1.5"/>
+      <polygon points="188,118 212,102 198,132" fill="#dce6f2" stroke="#14171e" stroke-width="1.5"/>
+      <!-- Faceted iron pommel sphere -->
+      <circle cx="162" cy="146" r="34" fill="url(#a_pommel_strike_orb)" stroke="#14171e" stroke-width="2.4"/>
+      <!-- Engraved brass collar ring -->
+      <circle cx="162" cy="146" r="24" fill="none" stroke="url(#a_pommel_strike_brass)" stroke-width="4.2"/>
+      <!-- Central ruby/iron faceted boss -->
+      <polygon points="162,126 178,146 162,166 146,146" fill="#c4221c" stroke="#ffe099" stroke-width="1.6"/>
+      <polygon points="162,133 171,146 162,159 153,146" fill="#ff7c32" opacity="0.85"/>
+    </g>
+    <!-- Starburst impact flash right at pommel front -->
+    <polygon points="178,154 190,140 186,154 204,156 188,162 194,178 178,164 166,174 172,160 158,154 174,150" fill="#fff7cc"/>
+    <circle cx="180" cy="156" r="5" fill="#ffffff"/>
+    <circle cx="224" cy="116" r="2.4" fill="#ffcf5c"/>
+    <circle cx="220" cy="176" r="2.2" fill="#ff7324"/>
+  </g>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="#120708" stroke-width="6"/>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="url(#c_pommel_strike_frame)" stroke-width="3.2"/>
+    <path d="M 41 61 L 259 61 L 266 71 L 266 201 L 251 215 L 49 215 L 34 201 L 34 71 Z" fill="none" stroke="#ffd8c4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_pommel_strike_banner)" stroke="#cdd4de" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Pommel Strike</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Pommel Strike</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_pommel_strike_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_pommel_strike_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_pommel_strike_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#d97a58" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#4d1512" stroke="#d97a58" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffd5c2" letter-spacing="1.8">ATTACK</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="301.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6">Deal <tspan fill="#ffffff" font-weight="700">9</tspan> damage. Draw <tspan fill="#ffffff" font-weight="700">1</tspan></text>
+    <text x="150" y="322.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6">card.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#b5bec9" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#eef2f7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#c9d0da" letter-spacing="1.1">COMMON</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.1" font-weight="700" fill="#82e585">+ 10 dmg, draw 2</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">14/75</text>
+</svg>

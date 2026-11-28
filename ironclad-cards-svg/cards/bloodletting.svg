@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Bloodletting - Ironclad Uncommon Skill">
+  <title>Bloodletting (BLOODLETTING)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_bloodletting_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_bloodletting_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_bloodletting_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_bloodletting_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57c1ec"/>
+      <stop offset="52%" stop-color="#267ba3"/>
+      <stop offset="100%" stop-color="#144864"/>
+    </linearGradient>
+    <linearGradient id="c_bloodletting_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_bloodletting_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_bloodletting_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_bloodletting_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_bloodletting_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_bloodletting_bg" cx="56%" cy="54%" r="68%">
+      <stop offset="0%" stop-color="#450c14"/>
+      <stop offset="55%" stop-color="#21060b"/>
+      <stop offset="100%" stop-color="#0c0205"/>
+    </radialGradient>
+    <linearGradient id="a_bloodletting_iron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ca3b5"/>
+      <stop offset="50%" stop-color="#4a505e"/>
+      <stop offset="100%" stop-color="#1b1d24"/>
+    </linearGradient>
+    <linearGradient id="a_bloodletting_blade" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e3ebf5"/>
+      <stop offset="55%" stop-color="#8b96a8"/>
+      <stop offset="100%" stop-color="#3c4352"/>
+    </linearGradient>
+    <radialGradient id="a_bloodletting_energy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="45%" stop-color="#ffaa1c"/>
+      <stop offset="100%" stop-color="#d92114" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_bloodletting_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_bloodletting_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_bloodletting_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_bloodletting_artclip)">
+      <rect x="24" y="50" width="252" height="174" fill="url(#a_bloodletting_bg)"/>
+      <!-- Warm alchemical energy glow on right side -->
+      <ellipse cx="192" cy="158" rx="64" ry="56" fill="url(#a_bloodletting_energy)" fill-opacity="0.55"/>
+      <!-- Open armored gauntlet palm (left-center) -->
+      <path d="M 68 222 L 82 166 L 146 168 L 154 222 Z" fill="#2d313d" stroke="#14151c" stroke-width="2"/>
+      <!-- Splayed armored fingers -->
+      <path d="M 80 164 L 68 124 L 78 120 L 92 156 Z" fill="url(#a_bloodletting_iron)" stroke="#14151c" stroke-width="1.5"/>
+      <path d="M 94 156 L 90 106 L 102 104 L 106 152 Z" fill="url(#a_bloodletting_iron)" stroke="#14151c" stroke-width="1.5"/>
+      <path d="M 108 152 L 112 100 L 124 102 L 122 154 Z" fill="url(#a_bloodletting_iron)" stroke="#14151c" stroke-width="1.5"/>
+      <path d="M 124 154 L 134 112 L 144 116 L 136 160 Z" fill="url(#a_bloodletting_iron)" stroke="#14151c" stroke-width="1.5"/>
+      <path d="M 140 166 L 164 148 L 170 156 L 148 178 Z" fill="url(#a_bloodletting_iron)" stroke="#14151c" stroke-width="1.5"/>
+      <!-- Gauntlet palm plate & crimson blood slit -->
+      <path d="M 80 154 C 96 144 134 146 146 162 L 144 192 C 122 198 96 196 80 186 Z" fill="url(#a_bloodletting_iron)" stroke="#14151c" stroke-width="1.8"/>
+      <path d="M 92 158 Q 116 154 142 162" fill="none" stroke="#ff1e38" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M 96 158 Q 116 155 138 161" fill="none" stroke="#ff99a8" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Ceremonial curved iron ritual blade cutting across palm -->
+      <path d="M 90 156 C 126 144 164 126 198 92 C 184 124 150 148 106 162 Z" fill="url(#a_bloodletting_blade)" stroke="#1a1c24" stroke-width="1.6"/>
+      <path d="M 96 158 C 134 146 166 128 192 100" fill="none" stroke="#ff2942" stroke-width="1.8"/>
+      <!-- Ornate hilt & crossguard (upper-right) -->
+      <path d="M 192 84 L 210 102 L 204 106 L 188 90 Z" fill="#c99c4a" stroke="#24150c" stroke-width="1.4"/>
+      <line x1="200" y1="92" x2="226" y2="68" stroke="#522026" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="230" cy="65" r="5" fill="#d9a64e" stroke="#24150c" stroke-width="1.4"/>
+      <!-- Glowing ruby blood drops falling & transmuting into amber energy -->
+      <path d="M 122 162 C 122 174 117 180 122 184 C 127 180 122 174 122 162 Z" fill="#f0162c"/>
+      <path d="M 138 164 C 138 178 133 185 138 190 C 143 185 138 178 138 164 Z" fill="#ff293e"/>
+      <!-- Transmutation energy arc from ruby drops to golden orbs -->
+      <path d="M 138 190 Q 168 198 188 172 Q 204 150 222 134" fill="none" stroke="#ffae24" stroke-width="2.4" stroke-opacity="0.75" stroke-dasharray="6 3"/>
+      <path d="M 124 186 Q 158 212 198 188 Q 222 174 236 146" fill="none" stroke="#ff5e1f" stroke-width="1.8" stroke-opacity="0.6"/>
+      <!-- Rising bright amber energy orbs & 4-point spark stars -->
+      <circle cx="164" cy="186" r="5" fill="#ff6b1c"/>
+      <circle cx="164" cy="186" r="2.2" fill="#fff4b8"/>
+      <circle cx="188" cy="170" r="6.5" fill="#ffb824"/>
+      <circle cx="188" cy="170" r="3" fill="#ffffff"/>
+      <polygon points="212,130 216,142 228,146 216,150 212,162 208,150 196,146 208,142" fill="#ffe678"/>
+      <polygon points="212,136 214,144 222,146 214,148 212,156 210,148 202,146 210,144" fill="#ffffff"/>
+      <polygon points="236,110 238,118 246,120 238,122 236,130 234,122 226,120 234,118" fill="#ffd257"/>
+      <circle cx="196" cy="128" r="2.2" fill="#fff2a6"/>
+      <circle cx="232" cy="166" r="2.4" fill="#ff9d24"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_bloodletting_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_bloodletting_banner)" stroke="#8be0ff" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Bloodletting</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Bloodletting</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_bloodletting_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_bloodletting_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">0</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">0</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_bloodletting_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="311.9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6">Lose <tspan fill="#ffffff" font-weight="700">3</tspan> HP. Gain <tspan fill="#ffffff" font-weight="700">2</tspan> <tspan fill="#f7ca65" font-weight="700">Energy</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#4bc2f0" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#c9f2ff" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#7fd4f7" letter-spacing="1.1">UNCOMMON</text>
+
+  <text x="183" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 3 Energy</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">30/75</text>
+</svg>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Flex - Ironclad Common Skill">
+  <title>Flex (FLEX)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_flex_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_flex_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_flex_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_flex_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9ba3ae"/>
+      <stop offset="52%" stop-color="#68707a"/>
+      <stop offset="100%" stop-color="#3e434b"/>
+    </linearGradient>
+    <linearGradient id="c_flex_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_flex_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_flex_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_flex_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_flex_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_flex_bg" cx="54%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#9e3814"/>
+      <stop offset="48%" stop-color="#451110"/>
+      <stop offset="100%" stop-color="#140507"/>
+    </radialGradient>
+    <linearGradient id="a_flex_skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d47d58"/>
+      <stop offset="48%" stop-color="#8c3b28"/>
+      <stop offset="100%" stop-color="#3b1411"/>
+    </linearGradient>
+    <linearGradient id="a_flex_iron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ea8b6"/>
+      <stop offset="50%" stop-color="#4d5460"/>
+      <stop offset="100%" stop-color="#1c1f26"/>
+    </linearGradient>
+    <radialGradient id="a_flex_surge" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4ad" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#ff7e1f" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#c41a14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_flex_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_flex_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_flex_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_flex_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_flex_bg)"/>
+    <!-- Radiating golden-red power surge rays -->
+    <g opacity="0.45">
+      <polygon points="154,132 138,54 166,54" fill="#ffb838"/>
+      <polygon points="154,132 224,62 246,84" fill="#ff7324"/>
+      <polygon points="154,132 268,128 268,154" fill="#ff9e32"/>
+      <polygon points="154,132 70,64 96,56" fill="#ff641f"/>
+      <polygon points="154,132 42,118 46,96" fill="#e63a18"/>
+    </g>
+    <circle cx="152" cy="128" r="64" fill="url(#a_flex_surge)"/>
+    <!-- Spiked iron shoulder pauldron on right -->
+    <path d="M 186 142 Q 214 128 242 152 L 246 212 L 184 212 Z" fill="url(#a_flex_iron)" stroke="#14090a" stroke-width="2"/>
+    <polygon points="216,138 238,112 234,148" fill="#7c8694" stroke="#14090a" stroke-width="1.6"/>
+    <!-- Sculpted Muscular Flexing Arm -->
+    <g>
+      <!-- Massive bulging bicep & triceps -->
+      <path d="M 102 184 Q 112 146 142 126 Q 174 106 200 138 Q 212 162 192 188 Q 162 204 114 198 Z" fill="url(#a_flex_skin)" stroke="#1c0908" stroke-width="2.2"/>
+      <!-- Bicep specular highlight -->
+      <path d="M 134 138 Q 158 122 182 136 Q 162 134 142 148 Z" fill="#ffb88c" opacity="0.52"/>
+      <!-- Forearm bending up to fist -->
+      <path d="M 114 196 Q 82 186 78 148 Q 76 118 96 98 L 126 112 Q 114 134 124 166 Z" fill="url(#a_flex_skin)" stroke="#1c0908" stroke-width="2.2"/>
+      <!-- Glowing pulsing magma veins across bicep & forearm -->
+      <path d="M 128 164 Q 148 140 170 144 M 150 146 Q 164 158 182 160 M 96 156 Q 104 138 114 124" fill="none" stroke="#ff661a" stroke-width="3.6" stroke-linecap="round" opacity="0.8"/>
+      <path d="M 128 164 Q 148 140 170 144 M 150 146 Q 164 158 182 160 M 96 156 Q 104 138 114 124" fill="none" stroke="#fff3a8" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Armored iron bracer & leather straps -->
+      <path d="M 78 142 L 122 134 L 124 162 L 84 168 Z" fill="url(#a_flex_iron)" stroke="#12090a" stroke-width="1.8"/>
+      <line x1="82" y1="150" x2="122" y2="144" stroke="#d99a4e" stroke-width="2"/>
+      <circle cx="96" cy="158" r="2.3" fill="#ffe0a6"/>
+      <circle cx="112" cy="154" r="2.3" fill="#ffe0a6"/>
+      <!-- Clenched iron gauntlet fist -->
+      <path d="M 84 102 Q 86 80 112 78 Q 134 80 136 100 L 128 118 L 92 118 Z" fill="url(#a_flex_iron)" stroke="#12090a" stroke-width="2"/>
+      <!-- Knuckle ridges -->
+      <line x1="98" y1="82" x2="98" y2="102" stroke="#181b22" stroke-width="1.8"/>
+      <line x1="110" y1="80" x2="110" y2="102" stroke="#181b22" stroke-width="1.8"/>
+      <line x1="122" y1="82" x2="122" y2="102" stroke="#181b22" stroke-width="1.8"/>
+      <path d="M 94 102 L 126 102" stroke="#ffd27d" stroke-width="1.6" stroke-opacity="0.75"/>
+    </g>
+    <!-- Power flex shock-arcs & embers -->
+    <path d="M 132 106 Q 158 88 188 106" fill="none" stroke="#ffe588" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 140 96 Q 160 82 182 96" fill="none" stroke="#ff7c24" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="158" cy="80" r="2.6" fill="#fff5b8"/>
+    <circle cx="72" cy="96" r="2.2" fill="#ffae38"/>
+    <circle cx="204" cy="100" r="2.4" fill="#ff7324"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_flex_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_flex_banner)" stroke="#cdd4de" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Flex</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Flex</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_flex_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_flex_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">0</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">0</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_flex_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Gain <tspan fill="#ffffff" font-weight="700">2</tspan> <tspan fill="#f7ca65" font-weight="700">Strength</tspan>. At the end</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">of this turn, lose <tspan fill="#ffffff" font-weight="700">2</tspan></text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Strength</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#b5bec9" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#eef2f7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#c9d0da" letter-spacing="1.1">COMMON</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 4 Strength</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">07/75</text>
+</svg>

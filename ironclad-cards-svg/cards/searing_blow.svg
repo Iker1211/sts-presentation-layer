@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Searing Blow - Ironclad Uncommon Attack">
+  <title>Searing Blow (SEARING_BLOW)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_searing_blow_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_searing_blow_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_searing_blow_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#8c2c23"/>
+      <stop offset="100%" stop-color="#40110e"/>
+    </linearGradient>
+    <linearGradient id="c_searing_blow_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57c1ec"/>
+      <stop offset="52%" stop-color="#267ba3"/>
+      <stop offset="100%" stop-color="#144864"/>
+    </linearGradient>
+    <linearGradient id="c_searing_blow_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_searing_blow_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_searing_blow_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_searing_blow_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_searing_blow_artclip"><path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_searing_blow_bg" cx="56%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#6e1d08"/>
+      <stop offset="48%" stop-color="#300a06"/>
+      <stop offset="100%" stop-color="#110404"/>
+    </radialGradient>
+    <radialGradient id="a_searing_blow_flare" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#ffea80" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#ff6212" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#a81208" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a_searing_blow_blade" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff6214"/>
+      <stop offset="35%" stop-color="#ffd247"/>
+      <stop offset="72%" stop-color="#fff8bf"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_searing_blow_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_searing_blow_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_searing_blow_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_searing_blow_artclip)">
+      <rect x="24" y="50" width="252" height="174" fill="url(#a_searing_blow_bg)"/>
+      <!-- Intense furnace bloom behind blade -->
+      <ellipse cx="164" cy="122" rx="92" ry="74" transform="rotate(-38 164 122)" fill="url(#a_searing_blow_flare)"/>
+      <!-- Roaring heat flames licking upward off the blade -->
+      <path d="M 106 164 C 102 128 130 98 144 68 C 148 92 162 84 182 58 C 186 84 212 72 232 62 C 224 94 202 114 196 138 C 166 154 136 166 106 164 Z" fill="#e6300c" fill-opacity="0.58"/>
+      <path d="M 118 158 C 122 132 146 106 166 80 C 172 96 196 80 220 68 C 210 96 184 122 164 146 Z" fill="#ff9e1c" fill-opacity="0.62"/>
+      <!-- Greatsword blackened iron grip & horned crossguard -->
+      <line x1="64" y1="208" x2="104" y2="174" stroke="#2c242b" stroke-width="10" stroke-linecap="round"/>
+      <line x1="68" y1="204" x2="100" y2="178" stroke="#664038" stroke-width="4" stroke-dasharray="5 4"/>
+      <circle cx="60" cy="211" r="7.5" fill="#473c45" stroke="#161015" stroke-width="1.8"/>
+      <path d="M 80 156 L 106 168 L 128 194 L 112 192 L 96 178 L 78 168 Z" fill="#3a3038" stroke="#ff7a24" stroke-width="1.4"/>
+      <!-- Massive incandescent molten greatsword blade -->
+      <polygon points="102,164 208,66 234,60 226,86 120,180" fill="#ff3b0c"/>
+      <polygon points="106,166 208,70 230,64 222,84 118,176" fill="url(#a_searing_blow_blade)"/>
+      <!-- White-hot superheated central spine -->
+      <polygon points="114,168 212,76 226,68 218,80 120,172" fill="#ffffff"/>
+      <!-- Furnace lens flare star at blade sweet-spot -->
+      <polygon points="178,76 182,102 208,106 182,110 178,136 174,110 148,106 174,102" fill="#ffffff" fill-opacity="0.92"/>
+      <circle cx="178" cy="106" r="10" fill="#ffffff"/>
+      <!-- Rising fiery golden sparks & slag streaks -->
+      <g stroke="#ffe680" stroke-linecap="round">
+        <line x1="94" y1="130" x2="100" y2="112" stroke-width="2"/>
+        <line x1="138" y1="184" x2="148" y2="164" stroke-width="2.2"/>
+        <line x1="204" y1="146" x2="216" y2="124" stroke-width="2"/>
+        <line x1="234" y1="116" x2="244" y2="96" stroke-width="1.8"/>
+        <line x1="126" y1="90" x2="134" y2="70" stroke-width="1.8"/>
+      </g>
+      <circle cx="88" cy="108" r="2.2" fill="#ffd966"/>
+      <circle cx="148" cy="64" r="2.4" fill="#ffffff"/>
+      <circle cx="240" cy="84" r="2.6" fill="#fff099"/>
+      <circle cx="192" cy="164" r="2.4" fill="#ff8c1a"/>
+      <circle cx="164" cy="196" r="2.2" fill="#ffb838"/>
+      <circle cx="222" cy="176" r="2" fill="#ff5414"/>
+  </g>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="#120708" stroke-width="6"/>
+    <path d="M 36 56 L 264 56 L 272 68 L 272 204 L 254 220 L 46 220 L 28 204 L 28 68 Z" fill="none" stroke="url(#c_searing_blow_frame)" stroke-width="3.2"/>
+    <path d="M 41 61 L 259 61 L 266 71 L 266 201 L 251 215 L 49 215 L 34 201 L 34 71 Z" fill="none" stroke="#ffd8c4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_searing_blow_banner)" stroke="#8be0ff" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Searing Blow</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Searing Blow</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_searing_blow_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_searing_blow_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">2</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">2</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_searing_blow_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#d97a58" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#4d1512" stroke="#d97a58" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ffd5c2" letter-spacing="1.8">ATTACK</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Deal <tspan fill="#ffffff" font-weight="700">12</tspan> damage. Can be</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">upgraded any number of</text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">times.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#4bc2f0" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#c9f2ff" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#7fd4f7" letter-spacing="1.1">UNCOMMON</text>
+
+  <text x="183" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 16 dmg (+∞)</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">33/75</text>
+</svg>

@@ -1,0 +1,903 @@
+/* ==========================================================================
+   themes/solarpunk.css — Solarpunk Alquemy Augmented 8-Bit Presentation Theme
+   All overrides strictly scoped to :root[data-theme="solarpunk"]
+   ========================================================================== */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/assets/solarpunk/fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  src: url("/assets/solarpunk/fonts/Silkscreen-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  src: url("/assets/solarpunk/fonts/Silkscreen-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root[data-theme="solarpunk"] {
+  --bg-void: #070b10;
+  --bg-obsidian: #0d151c;
+  --bg-panel: #0e191e;
+  --bg-panel-elevated: #14272f;
+  --bg-iron: #1b3f45;
+
+  --border-bronze: rgba(163, 117, 63, 0.62);
+  --border-bronze-strong: rgba(239, 191, 76, 0.78);
+  --border-crimson: rgba(224, 82, 74, 0.58);
+
+  --text-ivory: #f6e7c6;
+  --text-parchment: #cfe5d4;
+  --text-muted: #6fb2a5;
+
+  --crimson-deep: #5a2418;
+  --crimson: #c8402f;
+  --crimson-bright: #e8704a;
+
+  --gold: #efbf4c;
+  --gold-bright: #f6e7c6;
+  --gold-deep: #a3753f;
+
+  --block-blue: #8fd3e8;
+  --block-glow: #b9f2a6;
+
+  --upgrade-green: #79c37c;
+  --upgrade-glow: rgba(121, 195, 124, 0.58);
+
+  --font-display: "Press Start 2P", "Silkscreen", monospace;
+  --font-ui: "Silkscreen", ui-monospace, monospace;
+  --font-mono: "Silkscreen", ui-monospace, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+}
+
+:root[data-theme="solarpunk"] body,
+:root[data-theme="solarpunk"] .app-shell {
+  background: radial-gradient(ellipse at 50% 0%, #122730 0%, #09131a 60%, #070b10 100%);
+}
+
+/* CRT Scanlines & Vignette Overlay (crt.gdshader port) */
+:root[data-theme="solarpunk"] .crt-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.11) 2px,
+      rgba(0, 0, 0, 0.11) 4px
+    ),
+    radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(4, 8, 12, 0.42) 100%);
+}
+
+/* Carved Brass Pixel Bevels & Compact Top HUD */
+:root[data-theme="solarpunk"] .spire-hud,
+:root[data-theme="solarpunk"] .relic-shelf,
+:root[data-theme="solarpunk"] .playback-bar {
+  background: linear-gradient(180deg, #0c181d 0%, #070d11 100%);
+  border-color: rgba(163, 117, 63, 0.65);
+}
+
+:root[data-theme="solarpunk"] .spire-hud {
+  gap: 8px;
+  padding: 0 10px;
+}
+
+:root[data-theme="solarpunk"] .hud-left,
+:root[data-theme="solarpunk"] .hud-right {
+  gap: 6px;
+}
+
+:root[data-theme="solarpunk"] .hud-crest {
+  background: linear-gradient(180deg, #1b3f45 0%, #0e2025 100%);
+  border-color: rgba(239, 191, 76, 0.55);
+  color: #b9f2a6;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+:root[data-theme="solarpunk"] .crest-name {
+  font-family: "Silkscreen", monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+:root[data-theme="solarpunk"] .hud-hp-fill,
+:root[data-theme="solarpunk"] .hp-meter-fill {
+  background: linear-gradient(180deg, #6fd3a0 0%, #6fd3a0 35%, #3f9d6b 35%, #3f9d6b 100%);
+}
+
+:root[data-theme="solarpunk"] .hp-meter {
+  width: 92px;
+  background: #12261f;
+  border-color: rgba(121, 195, 124, 0.5);
+  border-radius: 2px;
+}
+
+:root[data-theme="solarpunk"] .hp-meter-text,
+:root[data-theme="solarpunk"] .hud-stat.hud-gold .hud-value {
+  font-size: 10.5px;
+}
+
+:root[data-theme="solarpunk"] .hp-meter-text,
+:root[data-theme="solarpunk"] .actor-hp-text {
+  text-shadow:
+    -1px -1px 0 #070b10,
+     1px -1px 0 #070b10,
+    -1px  1px 0 #070b10,
+     1px  1px 0 #070b10,
+     0    2px 0 #070b10;
+}
+
+:root[data-theme="solarpunk"] .hud-act {
+  font-family: "Silkscreen", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+:root[data-theme="solarpunk"] .hud-location {
+  gap: 5px;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+:root[data-theme="solarpunk"] .hud-room-pill {
+  font-size: 8.5px;
+  padding: 1px 5px;
+}
+
+:root[data-theme="solarpunk"] .hud-btn,
+:root[data-theme="solarpunk"] .pb-btn,
+:root[data-theme="solarpunk"] .speed-pill,
+:root[data-theme="solarpunk"] .meta-chip {
+  border-radius: 3px;
+}
+
+:root[data-theme="solarpunk"] .meta-chip {
+  font-size: 9px;
+  padding: 1px 5px;
+}
+
+:root[data-theme="solarpunk"] .hud-btn {
+  background: #1b2f36;
+  border-color: #6b4e29;
+  color: #f6e7c6;
+  padding: 0 7px;
+  font-size: 10px;
+  gap: 4px;
+}
+
+:root[data-theme="solarpunk"] .theme-pill {
+  padding: 0 7px;
+  font-size: 10px;
+}
+
+:root[data-theme="solarpunk"] .hud-btn:hover:not(:disabled) {
+  background: #284a4e;
+  border-color: #efbf4c;
+}
+
+:root[data-theme="solarpunk"] .hud-btn-accent {
+  background: linear-gradient(180deg, #4b9473 0%, #1b3f45 100%);
+  border-color: #efbf4c;
+  color: #f6e7c6;
+}
+
+:root[data-theme="solarpunk"] .speed-pill.active,
+:root[data-theme="solarpunk"] .pb-btn-play {
+  background: linear-gradient(180deg, #c26a48 0%, #7c3f33 100%);
+  border-color: #efbf4c;
+}
+
+/* Carved Panels */
+:root[data-theme="solarpunk"] .room-chamber,
+:root[data-theme="solarpunk"] .launch-panel,
+:root[data-theme="solarpunk"] .run-end-panel,
+:root[data-theme="solarpunk"] .modal-card,
+:root[data-theme="solarpunk"] .encounter-plate,
+:root[data-theme="solarpunk"] .log-drawer,
+:root[data-theme="solarpunk"] .spire-tooltip {
+  background: linear-gradient(180deg, rgba(14, 25, 30, 0.96) 0%, rgba(7, 13, 17, 0.98) 100%);
+  border-color: #7c592e;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(239, 191, 76, 0.34),
+    0 6px 0 rgba(5, 9, 12, 0.72),
+    0 18px 46px rgba(0, 0, 0, 0.8);
+}
+
+/* Launch Overlay & HD-2D Multi-Plane Stage Layers */
+:root[data-theme="solarpunk"] .motes-canvas {
+  z-index: 6;
+}
+
+:root[data-theme="solarpunk"] #stage-container.sp-hit-punch {
+  transform: scale(1.012) translate3d(0, -2px, 0);
+  filter: brightness(1.12) contrast(1.08);
+  transition: transform 50ms ease-out, filter 50ms ease-out;
+}
+
+:root[data-theme="solarpunk"] .sp-hd2d-stage-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+:root[data-theme="solarpunk"] .sp-horizon-vista {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  opacity: 0.24;
+  filter: blur(1px) saturate(1.15);
+  transform: translate3d(calc(var(--sp-px, 0px) * 0.45), calc(var(--sp-py, 0px) * 0.45), 0);
+  z-index: 0;
+}
+
+:root[data-theme="solarpunk"] .sp-hd2d-stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: auto;
+  transform: translate3d(var(--sp-px, 0px), var(--sp-py, 0px), 0) scale(1.04);
+  filter: contrast(1.04) saturate(1.06) brightness(0.92);
+  z-index: 1;
+  will-change: transform;
+}
+
+:root[data-theme="solarpunk"] .sp-tiltshift-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 11, 16, 0.52) 0%, rgba(6, 11, 16, 0) 100%);
+  backdrop-filter: blur(1.2px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+}
+
+:root[data-theme="solarpunk"] .sp-tiltshift-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 9, 13, 0.88) 0%,
+    rgba(5, 9, 13, 0.46) 52%,
+    rgba(5, 9, 13, 0) 100%
+  );
+}
+
+:root[data-theme="solarpunk"] .launch-overlay {
+  background: #070b10;
+}
+
+:root[data-theme="solarpunk"] .launch-theme-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+:root[data-theme="solarpunk"] .launch-theme-bg .sp-hd2d-stage-img,
+:root[data-theme="solarpunk"] .launch-theme-bg .sp-launch-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.06) brightness(0.76);
+}
+
+:root[data-theme="solarpunk"] .launch-theme-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 16, 0.25) 0%,
+    rgba(7, 11, 16, 0.58) 50%,
+    rgba(7, 11, 16, 0.78) 100%
+  );
+}
+
+:root[data-theme="solarpunk"] .launch-panel {
+  z-index: 2;
+  background: rgba(11, 20, 24, 0.88);
+}
+
+:root[data-theme="solarpunk"] .launch-emblem {
+  border-radius: 4px;
+  background: #0d1a20;
+  border-color: #efbf4c;
+  box-shadow: 0 0 22px rgba(75, 148, 115, 0.45);
+}
+
+:root[data-theme="solarpunk"] .launch-title {
+  font-size: clamp(20px, 2.7vw, 28px);
+  color: #efbf4c;
+  text-shadow: 3px 3px 0 #05090c;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+:root[data-theme="solarpunk"] .launch-kicker {
+  font-size: 10px;
+  color: #b9f2a6;
+}
+
+:root[data-theme="solarpunk"] .btn-primary-fire {
+  border-radius: 3px;
+  border: 2px solid #efbf4c;
+  background: linear-gradient(180deg, #2e6b67 0%, #1b3f45 100%);
+  color: #f6e7c6;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  box-shadow: 3px 3px 0 #05090c;
+}
+
+:root[data-theme="solarpunk"] .btn-primary-fire:hover:not(:disabled) {
+  background: linear-gradient(180deg, #4b9473 0%, #284a4e 100%);
+}
+
+/* Combat Arena: Pixel Landscape + Terrace + Emerald Alchemist Bar + Automata */
+:root[data-theme="solarpunk"] .battle-backdrop img.sp-landscape-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+  filter: brightness(0.84) contrast(1.06);
+}
+
+:root[data-theme="solarpunk"] .battle-backdrop::after {
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 16, 0.16) 0%,
+    rgba(7, 11, 16, 0.0) 36%,
+    rgba(7, 11, 16, 0.18) 64%,
+    rgba(7, 11, 16, 0.72) 100%
+  );
+}
+
+:root[data-theme="solarpunk"] .sp-terrace-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+:root[data-theme="solarpunk"] .sp-terrace-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+:root[data-theme="solarpunk"] .room-backdrop img.sp-landscape-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
+
+:root[data-theme="solarpunk"] .actor-name {
+  font-family: "Silkscreen", monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+:root[data-theme="solarpunk"] .actor-hp-bar {
+  border-radius: 2px;
+  background: #050a0d;
+  border-color: #a3753f;
+}
+
+:root[data-theme="solarpunk"] #player-hp-fill {
+  background: linear-gradient(180deg, #6fd3a0 0%, #6fd3a0 35%, #3f9d6b 35%, #3f9d6b 100%);
+}
+
+:root[data-theme="solarpunk"] .enemy-slot .actor-hp-fill {
+  background: linear-gradient(180deg, #e8704a 0%, #e8704a 36%, #c8402f 36%, #c8402f 100%);
+}
+
+:root[data-theme="solarpunk"] .actor-block-badge {
+  border-radius: 3px;
+  background: linear-gradient(180deg, #8fd3e8 0%, #2e6b67 100%);
+  border-color: #b9f2a6;
+  color: #070b10;
+  text-shadow: none;
+}
+
+:root[data-theme="solarpunk"] .energy-orb {
+  background: radial-gradient(circle at 35% 30%, #ffe89e 0%, #efbf4c 36%, #ff9a3c 76%, #7c3f33 100%);
+  border: 3px solid #efbf4c;
+  box-shadow: 0 0 18px rgba(239, 191, 76, 0.58), 3px 3px 0 #05090c;
+}
+
+:root[data-theme="solarpunk"] .energy-value {
+  font-family: "Press Start 2P", monospace;
+  font-size: 17px;
+  color: #070b10;
+  text-shadow: 0 1px 0 rgba(255, 245, 200, 0.6);
+}
+
+:root[data-theme="solarpunk"] .energy-label {
+  color: #070b10;
+  font-weight: 700;
+}
+
+:root[data-theme="solarpunk"] .pile-badge {
+  border-radius: 3px;
+  background: #0e191e;
+  border-color: #a3753f;
+}
+
+/* Grounding Shadows, Sprites & Rotating Pixel Gears */
+:root[data-theme="solarpunk"] .sprite-wrap::after {
+  width: 82%;
+  height: 18px;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 7, 10, 0.86) 0%,
+    rgba(3, 7, 10, 0.38) 48%,
+    rgba(3, 7, 10, 0) 78%
+  );
+}
+
+:root[data-theme="solarpunk"] .sprite-wrap svg {
+  filter: drop-shadow(0 6px 10px rgba(3, 7, 10, 0.72)) drop-shadow(0 0 8px rgba(239, 191, 76, 0.14));
+}
+
+:root[data-theme="solarpunk"] .enemy-sprite-wrap svg[data-sp-machine="wisp"],
+:root[data-theme="solarpunk"] .enemy-sprite-wrap svg[data-sp-machine="obelisk"] {
+  animation: spHoverFloat 2.8s ease-in-out infinite;
+}
+
+:root[data-theme="solarpunk"] .sp-orb-pulse {
+  animation: spOrbPulse 2.4s ease-in-out infinite;
+}
+
+:root[data-theme="solarpunk"] .sp-cloak-sway {
+  animation: spCloakSway 3.4s ease-in-out infinite;
+}
+
+@keyframes spHoverFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes spOrbPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes spCloakSway {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(-2deg); }
+}
+
+/* Automaton Rotating Pixel Gears */
+:root[data-theme="solarpunk"] .sp-gear-cw {
+  animation: spGearSpinCw 6s linear infinite;
+}
+
+:root[data-theme="solarpunk"] .sp-gear-ccw {
+  animation: spGearSpinCcw 6s linear infinite;
+}
+
+@keyframes spGearSpinCw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spGearSpinCcw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Solarpunk Pixel-Art Cards (card_view.gd port)
+   -------------------------------------------------------------------------- */
+:root[data-theme="solarpunk"] .sp-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  padding: 4px;
+  background: #05090c;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.65);
+  font-family: "Silkscreen", monospace;
+  color: #f6e7c6;
+  display: flex;
+}
+
+:root[data-theme="solarpunk"] .sp-card.sp-kind-attack {
+  background: linear-gradient(180deg, #b86c25 0%, #6b3b12 100%);
+  border: 2px solid #05090c;
+}
+
+:root[data-theme="solarpunk"] .sp-card.sp-kind-skill {
+  background: linear-gradient(180deg, #4b9473 0%, #1b3f45 100%);
+  border: 2px solid #05090c;
+}
+
+:root[data-theme="solarpunk"] .sp-card.sp-kind-power {
+  background: linear-gradient(180deg, #7c5488 0%, #3d2447 100%);
+  border: 2px solid #05090c;
+}
+
+:root[data-theme="solarpunk"] .sp-card.sp-kind-curse {
+  background: linear-gradient(180deg, #694c41 0%, #33241f 100%);
+  border: 2px solid #05090c;
+}
+
+:root[data-theme="solarpunk"] .sp-card.is-upgraded {
+  box-shadow:
+    0 0 0 2px #79c37c,
+    0 0 14px rgba(121, 195, 124, 0.55),
+    2px 3px 0 rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="solarpunk"] .sp-card-inner {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: #0f1a20;
+  border: 2px solid #070d11;
+  border-radius: 2px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  overflow: hidden;
+}
+
+:root[data-theme="solarpunk"] .sp-card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 18%,
+    rgba(255, 245, 200, 0.11) 46%,
+    rgba(185, 242, 166, 0.08) 54%,
+    transparent 74%
+  );
+  opacity: 0.42;
+  transition: opacity 0.2s ease, transform 0.35s ease;
+}
+
+:root[data-theme="solarpunk"] .sp-card:hover .sp-card-inner::after {
+  opacity: 0.85;
+  transform: translateX(4px);
+}
+
+:root[data-theme="solarpunk"] .sp-card.is-upgraded .sp-card-inner::after {
+  opacity: 0.72;
+}
+
+:root[data-theme="solarpunk"] .sp-card.sp-kind-curse .sp-card-inner {
+  background: #161615;
+}
+
+:root[data-theme="solarpunk"] .sp-cost-gem {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe388 0%, #efbf4c 35%, #d97e24 90%);
+  border: 2px solid #05090c;
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: #070b10;
+  z-index: 4;
+}
+
+:root[data-theme="solarpunk"] .sp-cost-gem.is-cost-mod {
+  background: radial-gradient(circle at 35% 30%, #dcffea, #79c37c 75%);
+}
+
+:root[data-theme="solarpunk"] .sp-cost-gem.is-special-cost {
+  background: #1b2428;
+  color: #e0524a;
+}
+
+:root[data-theme="solarpunk"] .sp-card-header {
+  padding: 2px 4px 2px 16px;
+  border-radius: 2px;
+  background: #17272e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+:root[data-theme="solarpunk"] .sp-kind-attack .sp-card-header {
+  background: #613310;
+  border-bottom-color: #ff9a3c;
+}
+
+:root[data-theme="solarpunk"] .sp-kind-skill .sp-card-header {
+  background: #173d36;
+  border-bottom-color: #6fd3b0;
+}
+
+:root[data-theme="solarpunk"] .sp-kind-power .sp-card-header {
+  background: #3e254a;
+  border-bottom-color: #b57ad4;
+}
+
+:root[data-theme="solarpunk"] .sp-kind-curse .sp-card-header {
+  background: #2f2320;
+  border-bottom-color: #8b6a5c;
+}
+
+:root[data-theme="solarpunk"] .sp-card-name {
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #f6e7c6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  width: 100%;
+}
+
+:root[data-theme="solarpunk"] .sp-card-name.is-long-name {
+  font-size: 7.2px;
+  letter-spacing: -0.04em;
+}
+
+:root[data-theme="solarpunk"] .sp-card-art {
+  flex: 0 0 38%;
+  min-height: 36px;
+  border: 2px solid #05090c;
+  background-color: #09131a;
+  background-image: radial-gradient(rgba(239, 191, 76, 0.14) 1px, transparent 1px);
+  background-size: 5px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+:root[data-theme="solarpunk"] .sp-card-art svg {
+  width: 72%;
+  height: 78%;
+  display: block;
+}
+
+:root[data-theme="solarpunk"] .sp-card-desc {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 7.5px;
+  line-height: 1.15;
+  color: #f6e7c6;
+  padding: 1px 2px;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+:root[data-theme="solarpunk"] .sp-card-desc.is-long-desc {
+  font-size: 6.7px;
+  line-height: 1.1;
+}
+
+:root[data-theme="solarpunk"] .sp-card-desc.is-very-long-desc {
+  font-size: 6px;
+  line-height: 1.06;
+}
+
+:root[data-theme="solarpunk"] .sp-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+:root[data-theme="solarpunk"] .sp-rarity-pips {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+:root[data-theme="solarpunk"] .sp-rarity-pip {
+  width: 4px;
+  height: 4px;
+  background: #efbf4c;
+  display: inline-block;
+}
+
+:root[data-theme="solarpunk"] .sp-kind-tag {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #cfe5d4;
+}
+
+:root[data-theme="solarpunk"] .sp-kind-attack .sp-kind-tag { color: #ff9a3c; }
+:root[data-theme="solarpunk"] .sp-kind-skill .sp-kind-tag { color: #6fd3b0; }
+:root[data-theme="solarpunk"] .sp-kind-power .sp-kind-tag { color: #b57ad4; }
+:root[data-theme="solarpunk"] .sp-kind-curse .sp-kind-tag { color: #a88777; }
+
+/* Spire Map in Solarpunk Mode */
+:root[data-theme="solarpunk"] .map-parchment {
+  background: radial-gradient(ellipse at 50% 45%, #122730 0%, #0b181f 68%, #070b10 100%);
+  border-color: #a3753f;
+  border-radius: 3px;
+}
+
+:root[data-theme="solarpunk"] .sp-map-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.30;
+  pointer-events: none;
+  image-rendering: auto;
+  filter: contrast(1.06) saturate(1.08);
+  z-index: 0;
+}
+
+:root[data-theme="solarpunk"] .map-svg,
+:root[data-theme="solarpunk"] .map-legend {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="solarpunk"] .map-edge.visited {
+  stroke: #efbf4c;
+}
+
+:root[data-theme="solarpunk"] .map-edge.active-step {
+  stroke: #b9f2a6;
+}
+
+:root[data-theme="solarpunk"] .map-node-group.current .map-node-ring {
+  fill: #1b3f45;
+  stroke: #efbf4c;
+}
+
+:root[data-theme="solarpunk"] .map-legend {
+  background: rgba(7, 13, 17, 0.92);
+  border-top-color: rgba(163, 117, 63, 0.45);
+}
+
+/* Run-End Mini Cards & Controls Polish */
+:root[data-theme="solarpunk"] .run-end-deck-grid .sp-cost-gem {
+  width: 18px;
+  height: 18px;
+  font-size: 7px;
+  top: -3px;
+  left: -3px;
+}
+
+:root[data-theme="solarpunk"] .run-end-deck-grid .sp-card-header {
+  padding: 1px 2px 1px 13px;
+  min-height: 15px;
+}
+
+:root[data-theme="solarpunk"] .run-end-deck-grid .sp-card-name {
+  font-size: 7px;
+}
+
+:root[data-theme="solarpunk"] .run-end-controls .btn-primary-fire {
+  font-size: 10px;
+  padding: 0 12px;
+}
+
+:root[data-theme="solarpunk"] .run-end-controls .btn-secondary,
+:root[data-theme="solarpunk"] .run-end-controls .btn-ghost {
+  font-size: 10.5px;
+  padding: 0 10px;
+}
+
+:root[data-theme="solarpunk"] .run-end-next-config input,
+:root[data-theme="solarpunk"] .run-end-next-config select {
+  font-size: 10px;
+  padding: 0 7px;
+}
+
+/* Compact Solarpunk typography on smaller heights (1280x720 / 1024x680) */
+@media (max-height: 760px) {
+  :root[data-theme="solarpunk"] .run-end-title {
+    font-size: 18px;
+  }
+  :root[data-theme="solarpunk"] .stat-tile-value {
+    font-size: 12px;
+  }
+  :root[data-theme="solarpunk"] .room-title {
+    font-size: 18px;
+  }
+  :root[data-theme="solarpunk"] .energy-value {
+    font-size: 14px;
+  }
+}
+
+/* Responsive Solarpunk Top HUD Breakpoints */
+@media (max-width: 1320px) {
+  :root[data-theme="solarpunk"] .hud-room-pill,
+  :root[data-theme="solarpunk"] #btn-toggle-audio .btn-label {
+    display: none;
+  }
+  :root[data-theme="solarpunk"] .potion-slot {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 1120px) {
+  :root[data-theme="solarpunk"] .hud-btn .btn-label,
+  :root[data-theme="solarpunk"] .hud-meta-chips,
+  :root[data-theme="solarpunk"] .hud-room-pill {
+    display: none;
+  }
+  :root[data-theme="solarpunk"] .hp-meter {
+    width: 82px;
+  }
+  :root[data-theme="solarpunk"] .crest-name,
+  :root[data-theme="solarpunk"] .hud-act,
+  :root[data-theme="solarpunk"] .hud-location {
+    font-size: 9.5px;
+  }
+  :root[data-theme="solarpunk"] .theme-pill {
+    padding: 0 6px;
+    font-size: 9.5px;
+  }
+}

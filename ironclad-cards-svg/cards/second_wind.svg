@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Second Wind - Ironclad Uncommon Skill">
+  <title>Second Wind (SECOND_WIND)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_second_wind_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_second_wind_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_second_wind_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_second_wind_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57c1ec"/>
+      <stop offset="52%" stop-color="#267ba3"/>
+      <stop offset="100%" stop-color="#144864"/>
+    </linearGradient>
+    <linearGradient id="c_second_wind_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_second_wind_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_second_wind_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_second_wind_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_second_wind_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_second_wind_bg" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#224563"/>
+      <stop offset="52%" stop-color="#112238"/>
+      <stop offset="100%" stop-color="#070e1a"/>
+    </radialGradient>
+    <radialGradient id="a_second_wind_aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.52"/>
+      <stop offset="58%" stop-color="#f2b84b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3a7ca5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a_second_wind_wind" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ce0ff" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#d4f7ff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffe794" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_second_wind_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_second_wind_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_second_wind_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_second_wind_artclip)">
+      <rect x="24" y="50" width="252" height="174" fill="url(#a_second_wind_bg)"/>
+      <!-- Radiant golden-steel dome aura behind warrior -->
+      <ellipse cx="150" cy="144" rx="74" ry="66" fill="url(#a_second_wind_aura)"/>
+      <!-- Protective luminous golden-steel shield dome arcs -->
+      <path d="M 92 204 C 84 128 112 82 150 82 C 188 82 216 128 208 204" fill="#ffe694" fill-opacity="0.12" stroke="#ffe184" stroke-width="2.8" stroke-opacity="0.88"/>
+      <path d="M 102 204 C 96 138 118 94 150 94 C 182 94 204 138 198 204" fill="none" stroke="#c7e8ff" stroke-width="1.4" stroke-opacity="0.65"/>
+      <!-- Silhouetted braced Ironclad warrior inside aura -->
+      <path d="M 122 216 L 128 158 L 114 142 L 126 122 L 140 120 L 142 104 C 142 96 158 96 158 104 L 160 120 L 174 122 L 186 142 L 172 158 L 178 216 Z" fill="#182130" stroke="#ffd978" stroke-opacity="0.72" stroke-width="1.5"/>
+      <!-- Warrior horned helm crest & glowing eyes -->
+      <path d="M 142 102 L 132 92 L 140 106 Z M 158 102 L 168 92 L 160 106 Z" fill="#2c3a4f" stroke="#ffe184" stroke-width="0.9"/>
+      <line x1="145" y1="108" x2="149" y2="109" stroke="#fff6b8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="155" y1="108" x2="151" y2="109" stroke="#fff6b8" stroke-width="2" stroke-linecap="round"/>
+      <!-- Glowing swirling wind ribbons lifting embers -->
+      <path d="M 32 186 C 72 184 96 146 150 144 C 204 142 224 106 266 84" fill="none" stroke="url(#a_second_wind_wind)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 36 148 C 78 134 108 112 154 114 C 198 116 232 94 264 66" fill="none" stroke="#9ce8ff" stroke-opacity="0.68" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 48 212 C 98 198 134 176 184 166 C 222 158 248 136 268 118" fill="none" stroke="#ffd873" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Burning card silhouettes swept upward into the wind -->
+      <g transform="rotate(-18 68 158)">
+        <rect x="56" y="142" width="22" height="30" rx="2" fill="#2b1214" stroke="#ff7a24" stroke-width="1.6"/>
+        <path d="M 56 148 L 66 142 L 78 150" fill="none" stroke="#ffe078" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(14 232 104)">
+        <rect x="220" y="88" width="22" height="30" rx="2" fill="#2b1214" stroke="#ff942e" stroke-width="1.6"/>
+        <path d="M 220 96 L 234 88 L 242 98" fill="none" stroke="#fff099" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(-10 86 96)">
+        <rect x="76" y="82" width="18" height="25" rx="2" fill="#291216" stroke="#ff6321" stroke-width="1.4" fill-opacity="0.85"/>
+      </g>
+      <!-- Rising fiery embers & wind sparkles -->
+      <circle cx="76" cy="134" r="2.4" fill="#ff7a1c"/>
+      <circle cx="102" cy="122" r="2" fill="#ffe178"/>
+      <circle cx="204" cy="118" r="2.5" fill="#ff9e2b"/>
+      <circle cx="216" cy="144" r="2.2" fill="#fff0a6"/>
+      <circle cx="182" cy="82" r="2" fill="#d9f9ff"/>
+      <circle cx="118" cy="80" r="2" fill="#fff4bd"/>
+      <circle cx="242" cy="136" r="1.8" fill="#ff6b21"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_second_wind_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_second_wind_banner)" stroke="#8be0ff" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Second Wind</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Second Wind</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_second_wind_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_second_wind_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_second_wind_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="293.8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Exhaust</tspan> all non-<tspan fill="#f7ca65" font-weight="700">Attack</tspan> cards in</text>
+    <text x="150" y="311.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#efe3d6">your hand and gain <tspan fill="#ffffff" font-weight="700">5</tspan> <tspan fill="#f7ca65" font-weight="700">Block</tspan> for</text>
+    <text x="150" y="328.8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" fill="#efe3d6">each card <tspan fill="#f7ca65" font-weight="700">Exhausted</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#4bc2f0" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#c9f2ff" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#7fd4f7" letter-spacing="1.1">UNCOMMON</text>
+
+  <text x="183" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ 7 Block/card</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">32/75</text>
+</svg>

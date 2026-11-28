@@ -1,0 +1,1116 @@
+{
+  "character": "IRONCLAD",
+  "source_simulator": "https://github.com/gamerpuppy/sts_lightspeed (commit 7476a81)",
+  "total_cards": 75,
+  "counts_by_rarity": {
+    "Basic": 3,
+    "Common": 20,
+    "Uncommon": 36,
+    "Rare": 16
+  },
+  "counts_by_type": {
+    "Attack": 32,
+    "Skill": 29,
+    "Power": 14
+  },
+  "cards": [
+    {
+      "num": 1,
+      "enum_id": "STRIKE_RED",
+      "name": "Strike",
+      "rarity": "Basic",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 6 damage.",
+      "upgrade_note": "9 dmg",
+      "keywords": [],
+      "file": "cards/strike_red.svg"
+    },
+    {
+      "num": 2,
+      "enum_id": "DEFEND_RED",
+      "name": "Defend",
+      "rarity": "Basic",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Gain 5 Block.",
+      "upgrade_note": "8 Block",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/defend_red.svg"
+    },
+    {
+      "num": 3,
+      "enum_id": "BASH",
+      "name": "Bash",
+      "rarity": "Basic",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 8 damage. Apply 2 Vulnerable.",
+      "upgrade_note": "10 dmg, 3 Vuln",
+      "keywords": [
+        "Vulnerable"
+      ],
+      "file": "cards/bash.svg"
+    },
+    {
+      "num": 4,
+      "enum_id": "ANGER",
+      "name": "Anger",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Deal 6 damage. Add a copy of this card into your discard pile.",
+      "upgrade_note": "8 dmg",
+      "keywords": [],
+      "file": "cards/anger.svg"
+    },
+    {
+      "num": 5,
+      "enum_id": "CLEAVE",
+      "name": "Cleave",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 8 damage to ALL enemies.",
+      "upgrade_note": "11 dmg",
+      "keywords": [],
+      "file": "cards/cleave.svg"
+    },
+    {
+      "num": 6,
+      "enum_id": "WARCRY",
+      "name": "Warcry",
+      "rarity": "Common",
+      "type": "Skill",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Draw 1 card. Put a card from your hand onto the top of your draw pile. Exhaust.",
+      "upgrade_note": "Draw 2",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/warcry.svg"
+    },
+    {
+      "num": 7,
+      "enum_id": "FLEX",
+      "name": "Flex",
+      "rarity": "Common",
+      "type": "Skill",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Gain 2 Strength. At the end of this turn, lose 2 Strength.",
+      "upgrade_note": "4 Strength",
+      "keywords": [
+        "Strength"
+      ],
+      "file": "cards/flex.svg"
+    },
+    {
+      "num": 8,
+      "enum_id": "IRON_WAVE",
+      "name": "Iron Wave",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Gain 5 Block. Deal 5 damage.",
+      "upgrade_note": "7 Block, 7 dmg",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/iron_wave.svg"
+    },
+    {
+      "num": 9,
+      "enum_id": "BODY_SLAM",
+      "name": "Body Slam",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "0",
+      "description": "Deal damage equal to your Block.",
+      "upgrade_note": "Cost 0",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/body_slam.svg"
+    },
+    {
+      "num": 10,
+      "enum_id": "TRUE_GRIT",
+      "name": "True Grit",
+      "rarity": "Common",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Gain 7 Block. Exhaust a random card from your hand.",
+      "upgrade_note": "9 Block, choose",
+      "keywords": [
+        "Block",
+        "Exhaust"
+      ],
+      "file": "cards/true_grit.svg"
+    },
+    {
+      "num": 11,
+      "enum_id": "SHRUG_IT_OFF",
+      "name": "Shrug It Off",
+      "rarity": "Common",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Gain 8 Block. Draw 1 card.",
+      "upgrade_note": "11 Block",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/shrug_it_off.svg"
+    },
+    {
+      "num": 12,
+      "enum_id": "CLASH",
+      "name": "Clash",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Can only be played if every card in your hand is an Attack. Deal 14 damage.",
+      "upgrade_note": "18 dmg",
+      "keywords": [],
+      "file": "cards/clash.svg"
+    },
+    {
+      "num": 13,
+      "enum_id": "THUNDERCLAP",
+      "name": "Thunderclap",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 4 damage and apply 1 Vulnerable to ALL enemies.",
+      "upgrade_note": "7 dmg",
+      "keywords": [
+        "Vulnerable"
+      ],
+      "file": "cards/thunderclap.svg"
+    },
+    {
+      "num": 14,
+      "enum_id": "POMMEL_STRIKE",
+      "name": "Pommel Strike",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 9 damage. Draw 1 card.",
+      "upgrade_note": "10 dmg, draw 2",
+      "keywords": [],
+      "file": "cards/pommel_strike.svg"
+    },
+    {
+      "num": 15,
+      "enum_id": "TWIN_STRIKE",
+      "name": "Twin Strike",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 5 damage twice.",
+      "upgrade_note": "7 dmg twice",
+      "keywords": [],
+      "file": "cards/twin_strike.svg"
+    },
+    {
+      "num": 16,
+      "enum_id": "CLOTHESLINE",
+      "name": "Clothesline",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 12 damage. Apply 2 Weak.",
+      "upgrade_note": "14 dmg, 3 Weak",
+      "keywords": [
+        "Weak"
+      ],
+      "file": "cards/clothesline.svg"
+    },
+    {
+      "num": 17,
+      "enum_id": "ARMAMENTS",
+      "name": "Armaments",
+      "rarity": "Common",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Gain 5 Block. Upgrade a card in your hand for the rest of combat.",
+      "upgrade_note": "Upgrade ALL",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/armaments.svg"
+    },
+    {
+      "num": 18,
+      "enum_id": "HAVOC",
+      "name": "Havoc",
+      "rarity": "Common",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "0",
+      "description": "Play the top card of your draw pile and Exhaust it.",
+      "upgrade_note": "Cost 0",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/havoc.svg"
+    },
+    {
+      "num": 19,
+      "enum_id": "HEADBUTT",
+      "name": "Headbutt",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 9 damage. Put a card from your discard pile on top of your draw pile.",
+      "upgrade_note": "12 dmg",
+      "keywords": [],
+      "file": "cards/headbutt.svg"
+    },
+    {
+      "num": 20,
+      "enum_id": "WILD_STRIKE",
+      "name": "Wild Strike",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 12 damage. Shuffle a Wound into your draw pile.",
+      "upgrade_note": "17 dmg",
+      "keywords": [
+        "Wound"
+      ],
+      "file": "cards/wild_strike.svg"
+    },
+    {
+      "num": 21,
+      "enum_id": "HEAVY_BLADE",
+      "name": "Heavy Blade",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 14 damage. Strength affects this card 3 times.",
+      "upgrade_note": "Strength x5",
+      "keywords": [
+        "Strength"
+      ],
+      "file": "cards/heavy_blade.svg"
+    },
+    {
+      "num": 22,
+      "enum_id": "PERFECTED_STRIKE",
+      "name": "Perfected Strike",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 6 damage. Deals 2 additional damage for ALL your cards containing \"Strike\".",
+      "upgrade_note": "+3 per Strike",
+      "keywords": [],
+      "file": "cards/perfected_strike.svg"
+    },
+    {
+      "num": 23,
+      "enum_id": "SWORD_BOOMERANG",
+      "name": "Sword Boomerang",
+      "rarity": "Common",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 3 damage to a random enemy 3 times.",
+      "upgrade_note": "4 times",
+      "keywords": [],
+      "file": "cards/sword_boomerang.svg"
+    },
+    {
+      "num": 24,
+      "enum_id": "EVOLVE",
+      "name": "Evolve",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Whenever you draw a Status card, draw 1 card.",
+      "upgrade_note": "Draw 2",
+      "keywords": [],
+      "file": "cards/evolve.svg"
+    },
+    {
+      "num": 25,
+      "enum_id": "UPPERCUT",
+      "name": "Uppercut",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 13 damage. Apply 1 Weak. Apply 1 Vulnerable.",
+      "upgrade_note": "2 Weak, 2 Vuln",
+      "keywords": [
+        "Weak",
+        "Vulnerable"
+      ],
+      "file": "cards/uppercut.svg"
+    },
+    {
+      "num": 26,
+      "enum_id": "GHOSTLY_ARMOR",
+      "name": "Ghostly Armor",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Ethereal. Gain 10 Block.",
+      "upgrade_note": "13 Block",
+      "keywords": [
+        "Ethereal",
+        "Block"
+      ],
+      "file": "cards/ghostly_armor.svg"
+    },
+    {
+      "num": 27,
+      "enum_id": "FIRE_BREATHING",
+      "name": "Fire Breathing",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Whenever you draw a Status or Curse card, deal 6 damage to ALL enemies.",
+      "upgrade_note": "10 dmg",
+      "keywords": [],
+      "file": "cards/fire_breathing.svg"
+    },
+    {
+      "num": 28,
+      "enum_id": "DROPKICK",
+      "name": "Dropkick",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 5 damage. If the enemy has Vulnerable, gain 1 Energy and draw 1 card.",
+      "upgrade_note": "8 dmg",
+      "keywords": [
+        "Vulnerable"
+      ],
+      "file": "cards/dropkick.svg"
+    },
+    {
+      "num": 29,
+      "enum_id": "CARNAGE",
+      "name": "Carnage",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Ethereal. Deal 20 damage.",
+      "upgrade_note": "28 dmg",
+      "keywords": [
+        "Ethereal"
+      ],
+      "file": "cards/carnage.svg"
+    },
+    {
+      "num": 30,
+      "enum_id": "BLOODLETTING",
+      "name": "Bloodletting",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Lose 3 HP. Gain 2 Energy.",
+      "upgrade_note": "3 Energy",
+      "keywords": [],
+      "file": "cards/bloodletting.svg"
+    },
+    {
+      "num": 31,
+      "enum_id": "RUPTURE",
+      "name": "Rupture",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Whenever you lose HP from a card, gain 1 Strength.",
+      "upgrade_note": "2 Strength",
+      "keywords": [
+        "Strength"
+      ],
+      "file": "cards/rupture.svg"
+    },
+    {
+      "num": 32,
+      "enum_id": "SECOND_WIND",
+      "name": "Second Wind",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Exhaust all non-Attack cards in your hand and gain 5 Block for each card Exhausted.",
+      "upgrade_note": "7 Block/card",
+      "keywords": [
+        "Exhaust",
+        "Block"
+      ],
+      "file": "cards/second_wind.svg"
+    },
+    {
+      "num": 33,
+      "enum_id": "SEARING_BLOW",
+      "name": "Searing Blow",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 12 damage. Can be upgraded any number of times.",
+      "upgrade_note": "16 dmg (+\u221e)",
+      "keywords": [],
+      "file": "cards/searing_blow.svg"
+    },
+    {
+      "num": 34,
+      "enum_id": "BATTLE_TRANCE",
+      "name": "Battle Trance",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Draw 3 cards. You cannot draw additional cards this turn.",
+      "upgrade_note": "Draw 4",
+      "keywords": [],
+      "file": "cards/battle_trance.svg"
+    },
+    {
+      "num": 35,
+      "enum_id": "SENTINEL",
+      "name": "Sentinel",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Gain 5 Block. If this card is Exhausted, gain 2 Energy.",
+      "upgrade_note": "8 Blk, 3 Energy",
+      "keywords": [
+        "Block",
+        "Exhaust"
+      ],
+      "file": "cards/sentinel.svg"
+    },
+    {
+      "num": 36,
+      "enum_id": "ENTRENCH",
+      "name": "Entrench",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "2",
+      "upgraded_cost": "1",
+      "description": "Double your Block.",
+      "upgrade_note": "Cost 1",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/entrench.svg"
+    },
+    {
+      "num": 37,
+      "enum_id": "RAGE",
+      "name": "Rage",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Whenever you play an Attack this turn, gain 3 Block.",
+      "upgrade_note": "5 Block",
+      "keywords": [
+        "Block"
+      ],
+      "sim_quirk": "In sts_lightspeed Cards.h:841, Rage falls through to cost 1.",
+      "file": "cards/rage.svg"
+    },
+    {
+      "num": 38,
+      "enum_id": "FEEL_NO_PAIN",
+      "name": "Feel No Pain",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Whenever a card is Exhausted, gain 3 Block.",
+      "upgrade_note": "4 Block",
+      "keywords": [
+        "Exhaust",
+        "Block"
+      ],
+      "file": "cards/feel_no_pain.svg"
+    },
+    {
+      "num": 39,
+      "enum_id": "DISARM",
+      "name": "Disarm",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Enemy loses 2 Strength. Exhaust.",
+      "upgrade_note": "3 Strength",
+      "keywords": [
+        "Strength",
+        "Exhaust"
+      ],
+      "sim_quirk": "In sts_lightspeed BattleContext.cpp:1282, upgraded Disarm stays -2 Strength.",
+      "file": "cards/disarm.svg"
+    },
+    {
+      "num": 40,
+      "enum_id": "SEEING_RED",
+      "name": "Seeing Red",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "0",
+      "description": "Gain 2 Energy. Exhaust.",
+      "upgrade_note": "Cost 0",
+      "keywords": [
+        "Exhaust"
+      ],
+      "sim_quirk": "In sts_lightspeed Cards.h:534-629, Seeing Red is omitted from doesCardExhaust().",
+      "file": "cards/seeing_red.svg"
+    },
+    {
+      "num": 41,
+      "enum_id": "DARK_EMBRACE",
+      "name": "Dark Embrace",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "2",
+      "upgraded_cost": "1",
+      "description": "Whenever a card is Exhausted, draw 1 card.",
+      "upgrade_note": "Cost 1",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/dark_embrace.svg"
+    },
+    {
+      "num": 42,
+      "enum_id": "COMBUST",
+      "name": "Combust",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "At the end of your turn, lose 1 HP and deal 5 damage to ALL enemies.",
+      "upgrade_note": "7 dmg",
+      "keywords": [],
+      "file": "cards/combust.svg"
+    },
+    {
+      "num": 43,
+      "enum_id": "WHIRLWIND",
+      "name": "Whirlwind",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "X",
+      "upgraded_cost": "X",
+      "description": "Deal 5 damage to ALL enemies X times.",
+      "upgrade_note": "8 dmg",
+      "keywords": [],
+      "file": "cards/whirlwind.svg"
+    },
+    {
+      "num": 44,
+      "enum_id": "SEVER_SOUL",
+      "name": "Sever Soul",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Exhaust all non-Attack cards in your hand. Deal 16 damage.",
+      "upgrade_note": "22 dmg",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/sever_soul.svg"
+    },
+    {
+      "num": 45,
+      "enum_id": "RAMPAGE",
+      "name": "Rampage",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 8 damage. Increase this card's damage by 5 this combat.",
+      "upgrade_note": "+8 dmg/play",
+      "keywords": [],
+      "file": "cards/rampage.svg"
+    },
+    {
+      "num": 46,
+      "enum_id": "SHOCKWAVE",
+      "name": "Shockwave",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Apply 3 Weak and Vulnerable to ALL enemies. Exhaust.",
+      "upgrade_note": "5 Weak & Vuln",
+      "keywords": [
+        "Weak",
+        "Vulnerable",
+        "Exhaust"
+      ],
+      "file": "cards/shockwave.svg"
+    },
+    {
+      "num": 47,
+      "enum_id": "METALLICIZE",
+      "name": "Metallicize",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "At the end of your turn, gain 3 Block.",
+      "upgrade_note": "4 Block",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/metallicize.svg"
+    },
+    {
+      "num": 48,
+      "enum_id": "BURNING_PACT",
+      "name": "Burning Pact",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Exhaust 1 card. Draw 2 cards.",
+      "upgrade_note": "Draw 3",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/burning_pact.svg"
+    },
+    {
+      "num": 49,
+      "enum_id": "PUMMEL",
+      "name": "Pummel",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 2 damage 4 times. Exhaust.",
+      "upgrade_note": "5 times",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/pummel.svg"
+    },
+    {
+      "num": 50,
+      "enum_id": "FLAME_BARRIER",
+      "name": "Flame Barrier",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Gain 12 Block. Whenever you are attacked this turn, deal 4 damage back.",
+      "upgrade_note": "16 Blk, 6 dmg",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/flame_barrier.svg"
+    },
+    {
+      "num": 51,
+      "enum_id": "BLOOD_FOR_BLOOD",
+      "name": "Blood for Blood",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "4",
+      "upgraded_cost": "3",
+      "description": "Costs 1 less Energy for each time you lose HP this combat. Deal 18 damage.",
+      "upgrade_note": "Cost 3, 22 dmg",
+      "keywords": [],
+      "file": "cards/blood_for_blood.svg"
+    },
+    {
+      "num": 52,
+      "enum_id": "INTIMIDATE",
+      "name": "Intimidate",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Apply 1 Weak to ALL enemies. Exhaust.",
+      "upgrade_note": "2 Weak",
+      "keywords": [
+        "Weak",
+        "Exhaust"
+      ],
+      "file": "cards/intimidate.svg"
+    },
+    {
+      "num": 53,
+      "enum_id": "HEMOKINESIS",
+      "name": "Hemokinesis",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Lose 2 HP. Deal 15 damage.",
+      "upgrade_note": "20 dmg",
+      "keywords": [],
+      "file": "cards/hemokinesis.svg"
+    },
+    {
+      "num": 54,
+      "enum_id": "RECKLESS_CHARGE",
+      "name": "Reckless Charge",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Deal 7 damage. Shuffle a Dazed into your draw pile.",
+      "upgrade_note": "10 dmg",
+      "keywords": [
+        "Dazed"
+      ],
+      "file": "cards/reckless_charge.svg"
+    },
+    {
+      "num": 55,
+      "enum_id": "INFERNAL_BLADE",
+      "name": "Infernal Blade",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "0",
+      "description": "Add a random Attack into your hand. It costs 0 this turn. Exhaust.",
+      "upgrade_note": "Cost 0",
+      "keywords": [
+        "Exhaust"
+      ],
+      "sim_quirk": "In sts_lightspeed Cards.h:841, upgraded Infernal Blade stays cost 1.",
+      "file": "cards/infernal_blade.svg"
+    },
+    {
+      "num": 56,
+      "enum_id": "DUAL_WIELD",
+      "name": "Dual Wield",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Choose an Attack or Power card. Add a copy of that card into your hand.",
+      "upgrade_note": "Add 2 copies",
+      "keywords": [],
+      "file": "cards/dual_wield.svg"
+    },
+    {
+      "num": 57,
+      "enum_id": "POWER_THROUGH",
+      "name": "Power Through",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Add 2 Wounds into your hand. Gain 15 Block.",
+      "upgrade_note": "20 Block",
+      "keywords": [
+        "Wound",
+        "Block"
+      ],
+      "file": "cards/power_through.svg"
+    },
+    {
+      "num": 58,
+      "enum_id": "INFLAME",
+      "name": "Inflame",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Gain 2 Strength.",
+      "upgrade_note": "3 Strength",
+      "keywords": [
+        "Strength"
+      ],
+      "file": "cards/inflame.svg"
+    },
+    {
+      "num": 59,
+      "enum_id": "SPOT_WEAKNESS",
+      "name": "Spot Weakness",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "If the enemy intends to attack, gain 3 Strength.",
+      "upgrade_note": "4 Strength",
+      "keywords": [
+        "Strength"
+      ],
+      "file": "cards/spot_weakness.svg"
+    },
+    {
+      "num": 60,
+      "enum_id": "DOUBLE_TAP",
+      "name": "Double Tap",
+      "rarity": "Rare",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "This turn, your next Attack is played twice.",
+      "upgrade_note": "Next 2 Attacks",
+      "keywords": [],
+      "file": "cards/double_tap.svg"
+    },
+    {
+      "num": 61,
+      "enum_id": "DEMON_FORM",
+      "name": "Demon Form",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": "3",
+      "upgraded_cost": "3",
+      "description": "At the start of your turn, gain 2 Strength.",
+      "upgrade_note": "3 Strength",
+      "keywords": [
+        "Strength"
+      ],
+      "file": "cards/demon_form.svg"
+    },
+    {
+      "num": 62,
+      "enum_id": "BLUDGEON",
+      "name": "Bludgeon",
+      "rarity": "Rare",
+      "type": "Attack",
+      "cost": "3",
+      "upgraded_cost": "3",
+      "description": "Deal 32 damage.",
+      "upgrade_note": "42 dmg",
+      "keywords": [],
+      "file": "cards/bludgeon.svg"
+    },
+    {
+      "num": 63,
+      "enum_id": "FEED",
+      "name": "Feed",
+      "rarity": "Rare",
+      "type": "Attack",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Deal 10 damage. If Fatal, raise your Max HP by 3. Exhaust.",
+      "upgrade_note": "12 dmg, +4 HP",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/feed.svg"
+    },
+    {
+      "num": 64,
+      "enum_id": "LIMIT_BREAK",
+      "name": "Limit Break",
+      "rarity": "Rare",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "1",
+      "description": "Double your Strength. Exhaust.",
+      "upgrade_note": "No Exhaust",
+      "keywords": [
+        "Strength",
+        "Exhaust"
+      ],
+      "file": "cards/limit_break.svg"
+    },
+    {
+      "num": 65,
+      "enum_id": "CORRUPTION",
+      "name": "Corruption",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": "3",
+      "upgraded_cost": "2",
+      "description": "Skills cost 0. Whenever you play a Skill, Exhaust it.",
+      "upgrade_note": "Cost 2",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/corruption.svg"
+    },
+    {
+      "num": 66,
+      "enum_id": "BARRICADE",
+      "name": "Barricade",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": "3",
+      "upgraded_cost": "2",
+      "description": "Block is not removed at the start of your turn.",
+      "upgrade_note": "Cost 2",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/barricade.svg"
+    },
+    {
+      "num": 67,
+      "enum_id": "FIEND_FIRE",
+      "name": "Fiend Fire",
+      "rarity": "Rare",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Exhaust your hand. Deal 7 damage for each card Exhausted. Exhaust.",
+      "upgrade_note": "10 dmg/card",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/fiend_fire.svg"
+    },
+    {
+      "num": 68,
+      "enum_id": "BERSERK",
+      "name": "Berserk",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Gain 2 Vulnerable. At the start of your turn, gain 1 Energy.",
+      "upgrade_note": "1 Vulnerable",
+      "keywords": [
+        "Vulnerable"
+      ],
+      "file": "cards/berserk.svg"
+    },
+    {
+      "num": 69,
+      "enum_id": "IMPERVIOUS",
+      "name": "Impervious",
+      "rarity": "Rare",
+      "type": "Skill",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Gain 30 Block. Exhaust.",
+      "upgrade_note": "40 Block",
+      "keywords": [
+        "Block",
+        "Exhaust"
+      ],
+      "file": "cards/impervious.svg"
+    },
+    {
+      "num": 70,
+      "enum_id": "JUGGERNAUT",
+      "name": "Juggernaut",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Whenever you gain Block, deal 5 damage to a random enemy.",
+      "upgrade_note": "7 dmg",
+      "keywords": [
+        "Block"
+      ],
+      "file": "cards/juggernaut.svg"
+    },
+    {
+      "num": 71,
+      "enum_id": "BRUTALITY",
+      "name": "Brutality",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "At the start of your turn, lose 1 HP and draw 1 card.",
+      "upgrade_note": "Innate",
+      "keywords": [
+        "Innate"
+      ],
+      "file": "cards/brutality.svg"
+    },
+    {
+      "num": 72,
+      "enum_id": "REAPER",
+      "name": "Reaper",
+      "rarity": "Rare",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 4 damage to ALL enemies. Heal HP equal to unblocked damage. Exhaust.",
+      "upgrade_note": "5 dmg",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/reaper.svg"
+    },
+    {
+      "num": 73,
+      "enum_id": "EXHUME",
+      "name": "Exhume",
+      "rarity": "Rare",
+      "type": "Skill",
+      "cost": "1",
+      "upgraded_cost": "0",
+      "description": "Put a card from your exhaust pile into your hand. Exhaust.",
+      "upgrade_note": "Cost 0",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/exhume.svg"
+    },
+    {
+      "num": 74,
+      "enum_id": "OFFERING",
+      "name": "Offering",
+      "rarity": "Rare",
+      "type": "Skill",
+      "cost": "0",
+      "upgraded_cost": "0",
+      "description": "Lose 6 HP. Gain 2 Energy. Draw 3 cards. Exhaust.",
+      "upgrade_note": "Draw 5",
+      "keywords": [
+        "Exhaust"
+      ],
+      "file": "cards/offering.svg"
+    },
+    {
+      "num": 75,
+      "enum_id": "IMMOLATE",
+      "name": "Immolate",
+      "rarity": "Rare",
+      "type": "Attack",
+      "cost": "2",
+      "upgraded_cost": "2",
+      "description": "Deal 21 damage to ALL enemies. Add a Burn into your discard pile.",
+      "upgrade_note": "28 dmg",
+      "keywords": [
+        "Burn"
+      ],
+      "file": "cards/immolate.svg"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Offering - Ironclad Rare Skill">
+  <title>Offering (OFFERING)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_offering_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_offering_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_offering_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_offering_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8be4a"/>
+      <stop offset="52%" stop-color="#b37714"/>
+      <stop offset="100%" stop-color="#633c06"/>
+    </linearGradient>
+    <linearGradient id="c_offering_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_offering_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_offering_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_offering_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_offering_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_offering_bg" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#6e121c"/>
+      <stop offset="50%" stop-color="#2b0710"/>
+      <stop offset="100%" stop-color="#0c0206"/>
+    </radialGradient>
+    <linearGradient id="a_offering_gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8c5810"/>
+      <stop offset="35%" stop-color="#ffe478"/>
+      <stop offset="65%" stop-color="#e09e24"/>
+      <stop offset="100%" stop-color="#663c08"/>
+    </linearGradient>
+    <linearGradient id="a_offering_flame" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ff2e1f"/>
+      <stop offset="48%" stop-color="#ff991f"/>
+      <stop offset="85%" stop-color="#fff099"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="a_offering_dagger" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9ca6b8"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#5e6473"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_offering_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_offering_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_offering_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_offering_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_offering_bg)"/>
+    <!-- Rising Bright Energy Flames Around the Ritual -->
+    <path d="M 96 196 Q 74 146 102 104 Q 112 124 124 88 Q 138 106 150 58 Q 162 106 176 88 Q 188 124 198 104 Q 226 146 204 196 Z" fill="url(#a_offering_flame)" opacity="0.46"/>
+    <path d="M 114 190 Q 98 152 122 116 Q 136 130 150 76 Q 164 130 178 116 Q 202 152 186 190 Z" fill="#ffdf70" opacity="0.34"/>
+    <!-- Shadowed Altar Pedestal -->
+    <polygon points="74,208 226,208 240,224 60,224" fill="#211317" stroke="#0d0608" stroke-width="1.5"/>
+    <!-- Ornate Golden Sacrificial Chalice -->
+    <g>
+      <!-- Base & Stem -->
+      <path d="M 116 208 Q 150 194 184 208 Z" fill="url(#a_offering_gold)" stroke="#2e1805" stroke-width="1.5"/>
+      <rect x="143" y="172" width="14" height="30" fill="url(#a_offering_gold)" stroke="#2e1805" stroke-width="1.3"/>
+      <ellipse cx="150" cy="186" rx="11" ry="5" fill="#ffe680" stroke="#472608" stroke-width="1.2"/>
+      <!-- Cup Bowl -->
+      <path d="M 106 128 L 194 128 Q 190 174 150 176 Q 110 174 106 128 Z" fill="url(#a_offering_gold)" stroke="#2e1805" stroke-width="1.7"/>
+      <ellipse cx="150" cy="128" rx="44" ry="8.5" fill="#780714" stroke="#ffe680" stroke-width="1.8"/>
+      <!-- Glowing Crimson Blood Pool -->
+      <ellipse cx="150" cy="128" rx="37" ry="6" fill="#ff1f38"/>
+      <ellipse cx="150" cy="127" rx="22" ry="3" fill="#ff8a96" opacity="0.8"/>
+      <!-- Chalice Ruby Gem -->
+      <polygon points="150,144 157,154 150,164 143,154" fill="#ff1a35" stroke="#fff0a8" stroke-width="1.2"/>
+      <!-- Overflowing Blood Cascades Down the Golden Rim -->
+      <path d="M 122 132 C 120 148 122 162 126 168 C 130 162 128 148 130 133 Z" fill="#e61229"/>
+      <path d="M 172 133 C 170 150 172 166 176 172 C 180 166 178 150 178 132 Z" fill="#e61229"/>
+      <path d="M 134 134 C 133 142 135 148 138 150 C 141 148 140 142 140 134 Z" fill="#ff3348"/>
+    </g>
+    <!-- Hovering Ritual Dagger Above Chalice -->
+    <g>
+      <polygon points="150,114 142,84 150,76 158,84" fill="url(#a_offering_dagger)" stroke="#1f1418" stroke-width="1.3"/>
+      <line x1="150" y1="80" x2="150" y2="110" stroke="#ff2b40" stroke-width="1.8"/>
+      <path d="M 132 78 L 168 78 L 164 84 L 136 84 Z" fill="url(#a_offering_gold)" stroke="#2e1805" stroke-width="1.2"/>
+      <rect x="146" y="60" width="8" height="18" rx="2" fill="#4f0d16" stroke="#26060a" stroke-width="1.1"/>
+      <circle cx="150" cy="58" r="4.5" fill="#ffe066" stroke="#2e1805" stroke-width="1.1"/>
+    </g>
+    <!-- Falling Ritual Blood Drop -->
+    <path d="M 150 116 C 147 121 147 124 150 125 C 153 124 153 121 150 116 Z" fill="#ff3b4f"/>
+    <!-- Radiant Energy Sparks -->
+    <circle cx="96" cy="98" r="2.8" fill="#fff099"/>
+    <circle cx="204" cy="98" r="2.8" fill="#fff099"/>
+    <circle cx="82" cy="148" r="2.4" fill="#ff8c24"/>
+    <circle cx="218" cy="148" r="2.4" fill="#ff8c24"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_offering_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_offering_banner)" stroke="#ffe894" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Offering</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Offering</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_offering_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_offering_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">0</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">0</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_offering_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="302.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Lose <tspan fill="#ffffff" font-weight="700">6</tspan> HP. Gain <tspan fill="#ffffff" font-weight="700">2</tspan> <tspan fill="#f7ca65" font-weight="700">Energy</tspan>.</text>
+    <text x="150" y="321.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Draw <tspan fill="#ffffff" font-weight="700">3</tspan> cards. <tspan fill="#f7ca65" font-weight="700">Exhaust</tspan>.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#f5c547" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#fff6c7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#f6d16e" letter-spacing="1.1">RARE</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ Draw 5</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">74/75</text>
+</svg>

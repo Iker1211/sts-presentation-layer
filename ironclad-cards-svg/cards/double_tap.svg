@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Double Tap - Ironclad Rare Skill">
+  <title>Double Tap (DOUBLE_TAP)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_double_tap_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_double_tap_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_double_tap_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_double_tap_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8be4a"/>
+      <stop offset="52%" stop-color="#b37714"/>
+      <stop offset="100%" stop-color="#633c06"/>
+    </linearGradient>
+    <linearGradient id="c_double_tap_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_double_tap_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_double_tap_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_double_tap_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_double_tap_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_double_tap_bg" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#4d1024"/>
+      <stop offset="52%" stop-color="#1e0818"/>
+      <stop offset="100%" stop-color="#09030b"/>
+    </radialGradient>
+    <linearGradient id="a_double_tap_arc1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffae1a" stop-opacity="0.1"/>
+      <stop offset="45%" stop-color="#ffcf4d" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#fff8d6"/>
+    </linearGradient>
+    <linearGradient id="a_double_tap_arc2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b80f24" stop-opacity="0.15"/>
+      <stop offset="48%" stop-color="#ff2e40" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffe8c2"/>
+    </linearGradient>
+    <linearGradient id="a_double_tap_blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ffd280"/>
+      <stop offset="75%" stop-color="#b5202e"/>
+      <stop offset="100%" stop-color="#3d0810"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_double_tap_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_double_tap_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_double_tap_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_double_tap_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_double_tap_bg)"/>
+    <!-- Background Radiant Echo Rings -->
+    <circle cx="150" cy="136" r="78" fill="none" stroke="#ff9d2e" stroke-opacity="0.18" stroke-width="1.5"/>
+    <circle cx="150" cy="136" r="56" fill="none" stroke="#ff384d" stroke-opacity="0.22" stroke-width="1.5"/>
+    <!-- First Echo Afterimage Slash Arc (Golden Ghost Strike) -->
+    <path d="M 46 168 Q 92 78 212 66 Q 134 94 74 186 Z" fill="url(#a_double_tap_arc1)" opacity="0.72"/>
+    <path d="M 52 174 Q 98 84 212 66" fill="none" stroke="#fff6cc" stroke-width="2" opacity="0.85"/>
+    <!-- Ghost Echo Sword Silhouette -->
+    <g opacity="0.58">
+      <polygon points="214,66 196,88 122,148 112,138 184,78" fill="#ffe082" stroke="#ff991a" stroke-width="1.2"/>
+      <line x1="106" y1="128" x2="128" y2="154" stroke="#ffcf54" stroke-width="4" stroke-linecap="round"/>
+      <line x1="116" y1="142" x2="96" y2="160" stroke="#ffb333" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <!-- Second Primary Blazing Slash Arc (Crimson-White Strike) -->
+    <path d="M 66 202 Q 124 106 254 90 Q 170 124 100 214 Z" fill="url(#a_double_tap_arc2)"/>
+    <path d="M 74 206 Q 134 114 254 90" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+    <!-- Primary Sword Trailing the Second Strike -->
+    <g>
+      <polygon points="254,90 232,114 148,176 138,164 222,102" fill="url(#a_double_tap_blade)" stroke="#2b060c" stroke-width="1.5"/>
+      <line x1="148" y1="168" x2="244" y2="96" stroke="#ffffff" stroke-width="1.8" opacity="0.92"/>
+      <!-- Guard & Hilt -->
+      <path d="M 130 152 L 158 184 L 151 190 L 123 158 Z" fill="#e6a832" stroke="#2e1508" stroke-width="1.3"/>
+      <path d="M 139 172 L 114 192 L 120 199 L 145 179 Z" fill="#4f121a" stroke="#1a0608" stroke-width="1.2"/>
+      <circle cx="114" cy="198" r="5.5" fill="#ffd257" stroke="#2e1508" stroke-width="1.2"/>
+    </g>
+    <!-- Twin Echo Impact Flares -->
+    <path d="M 214 66 L 214 54 M 214 66 L 214 78 M 202 66 L 226 66" stroke="#fff6b8" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 254 90 L 254 76 M 254 90 L 254 104 M 240 90 L 268 90" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="176" cy="112" r="3" fill="#ffe680"/>
+    <circle cx="198" cy="142" r="2.6" fill="#ff5966"/>
+    <circle cx="94" cy="126" r="2.4" fill="#ffcf54"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_double_tap_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_double_tap_banner)" stroke="#ffe894" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Double Tap</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Double Tap</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_double_tap_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_double_tap_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_double_tap_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="301.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6">This turn, your next</text>
+    <text x="150" y="322.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#efe3d6"><tspan fill="#f7ca65" font-weight="700">Attack</tspan> is played twice.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#f5c547" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#fff6c7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#f6d16e" letter-spacing="1.1">RARE</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.1" font-weight="700" fill="#82e585">+ Next 2 Attacks</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">60/75</text>
+</svg>

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+engine/.obj/
+engine/sts_trace_runner
+third_party/sts_lightspeed/
+qa/*.png
+qa/server_qa.log
+summer-3d-stage/.godot/
+summer-3d-stage/.summer/local/
+summer-3d-stage/*.bak
+.DS_Store
+.env
+.env.*

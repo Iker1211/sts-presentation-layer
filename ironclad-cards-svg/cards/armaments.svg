@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="Armaments - Ironclad Common Skill">
+  <title>Armaments (ARMAMENTS)</title>
+  <defs>
+    <!-- Card Body & Rim Gradients -->
+    <linearGradient id="c_armaments_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c635c"/>
+      <stop offset="35%" stop-color="#3a2829"/>
+      <stop offset="70%" stop-color="#211517"/>
+      <stop offset="100%" stop-color="#6b514a"/>
+    </linearGradient>
+    <radialGradient id="c_armaments_body" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#9c2620"/>
+      <stop offset="48%" stop-color="#661414"/>
+      <stop offset="100%" stop-color="#2d080a"/>
+    </radialGradient>
+    <linearGradient id="c_armaments_frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c0b4a8"/>
+      <stop offset="50%" stop-color="#6e625a"/>
+      <stop offset="100%" stop-color="#362f2b"/>
+    </linearGradient>
+    <linearGradient id="c_armaments_banner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9ba3ae"/>
+      <stop offset="52%" stop-color="#68707a"/>
+      <stop offset="100%" stop-color="#3e434b"/>
+    </linearGradient>
+    <linearGradient id="c_armaments_textbox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#261718"/>
+      <stop offset="100%" stop-color="#140c0d"/>
+    </linearGradient>
+    <radialGradient id="c_armaments_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="35%" stop-color="#f56a25"/>
+      <stop offset="78%" stop-color="#b51c12"/>
+      <stop offset="100%" stop-color="#5c0806"/>
+    </radialGradient>
+    <linearGradient id="c_armaments_orbrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c47d"/>
+      <stop offset="50%" stop-color="#7c4727"/>
+      <stop offset="100%" stop-color="#2d140e"/>
+    </linearGradient>
+    <pattern id="c_armaments_weave" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#000000" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <clipPath id="c_armaments_artclip"><rect x="28" y="56" width="244" height="164" rx="14" ry="14"/></clipPath>
+    <!-- Bespoke Artwork Gradients -->
+    <radialGradient id="a_armaments_bg" cx="50%" cy="76%" r="76%">
+      <stop offset="0%" stop-color="#d45614"/>
+      <stop offset="44%" stop-color="#4e180c"/>
+      <stop offset="100%" stop-color="#12090c"/>
+    </radialGradient>
+    <linearGradient id="a_armaments_anvil" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6e7684"/>
+      <stop offset="40%" stop-color="#353b45"/>
+      <stop offset="100%" stop-color="#14171c"/>
+    </linearGradient>
+    <linearGradient id="a_armaments_hot" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ff5e14"/>
+      <stop offset="45%" stop-color="#fff4b5"/>
+      <stop offset="68%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ff8c28"/>
+    </linearGradient>
+    <linearGradient id="a_armaments_shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ca8b8"/>
+      <stop offset="55%" stop-color="#464f5e"/>
+      <stop offset="100%" stop-color="#1b2028"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Base -->
+  <rect x="3" y="3" width="294" height="414" rx="18" ry="18" fill="#12090a"/>
+  <rect x="6" y="6" width="288" height="408" rx="16" ry="16" fill="url(#c_armaments_rim)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_armaments_body)"/>
+  <rect x="12" y="12" width="276" height="396" rx="13" ry="13" fill="url(#c_armaments_weave)"/>
+  <rect x="14" y="14" width="272" height="392" rx="11" ry="11" fill="none" stroke="#d99b7c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Forged Corner Rivets -->
+  <circle cx="22" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="398" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+  <circle cx="278" cy="22" r="2.6" fill="#6b524c" stroke="#1b0d0e" stroke-width="1"/>
+
+  <!-- Bespoke Clipped Card Artwork -->
+  <g clip-path="url(#c_armaments_artclip)">
+    <rect x="24" y="50" width="252" height="174" fill="url(#a_armaments_bg)"/>
+    <!-- Forge hearth embers glow & soot rafters -->
+    <ellipse cx="144" cy="158" rx="88" ry="48" fill="#ff8424" opacity="0.28"/>
+    <path d="M 24 198 L 276 198 L 276 224 L 24 224 Z" fill="#180a08"/>
+    <!-- Leaning Forged Heater Shield on the right -->
+    <g>
+      <path d="M 192 126 L 244 120 L 246 168 Q 238 196 218 208 Q 198 196 192 168 Z" fill="url(#a_armaments_shield)" stroke="#14171e" stroke-width="2"/>
+      <path d="M 200 134 L 236 130 L 238 164 Q 232 186 218 196 Q 204 186 200 164 Z" fill="none" stroke="#ff9e42" stroke-width="1.6" stroke-opacity="0.72"/>
+      <polygon points="218,144 228,158 218,176 208,158" fill="#b8241c" stroke="#ffe099" stroke-width="1.1"/>
+    </g>
+    <!-- Heavy Dark-Iron Blacksmith Anvil -->
+    <g>
+      <!-- Horn & top face -->
+      <path d="M 52 158 L 92 146 L 194 146 L 194 166 L 170 174 L 178 202 L 192 212 L 88 212 L 102 202 L 110 174 L 84 168 Z" fill="url(#a_armaments_anvil)" stroke="#0f1116" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="94" y1="150" x2="190" y2="150" stroke="#ffd28c" stroke-width="2" stroke-opacity="0.65"/>
+      <rect x="116" y="172" width="48" height="28" fill="#1f232b" opacity="0.6"/>
+    </g>
+    <!-- White-Hot Glowing Broadsword being forged atop anvil -->
+    <g>
+      <polygon points="74,142 184,140 198,146 184,150 74,148" fill="url(#a_armaments_hot)" stroke="#a82a10" stroke-width="1.2"/>
+      <rect x="64" y="136" width="8" height="18" rx="1.5" fill="#464d59" stroke="#111318" stroke-width="1.2"/>
+      <rect x="46" y="142" width="18" height="6" fill="#4f2216" stroke="#120806" stroke-width="1.2"/>
+    </g>
+    <!-- Fiery Blacksmith Hammer striking down onto glowing steel -->
+    <g>
+      <!-- Wooden hammer handle angled upper-left -->
+      <polygon points="56,66 68,58 134,114 124,124" fill="#7a4626" stroke="#160a06" stroke-width="1.6"/>
+      <!-- Glowing forged hammer head -->
+      <polygon points="108,108 138,88 158,118 128,138" fill="#525a68" stroke="#111318" stroke-width="2"/>
+      <polygon points="128,138 158,118 162,126 134,144" fill="#ffad42" stroke="#140908" stroke-width="1.2"/>
+    </g>
+    <!-- Explosive Forge Spark Fountain flying upward -->
+    <circle cx="144" cy="142" r="14" fill="#fff3b5" opacity="0.88"/>
+    <circle cx="144" cy="142" r="6" fill="#ffffff"/>
+    <g stroke-linecap="round">
+      <line x1="144" y1="140" x2="118" y2="72" stroke="#ffe17d" stroke-width="2"/>
+      <line x1="144" y1="140" x2="158" y2="62" stroke="#ff962c" stroke-width="2.2"/>
+      <line x1="144" y1="140" x2="196" y2="74" stroke="#fff0a8" stroke-width="1.8"/>
+      <line x1="144" y1="140" x2="214" y2="104" stroke="#ff7324" stroke-width="1.8"/>
+      <line x1="144" y1="140" x2="94" y2="96" stroke="#ffae38" stroke-width="1.8"/>
+    </g>
+    <circle cx="114" cy="66" r="2.6" fill="#fff5b8"/>
+    <circle cx="164" cy="58" r="2.4" fill="#ffc95c"/>
+    <circle cx="204" cy="68" r="2.2" fill="#ffe899"/>
+    <circle cx="180" cy="96" r="2.4" fill="#ff842b"/>
+    <circle cx="88" cy="112" r="2.2" fill="#ffad38"/>
+  </g>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="#140809" stroke-width="6"/>
+    <rect x="28" y="56" width="244" height="164" rx="14" ry="14" fill="none" stroke="url(#c_armaments_frame)" stroke-width="3.2"/>
+    <rect x="33" y="61" width="234" height="154" rx="10" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Rarity Nameplate Banner -->
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="#130809" opacity="0.65" transform="translate(0, 2.5)"/>
+  <path d="M 38 20 Q 150 11 268 20 L 276 34 L 268 48 Q 150 42 38 48 L 30 34 Z" fill="url(#c_armaments_banner)" stroke="#cdd4de" stroke-width="1.6"/>
+  <path d="M 44 23 Q 150 15 262 23" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="157" y="39.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#1a0c0a" opacity="0.75">Armaments</text>
+  <text x="156" y="38.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" fill="#fffaf0" letter-spacing="0.2">Armaments</text>
+
+  <!-- Energy Orb (Top Left) -->
+  <circle cx="33" cy="34" r="24" fill="#140707" opacity="0.75"/>
+  <circle cx="32" cy="33" r="22.5" fill="url(#c_armaments_orbrim)" stroke="#170908" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="18.2" fill="url(#c_armaments_orb)"/>
+  <path d="M 20 26 Q 27 17 40 20 Q 29 22 23 30 Z" fill="#fff5cc" opacity="0.48"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#290705" stroke="#290705" stroke-width="3.6" stroke-linejoin="round">1</text>
+  <text x="32" y="40.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="900" fill="#ffffff">1</text>
+
+  <!-- Description Box -->
+  <rect x="22" y="232" width="256" height="148" rx="9" ry="9" fill="url(#c_armaments_textbox)" stroke="#5c3a32" stroke-width="1.5"/>
+  <rect x="25" y="235" width="250" height="142" rx="7" ry="7" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Subtle Top Accent Divider -->
+  <line x1="56" y1="246" x2="244" y2="246" stroke="#b8aba0" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Card Type Pill (Overlapping Art Bottom) -->
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#120708" opacity="0.8" transform="translate(0, 1.5)"/>
+  <path d="M 103 211 L 197 211 L 207 222 L 197 233 L 103 233 L 93 222 Z" fill="#2b2426" stroke="#b8aba0" stroke-width="1.5"/>
+  <text x="150" y="225.8" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="10.5" font-weight="700" fill="#ece4dc" letter-spacing="1.8">SKILL</text>
+
+  <!-- Rule Description Text -->
+  <g>
+    <text x="150" y="292.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">Gain <tspan fill="#ffffff" font-weight="700">5</tspan> <tspan fill="#f7ca65" font-weight="700">Block</tspan>. Upgrade a card</text>
+    <text x="150" y="311.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">in your hand for the rest of</text>
+    <text x="150" y="330.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#efe3d6">combat.</text>
+  </g>
+
+  <!-- Collector Footer: Rarity Gem, Upgrade Summary, Number -->
+  <polygon points="34,394 40,388 46,394 40,400" fill="#b5bec9" stroke="#1a0c0a" stroke-width="1"/>
+  <polygon points="37,393 40,390 43,393 40,395" fill="#eef2f7" opacity="0.85"/>
+  <text x="52" y="397.5" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.8" font-weight="700" fill="#c9d0da" letter-spacing="1.1">COMMON</text>
+
+  <text x="178" y="397.5" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="9.0" font-weight="700" fill="#82e585">+ Upgrade ALL</text>
+  <text x="272" y="397.5" text-anchor="end" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="8.4" font-weight="600" fill="#a88c86">17/75</text>
+</svg>
