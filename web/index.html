@@ -122,8 +122,8 @@
             <div class="launch-kicker" id="launch-kicker">HEADLESS STS_LIGHTSPEED · LIVE 2D PRESENTATION</div>
             <h1 class="launch-title" id="launch-title">SLAY THE SPIRE</h1>
             <p class="launch-subtitle" id="launch-subtitle">
-              Watch the Ironclad ascend the Spire decision by decision in real user time —
-              complete with illustrated 2D combat, Spire DAG navigation, and full SVG card replays.
+              Play Slay the Spire directly against the live C++17 sts_lightspeed engine, or watch AI agents
+              ascend the Spire decision by decision with full 2D &amp; Solarpunk HD-2D replays.
             </p>
 
             <form id="launch-form" class="launch-form">
@@ -171,7 +171,7 @@
                 </label>
 
                 <label class="form-field">
-                  <span class="field-label">AI Agent</span>
+                  <span class="field-label">AI Agent <small>(Watch Mode)</small></span>
                   <select id="input-agent" name="agent">
                     <option value="simple" selected>SimpleAgent (Fast Heuristic)</option>
                     <option value="mcts">MCTS (Monte Carlo Search)</option>
@@ -195,6 +195,9 @@
               <div id="launch-error" class="launch-error hidden" role="alert"></div>
 
               <div class="launch-actions">
+                <button type="button" id="btn-play-run" class="btn-primary-play">
+                  <span id="btn-play-label">⚔ Play Run</span>
+                </button>
                 <button type="submit" id="btn-start-run" class="btn-primary-fire">
                   <span class="btn-fire-glow" aria-hidden="true"></span>
                   <span id="btn-start-label">Begin Ascension</span>
@@ -206,7 +209,7 @@
             </form>
 
             <div class="launch-footnote">
-              <span>Playback pauses automatically at Run End — you choose when to launch the next run.</span>
+              <span>Play interactively with full Spire rules, or watch AI emulations with timeline scrubbing.</span>
             </div>
           </div>
         </div>
@@ -272,6 +275,9 @@
                 </select>
               </div>
               <div class="run-end-buttons">
+                <button type="button" id="btn-end-play-run" class="btn-primary-play">
+                  ⚔ Play New Run
+                </button>
                 <button type="button" id="btn-end-new-run" class="btn-primary-fire">
                   Start New Simulation
                 </button>
@@ -297,40 +303,48 @@
       </aside>
     </div>
 
-    <!-- Bottom Playback Control Bar -->
+    <!-- Bottom Playback / Interactive Play Status Bar -->
     <footer id="playback-bar" class="playback-bar" aria-label="Playback Controls">
-      <div class="pb-transport">
-        <button type="button" id="btn-pb-restart" class="pb-btn" title="Restart Playback from Event 1" disabled>⏮</button>
-        <button type="button" id="btn-pb-prev" class="pb-btn" title="Step Back (←)" disabled>⏪</button>
-        <button type="button" id="btn-pb-play" class="pb-btn pb-btn-play" title="Play / Pause (Space)" disabled>▶</button>
-        <button type="button" id="btn-pb-next" class="pb-btn" title="Step Forward (→)" disabled>⏩</button>
+      <div class="pb-watch-controls" id="pb-watch-controls">
+        <div class="pb-transport">
+          <button type="button" id="btn-pb-restart" class="pb-btn" title="Restart Playback from Event 1" disabled>⏮</button>
+          <button type="button" id="btn-pb-prev" class="pb-btn" title="Step Back (←)" disabled>⏪</button>
+          <button type="button" id="btn-pb-play" class="pb-btn pb-btn-play" title="Play / Pause (Space)" disabled>▶</button>
+          <button type="button" id="btn-pb-next" class="pb-btn" title="Step Forward (→)" disabled>⏩</button>
+        </div>
+
+        <div class="pb-timeline-wrap">
+          <div class="pb-caption-row">
+            <span id="pb-caption" class="pb-caption">Ready — Play a Run or click Begin Ascension to watch AI</span>
+            <span id="pb-counter" class="pb-counter">0 / 0</span>
+          </div>
+          <div class="pb-scrubber-wrap">
+            <input
+              type="range"
+              id="pb-scrubber"
+              class="pb-scrubber"
+              min="0"
+              max="0"
+              value="0"
+              disabled
+              aria-label="Run event timeline"
+            />
+          </div>
+        </div>
+
+        <div class="pb-speed-group" role="group" aria-label="Playback Speed">
+          <button type="button" class="speed-pill" data-speed="0.5">0.5×</button>
+          <button type="button" class="speed-pill active" data-speed="1">1×</button>
+          <button type="button" class="speed-pill" data-speed="2">2×</button>
+          <button type="button" class="speed-pill" data-speed="4">4×</button>
+          <button type="button" class="speed-pill" data-speed="8">8×</button>
+        </div>
       </div>
 
-      <div class="pb-timeline-wrap">
-        <div class="pb-caption-row">
-          <span id="pb-caption" class="pb-caption">Ready — click Begin Ascension to start a run</span>
-          <span id="pb-counter" class="pb-counter">0 / 0</span>
-        </div>
-        <div class="pb-scrubber-wrap">
-          <input
-            type="range"
-            id="pb-scrubber"
-            class="pb-scrubber"
-            min="0"
-            max="0"
-            value="0"
-            disabled
-            aria-label="Run event timeline"
-          />
-        </div>
-      </div>
-
-      <div class="pb-speed-group" role="group" aria-label="Playback Speed">
-        <button type="button" class="speed-pill" data-speed="0.5">0.5×</button>
-        <button type="button" class="speed-pill active" data-speed="1">1×</button>
-        <button type="button" class="speed-pill" data-speed="2">2×</button>
-        <button type="button" class="speed-pill" data-speed="4">4×</button>
-        <button type="button" class="speed-pill" data-speed="8">8×</button>
+      <div class="play-status-bar hidden" id="play-status-bar">
+        <span class="play-mode-pill">🎮 PLAY MODE</span>
+        <span class="play-status-text" id="play-status-text">Your turn — choose your action</span>
+        <span class="play-shortcuts-hint">Keys: <kbd>1-9</kbd> Play Card · <kbd>E</kbd> End Turn · <kbd>Esc</kbd> Cancel · <kbd>M</kbd> Map · <kbd>D</kbd> Deck</span>
       </div>
     </footer>
   </div>

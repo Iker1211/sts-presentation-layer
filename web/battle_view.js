@@ -189,6 +189,15 @@ export class BattleView {
     this.mounted = false;
     this.enemySignature = "";
     this.lastTurnShown = -1;
+    this.interactiveCallbacks = {};
+    this.interactiveState = {
+      interactive: false,
+      busy: false,
+      selectedCardIdx: null,
+      selectedPotion: null,
+      validTargetMap: new Map(),
+      endTurnBits: null,
+    };
   }
 
   reset() {
@@ -198,6 +207,7 @@ export class BattleView {
     this.currentTheme = null;
     this.enemySignature = "";
     this.lastTurnShown = -1;
+    this.interactiveState.validTargetMap = new Map();
     if (this.container) {
       this.container.innerHTML = "";
     }
@@ -248,6 +258,10 @@ export class BattleView {
           <span class="encounter-name" id="battle-encounter-name">Combat</span>
           <span class="encounter-turn" id="battle-turn-text">TURN 1</span>
         </div>
+        <div class="target-hint-banner hidden" id="target-hint-banner">
+          <span id="target-hint-text">Select a target enemy</span>
+          <button type="button" class="btn-cancel-target" id="btn-cancel-target">Cancel (Esc)</button>
+        </div>
       </div>
 
       <div class="battle-stage">
@@ -291,6 +305,9 @@ export class BattleView {
         </div>
 
         <div class="tray-right">
+          <button type="button" class="btn-end-turn hidden" id="btn-end-turn" title="End Turn (E)">
+            End Turn
+          </button>
           <button type="button" class="pile-badge pile-exhaust hidden" id="btn-exhaust-pile" title="Exhaust Pile">
             ${getHudIcon("exhaust")}
             <span class="pile-count" id="exhaust-pile-count">0</span>
@@ -303,25 +320,105 @@ export class BattleView {
           </button>
         </div>
       </div>
+
+      <div class="battle-card-select-overlay hidden" id="battle-card-select" role="dialog" aria-modal="true"></div>
     `;
 
     const drawBtn = this.container.querySelector("#btn-draw-pile");
     const discardBtn = this.container.querySelector("#btn-discard-pile");
     const exhaustBtn = this.container.querySelector("#btn-exhaust-pile");
     if (this.onInspectPile) {
-      drawBtn?.addEventListener("click", () => this.onInspectPile("deck"));
-      discardBtn?.addEventListener("click", () => this.onInspectPile("deck"));
-      exhaustBtn?.addEventListener("click", () => this.onInspectPile("deck"));
+      drawBtn?.addEventListener("click", () => this.onInspectPile("draw"));
+      discardBtn?.addEventListener("click", () => this.onInspectPile("discard"));
+      exhaustBtn?.addEventListener("click", () => this.onInspectPile("exhaust"));
     }
+
+    const endTurnBtn = this.container.querySelector("#btn-end-turn");
+    endTurnBtn?.addEventListener("click", () => {
+      if (this.interactiveState.interactive && !this.interactiveState.busy) {
+        this.interactiveCallbacks.onEndTurn?.();
+      }
+    });
+
+    const cancelTargetBtn = this.container.querySelector("#btn-cancel-target");
+    cancelTargetBtn?.addEventListener("click", () => {
+      this.interactiveCallbacks.onCancelTarget?.();
+    });
+
+    this.container.addEventListener("contextmenu", (e) => {
+      if (
+        this.interactiveState.interactive &&
+        (this.interactiveState.selectedCardIdx !== null || this.interactiveState.selectedPotion !== null)
+      ) {
+        e.preventDefault();
+        this.interactiveCallbacks.onCancelTarget?.();
+      }
+    });
   }
 
-  renderState({ act = 1, floor = 1, encounterName = "Combat", turn = 1, player, monsters = [] }) {
+  renderState({
+    act = 1,
+    floor = 1,
+    encounterName = "Combat",
+    turn = 1,
+    player,
+    monsters = [],
+    interactive = false,
+    busy = false,
+    selectedCardIdx = null,
+    selectedPotion = null,
+    cardSelect = null,
+    endTurnBits = null,
+    callbacks = {},
+  }) {
     this.ensureMounted(act, floor);
+    this.interactiveCallbacks = callbacks || {};
+
+    // Build valid target map if a targeted card or potion is currently selected
+    const validTargetMap = new Map();
+    let targetLabel = "";
+    if (interactive && !busy) {
+      if (selectedPotion && Array.isArray(selectedPotion.valid_targets)) {
+        for (const t of selectedPotion.valid_targets) {
+          validTargetMap.set(Number(t.idx), t.bits);
+        }
+        targetLabel = `Choose target for ${selectedPotion.name || "Potion"}`;
+      } else if (selectedCardIdx !== null && player && Array.isArray(player.hand)) {
+        const selCard = player.hand[selectedCardIdx];
+        if (selCard && Array.isArray(selCard.valid_targets)) {
+          for (const t of selCard.valid_targets) {
+            validTargetMap.set(Number(t.idx), t.bits);
+          }
+          targetLabel = `Choose target for ${selCard.name || "Card"}${selCard.upgraded ? "+" : ""}`;
+        }
+      }
+    }
+
+    this.interactiveState = {
+      interactive: Boolean(interactive),
+      busy: Boolean(busy),
+      selectedCardIdx,
+      selectedPotion,
+      validTargetMap,
+      endTurnBits,
+    };
 
     const encEl = this.container.querySelector("#battle-encounter-name");
     const turnEl = this.container.querySelector("#battle-turn-text");
     if (encEl) encEl.textContent = encounterName || "Combat";
     if (turnEl) turnEl.textContent = `TURN ${turn || 1}`;
+
+    const hintBanner = this.container.querySelector("#target-hint-banner");
+    const hintText = this.container.querySelector("#target-hint-text");
+    const isTargeting = validTargetMap.size > 0;
+    if (hintBanner) hintBanner.classList.toggle("hidden", !isTargeting);
+    if (hintText && isTargeting) hintText.textContent = targetLabel;
+
+    const endTurnBtn = this.container.querySelector("#btn-end-turn");
+    if (endTurnBtn) {
+      endTurnBtn.classList.toggle("hidden", !interactive);
+      endTurnBtn.disabled = Boolean(busy || cardSelect || endTurnBits === null || endTurnBits === undefined);
+    }
 
     if (player) {
       this.updatePlayer(player);
@@ -329,6 +426,7 @@ export class BattleView {
     }
 
     this.updateEnemies(monsters);
+    this.renderCardSelect(interactive ? cardSelect : null, busy);
   }
 
   updatePlayer(player) {
@@ -388,6 +486,7 @@ export class BattleView {
         .map((m) => {
           return `
             <div class="actor-card enemy-slot" data-monster-idx="${m.idx}">
+              <div class="enemy-target-reticle" aria-hidden="true">⌖ TARGET</div>
               <div class="enemy-intent" data-role="intent"></div>
               <div class="sprite-wrap enemy-sprite-wrap" data-role="sprite">
                 ${getTheme() === "solarpunk" ? getSolarpunkMachineSvg(m.name, m.id, m.idx) : getMonsterSvg(m.name, m.id)}
@@ -407,7 +506,20 @@ export class BattleView {
           `;
         })
         .join("");
+
+      stage.querySelectorAll(".enemy-slot").forEach((slotEl) => {
+        slotEl.addEventListener("click", () => {
+          const midx = Number(slotEl.dataset.monsterIdx);
+          if (!this.interactiveState.interactive || this.interactiveState.busy) return;
+          const bits = this.interactiveState.validTargetMap.get(midx);
+          if (bits !== undefined) {
+            this.interactiveCallbacks.onBattleAction?.(bits);
+          }
+        });
+      });
     }
+
+    const { validTargetMap } = this.interactiveState;
 
     for (const m of list) {
       const slot = stage.querySelector(`.enemy-slot[data-monster-idx="${m.idx}"]`);
@@ -418,8 +530,10 @@ export class BattleView {
       const pct = Math.max(0, Math.min(100, (hp / maxHp) * 100));
       const block = Math.max(0, Number(m.block ?? 0));
       const alive = m.alive !== false && hp > 0;
+      const isValidTarget = alive && validTargetMap.has(Number(m.idx));
 
       slot.classList.toggle("is-dead", !alive);
+      slot.classList.toggle("is-valid-target", isValidTarget);
 
       const hpFill = slot.querySelector('[data-role="hp-fill"]');
       const hpText = slot.querySelector('[data-role="hp-text"]');
@@ -475,6 +589,7 @@ export class BattleView {
       ? (n <= 4 ? 8 : n === 5 ? -8 : n <= 7 ? -20 : -30)
       : (n <= 4 ? 10 : n === 5 ? -6 : n <= 7 ? -20 : -32);
     const maxAngle = Math.min(13, n * 2.0);
+    const { interactive, busy, selectedCardIdx } = this.interactiveState;
 
     cards.forEach((card, idx) => {
       const el = createCardElement(card, this.manifestMap, { showLiveCost: true });
@@ -487,8 +602,150 @@ export class BattleView {
       el.style.setProperty("--fan-rot", `${rot.toFixed(2)}deg`);
       el.style.setProperty("--fan-y", `${archY.toFixed(1)}px`);
       el.style.zIndex = String(idx + 1);
+
+      if (interactive) {
+        const handIdx = typeof card.hand_idx === "number" ? card.hand_idx : idx;
+        const canPlay = Boolean(card.playable) && !busy;
+        el.dataset.handIdx = String(handIdx);
+        el.classList.toggle("is-playable", canPlay);
+        el.classList.toggle("is-unplayable", !canPlay);
+        el.classList.toggle("is-selected-card", selectedCardIdx === handIdx);
+
+        if (canPlay) {
+          el.setAttribute("role", "button");
+          el.setAttribute("tabindex", "0");
+          const trigger = () => {
+            if (this.interactiveState.busy) return;
+            if (!card.requires_target) {
+              if (card.action_bits !== undefined) {
+                this.interactiveCallbacks.onBattleAction?.(card.action_bits);
+              }
+            } else {
+              const targets = card.valid_targets || [];
+              if (this.interactiveState.selectedCardIdx === handIdx) {
+                if (targets.length === 1) {
+                  this.interactiveCallbacks.onBattleAction?.(targets[0].bits);
+                } else {
+                  this.interactiveCallbacks.onCancelTarget?.();
+                }
+              } else {
+                this.interactiveCallbacks.onSelectCard?.(handIdx);
+              }
+            }
+          };
+          el.addEventListener("click", trigger);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              trigger();
+            }
+          });
+        }
+      }
+
       fan.appendChild(el);
     });
+  }
+
+  renderCardSelect(cardSelect, busy = false) {
+    const overlay = this.container.querySelector("#battle-card-select");
+    if (!overlay) return;
+    if (!cardSelect) {
+      overlay.classList.add("hidden");
+      overlay.innerHTML = "";
+      return;
+    }
+
+    overlay.classList.remove("hidden");
+    overlay.innerHTML = "";
+
+    const panel = document.createElement("div");
+    panel.className = "battle-card-select-panel";
+
+    const title = document.createElement("h3");
+    title.className = "battle-cs-title";
+    title.textContent = cardSelect.prompt || "Choose a Card";
+    panel.appendChild(title);
+
+    const row = document.createElement("div");
+    row.className = "room-cards-row battle-cs-row";
+
+    if (cardSelect.mode === "multi") {
+      const pickedSet = new Set();
+      const maxPick = cardSelect.can_pick_any ? 10 : Math.max(1, Number(cardSelect.pick_count || 1));
+
+      const confirmBtn = document.createElement("button");
+      confirmBtn.type = "button";
+      confirmBtn.className = "btn-primary-fire";
+      const syncConfirm = () => {
+        const cnt = pickedSet.size;
+        confirmBtn.textContent = `Confirm Selection (${cnt})`;
+        confirmBtn.disabled = busy || (!cardSelect.can_pick_zero && cnt === 0);
+      };
+
+      for (const opt of cardSelect.options || []) {
+        const wrap = document.createElement("button");
+        wrap.type = "button";
+        wrap.className = "room-card-option interactive-card-pick";
+        wrap.disabled = busy;
+        wrap.appendChild(createCardElement(opt.card, this.manifestMap, { showLiveCost: true }));
+        wrap.addEventListener("click", () => {
+          if (busy) return;
+          if (pickedSet.has(opt.idx)) {
+            pickedSet.delete(opt.idx);
+            wrap.classList.remove("is-picked");
+          } else if (pickedSet.size < maxPick) {
+            pickedSet.add(opt.idx);
+            wrap.classList.add("is-picked");
+          }
+          syncConfirm();
+        });
+        row.appendChild(wrap);
+      }
+
+      panel.appendChild(row);
+      const actions = document.createElement("div");
+      actions.className = "battle-cs-actions";
+      syncConfirm();
+      confirmBtn.addEventListener("click", () => {
+        if (!busy) {
+          this.interactiveCallbacks.onBattleMultiSelect?.(Array.from(pickedSet).sort((a, b) => a - b));
+        }
+      });
+      actions.appendChild(confirmBtn);
+      panel.appendChild(actions);
+    } else {
+      for (const opt of cardSelect.options || []) {
+        const wrap = document.createElement("button");
+        wrap.type = "button";
+        wrap.className = "room-card-option interactive-card-pick";
+        wrap.disabled = busy;
+        wrap.dataset.actionBits = String(opt.bits);
+        wrap.appendChild(createCardElement(opt.card, this.manifestMap, { showLiveCost: true }));
+        wrap.addEventListener("click", () => {
+          if (!busy) this.interactiveCallbacks.onBattleAction?.(opt.bits);
+        });
+        row.appendChild(wrap);
+      }
+      panel.appendChild(row);
+
+      if (cardSelect.skip_bits !== null && cardSelect.skip_bits !== undefined) {
+        const actions = document.createElement("div");
+        actions.className = "battle-cs-actions";
+        const skipBtn = document.createElement("button");
+        skipBtn.type = "button";
+        skipBtn.className = "btn-secondary";
+        skipBtn.disabled = busy;
+        skipBtn.textContent = "Skip";
+        skipBtn.addEventListener("click", () => {
+          if (!busy) this.interactiveCallbacks.onBattleAction?.(cardSelect.skip_bits);
+        });
+        actions.appendChild(skipBtn);
+        panel.appendChild(actions);
+      }
+    }
+
+    overlay.appendChild(panel);
   }
 
   getPlayerSprite() {

@@ -9,6 +9,7 @@
 #include <iostream>
 #include <limits>
 #include <map>
+#include <memory>
 #include <random>
 #include <sstream>
 #include <string>
@@ -41,6 +42,7 @@
 #include "game/Neow.h"
 #include "game/Rewards.h"
 #include "game/Shop.h"
+#include "sim/ConsoleSimulator.h"
 #include "sim/search/Action.h"
 #include "sim/search/BattleScumSearcher2.h"
 #include "sim/search/ExpertKnowledge.h"
@@ -2458,6 +2460,1459 @@ struct TraceRunner {
     }
 };
 
+// ---------------------------------------------------------------------------
+// Interactive Session Runner (--interactive JSON-line protocol)
+// Decouples gameplay decisions from sts_lightspeed while reusing exact rules,
+// serializers, and trace event schemas.
+// ---------------------------------------------------------------------------
+
+struct InteractiveRunner {
+    std::uint64_t seed = 1;
+    int ascension = 0;
+    GameContext gc;
+    std::unique_ptr<BattleContext> bc;
+
+    int seq = 0;
+    int totalTurns = 0;
+    int totalCardsPlayed = 0;
+    int recordedAct = 0;
+    int lastTurnEmitted = -1;
+    int battleEncIdx = 0;
+    Room battleRoom = Room::MONSTER;
+    bool runEndEmitted = false;
+
+    json maps = json::array();
+    json deltaEvents = json::array();
+    std::map<int, json> visitedByAct; // act -> array of {x, y, room, floor}
+
+    InteractiveRunner(std::uint64_t s, int asc)
+        : seed(s), ascension(asc), gc(CharacterClass::IRONCLAD, s, asc) {
+        json startEv = json{{"type", "run_start"}};
+        attachGameSnapshot(startEv, gc);
+        pushDelta(std::move(startEv));
+        checkNewAct();
+        syncBattleLifecycle();
+    }
+
+    void pushDelta(json ev) {
+        ev["seq"] = seq++;
+        ev["act"] = gc.act;
+        ev["floor"] = gc.floorNum;
+        deltaEvents.push_back(std::move(ev));
+    }
+
+    void checkNewAct() {
+        if (gc.act != recordedAct && gc.map != nullptr) {
+            recordedAct = gc.act;
+            maps.push_back(serializeMap(gc));
+            if (visitedByAct.find(gc.act) == visitedByAct.end()) {
+                visitedByAct[gc.act] = json::array();
+            }
+            int bossIdx = static_cast<int>(gc.boss);
+            pushDelta(json{
+                {"type", "act_start"},
+                {"boss", monsterEncounterEnumNames[bossIdx]},
+                {"boss_name", monsterEncounterStrings[bossIdx]}
+            });
+        }
+    }
+
+    void emitRunEndIfNeeded() {
+        if (runEndEmitted || gc.outcome == GameOutcome::UNDECIDED) return;
+        runEndEmitted = true;
+        std::string outcomeStr = (gc.outcome == GameOutcome::PLAYER_VICTORY) ? "VICTORY" : "DEFEAT";
+        json endEv = json{
+            {"type", "run_end"},
+            {"outcome", outcomeStr},
+            {"final_floor", gc.floorNum},
+            {"final_act", gc.act},
+            {"total_turns", totalTurns},
+            {"total_cards_played", totalCardsPlayed}
+        };
+        attachGameSnapshot(endEv, gc);
+        pushDelta(std::move(endEv));
+    }
+
+    void emitTurnStartIfNeeded() {
+        if (!bc || bc->outcome != Outcome::UNDECIDED) return;
+        if (bc->inputState == InputState::PLAYER_NORMAL && bc->turn > lastTurnEmitted) {
+            lastTurnEmitted = bc->turn;
+            ++totalTurns;
+            json playerSnap = serializeCombatPlayer(*bc, gc);
+            pushDelta(json{
+                {"type", "turn_start"},
+                {"turn", bc->turn + 1},
+                {"player", playerSnap},
+                {"draw_count", static_cast<int>(bc->cards.drawPile.size())},
+                {"discard_count", static_cast<int>(bc->cards.discardPile.size())},
+                {"exhaust_count", static_cast<int>(bc->cards.exhaustPile.size())},
+                {"monsters", serializeMonsters(*bc)}
+            });
+        }
+    }
+
+    void executeBattleActionsTraced(
+        const std::function<void()> &onBeforeMonsterPhase = nullptr)
+    {
+        if (!bc) return;
+        BattleContext &b = *bc;
+        g_debug_bc = &b;
+        bool playerPhaseCallbackFired = false;
+
+        auto firePlayerCallbackIfNeeded = [&]() {
+            if (!playerPhaseCallbackFired && onBeforeMonsterPhase) {
+                playerPhaseCallbackFired = true;
+                onBeforeMonsterPhase();
+            }
+        };
+
+        while (true) {
+            if (++b.loopCount > 250000 || b.monsters.monstersAlive < 0 || b.turn > 200) {
+                b.outcome = Outcome::PLAYER_LOSS;
+                break;
+            }
+            if (b.inputState != InputState::EXECUTING_ACTIONS) {
+                break;
+            }
+            if (b.outcome == Outcome::PLAYER_LOSS) {
+                break;
+            }
+            if (!b.actionQueue.isEmpty()) {
+                auto a = std::move(b.actionQueue.popFront());
+                a(b);
+                continue;
+            }
+            if (b.outcome != Outcome::UNDECIDED) {
+                break;
+            }
+            if (!b.cardQueue.isEmpty()) {
+                auto item = b.cardQueue.popFront();
+                if (item.isEndTurn) {
+                    firePlayerCallbackIfNeeded();
+                }
+                b.playCardQueueItem(item);
+                continue;
+            }
+            if (b.cards.cardsInHand + b.cards.discardPile.size() + b.cards.drawPile.size() == 0) {
+                bool hasDamageWithoutCards =
+                    b.player.hasStatus<PS::OMEGA>() ||
+                    b.player.hasStatus<PS::THORNS>() ||
+                    b.player.bomb1 || b.player.bomb2 || b.player.bomb3;
+                if (!hasDamageWithoutCards && b.monsters.arr[0].id != MonsterId::TRANSIENT) {
+                    b.outcome = Outcome::PLAYER_LOSS;
+                    break;
+                }
+            }
+            if (b.outcome != Outcome::UNDECIDED) {
+                break;
+            }
+            if (b.monsterTurnIdx < b.monsters.monsterCount) {
+                firePlayerCallbackIfNeeded();
+
+                int mIdx = b.monsterTurnIdx;
+                const auto &m = b.monsters.arr[mIdx];
+                bool willAct = (m.id != MonsterId::INVALID) &&
+                               (!m.isDeadOrEscaped() || m.isHalfDead()) &&
+                               !b.monsters.skipTurn[mIdx];
+
+                MonsterId mId = m.id;
+                std::string mName = getPrettyMonsterName(mId);
+                MMID moveId = m.moveHistory[0];
+                std::string intentStr = getMonsterIntentString(moveId);
+                std::string moveName = getPrettyMoveName(mId, moveId);
+                int hpBefore = b.player.curHp;
+                int blockBefore = b.player.block;
+                int turnNum = b.turn + 1;
+
+                b.monsters.doMonsterTurn(b);
+
+                while (b.inputState == InputState::EXECUTING_ACTIONS &&
+                       b.outcome == Outcome::UNDECIDED &&
+                       !b.actionQueue.isEmpty()) {
+                    if (++b.loopCount > 250000) {
+                        b.outcome = Outcome::PLAYER_LOSS;
+                        break;
+                    }
+                    auto a = std::move(b.actionQueue.popFront());
+                    a(b);
+                }
+
+                if (willAct) {
+                    int dmgToPlayer = std::max(0, hpBefore - b.player.curHp);
+                    int blockedDmg = 0;
+                    if (isMoveAttack(moveId) || dmgToPlayer > 0 || moveId == MMID::EXPLODER_EXPLODE) {
+                        blockedDmg = std::max(0, blockBefore - b.player.block);
+                    }
+                    pushDelta(json{
+                        {"type", "monster_turn"},
+                        {"turn", turnNum},
+                        {"monster_idx", mIdx},
+                        {"monster_id", monsterIdStrings[static_cast<int>(mId)]},
+                        {"monster_name", mName},
+                        {"move_id", monsterMoveStrings[static_cast<int>(moveId)]},
+                        {"move_name", moveName},
+                        {"intent", intentStr},
+                        {"dmg_to_player", dmgToPlayer},
+                        {"blocked_dmg", blockedDmg},
+                        {"player", serializeCombatPlayer(b, gc)},
+                        {"monsters", serializeMonsters(b)}
+                    });
+                }
+                continue;
+            }
+            b.monsters.skipTurn.reset();
+            if (b.outcome != Outcome::UNDECIDED) {
+                break;
+            }
+            if (b.turnHasEnded) {
+                firePlayerCallbackIfNeeded();
+                b.afterMonsterTurns();
+                continue;
+            }
+            if (b.endTurnQueued) {
+                firePlayerCallbackIfNeeded();
+                b.endTurnQueued = false;
+                b.onTurnEnding();
+                continue;
+            }
+            if (b.player.hasRelic<R::UNCEASING_TOP>()) {
+                if (b.cards.cardsInHand == 0) {
+                    b.drawCards(1);
+                }
+            }
+            b.setState(InputState::PLAYER_NORMAL);
+            break;
+        }
+
+        firePlayerCallbackIfNeeded();
+    }
+
+    void syncBattleLifecycle() {
+        int guard = 0;
+        while (++guard < 8) {
+            if (bc && bc->outcome != Outcome::UNDECIDED) {
+                int battleTurns = std::max(1, bc->turn + 1);
+                std::string battleOutcome = (bc->outcome == Outcome::PLAYER_VICTORY) ? "VICTORY" : "DEFEAT";
+                bc->exitBattle(gc);
+                bc.reset();
+                lastTurnEmitted = -1;
+
+                json endEv = json{
+                    {"type", "battle_end"},
+                    {"room", roomStrings[static_cast<int>(battleRoom)]},
+                    {"encounter", monsterEncounterEnumNames[battleEncIdx]},
+                    {"encounter_name", monsterEncounterStrings[battleEncIdx]},
+                    {"outcome", battleOutcome},
+                    {"turns", battleTurns}
+                };
+                attachGameSnapshot(endEv, gc);
+                pushDelta(std::move(endEv));
+            }
+
+            checkNewAct();
+            if (gc.outcome != GameOutcome::UNDECIDED) {
+                emitRunEndIfNeeded();
+                break;
+            }
+
+            if (gc.screenState == ScreenState::BATTLE && !bc) {
+                bc = std::make_unique<BattleContext>();
+                bc->player.cc = gc.cc;
+                bc->init(gc);
+                bc->player.cc = gc.cc;
+                lastTurnEmitted = -1;
+                battleEncIdx = static_cast<int>(bc->encounter);
+                battleRoom = gc.curRoom;
+
+                bool isBurning = (gc.map != nullptr &&
+                                  gc.map->burningEliteX == gc.curMapNodeX &&
+                                  gc.map->burningEliteY == gc.curMapNodeY &&
+                                  gc.curRoom == Room::ELITE);
+
+                pushDelta(json{
+                    {"type", "battle_start"},
+                    {"room", roomStrings[static_cast<int>(gc.curRoom)]},
+                    {"encounter", monsterEncounterEnumNames[battleEncIdx]},
+                    {"encounter_name", monsterEncounterStrings[battleEncIdx]},
+                    {"is_burning_elite", isBurning},
+                    {"player", serializeCombatPlayer(*bc, gc)},
+                    {"monsters", serializeMonsters(*bc)}
+                });
+
+                if (bc->outcome != Outcome::UNDECIDED) {
+                    continue;
+                }
+                emitTurnStartIfNeeded();
+                break;
+            }
+
+            if (bc) {
+                emitTurnStartIfNeeded();
+            }
+            break;
+        }
+    }
+
+    static bool isPotionUsableOutOfCombat(const GameContext &g, int slot) {
+        if (g.curEvent == Event::WE_MEET_AGAIN && g.screenState == ScreenState::EVENT_SCREEN) {
+            return false;
+        }
+        if (slot < 0 || slot >= g.potionCapacity) return false;
+        Potion p = g.potions[slot];
+        return p == Potion::BLOOD_POTION || p == Potion::ENTROPIC_BREW || p == Potion::FRUIT_JUICE;
+    }
+
+    static std::string screenStateString(const GameContext &g) {
+        if (g.outcome != GameOutcome::UNDECIDED) return "RUN_END";
+        switch (g.screenState) {
+            case ScreenState::EVENT_SCREEN: return "EVENT_SCREEN";
+            case ScreenState::REWARDS: return "REWARDS";
+            case ScreenState::BOSS_RELIC_REWARDS: return "BOSS_RELIC_REWARDS";
+            case ScreenState::CARD_SELECT: return "CARD_SELECT";
+            case ScreenState::MAP_SCREEN: return "MAP_SCREEN";
+            case ScreenState::TREASURE_ROOM: return "TREASURE_ROOM";
+            case ScreenState::REST_ROOM: return "REST_ROOM";
+            case ScreenState::SHOP_ROOM: return "SHOP_ROOM";
+            case ScreenState::BATTLE: return "BATTLE";
+            default: return "INVALID";
+        }
+    }
+
+    static std::string cardSelectScreenPrompt(CardSelectScreenType t) {
+        switch (t) {
+            case CardSelectScreenType::BOTTLE: return "Choose a card to Bottle";
+            case CardSelectScreenType::TRANSFORM_UPGRADE: return "Choose a card to Transform & Upgrade";
+            case CardSelectScreenType::TRANSFORM: return "Choose a card to Transform";
+            case CardSelectScreenType::UPGRADE: return "Choose a card to Upgrade";
+            case CardSelectScreenType::REMOVE: return "Choose a card to Remove";
+            case CardSelectScreenType::OBTAIN: return "Choose a card to Add to your Deck";
+            case CardSelectScreenType::BONFIRE_SPIRITS: return "Choose a card to offer to the Bonfire Spirits";
+            default: return "Choose a card";
+        }
+    }
+
+    static std::string cardSelectScreenTypeName(CardSelectScreenType t) {
+        switch (t) {
+            case CardSelectScreenType::BOTTLE: return "BOTTLE";
+            case CardSelectScreenType::TRANSFORM_UPGRADE: return "TRANSFORM_UPGRADE";
+            case CardSelectScreenType::TRANSFORM: return "TRANSFORM";
+            case CardSelectScreenType::UPGRADE: return "UPGRADE";
+            case CardSelectScreenType::REMOVE: return "REMOVE";
+            case CardSelectScreenType::OBTAIN: return "OBTAIN";
+            case CardSelectScreenType::BONFIRE_SPIRITS: return "BONFIRE_SPIRITS";
+            default: return "SELECT";
+        }
+    }
+
+    static std::string battleCardSelectPrompt(const BattleContext &b) {
+        switch (b.cardSelectInfo.cardSelectTask) {
+            case CardSelectTask::ARMAMENTS: return "Choose a card in your hand to Upgrade";
+            case CardSelectTask::CODEX: return "Choose 1 of 3 cards to shuffle into your Draw Pile (or Skip)";
+            case CardSelectTask::DISCOVERY: return "Choose 1 of 3 cards to add to your hand";
+            case CardSelectTask::DUAL_WIELD: return "Choose an Attack or Power in your hand to copy";
+            case CardSelectTask::EXHAUST_ONE: return "Choose a card in your hand to Exhaust";
+            case CardSelectTask::EXHAUST_MANY:
+                return b.cardSelectInfo.canPickAnyNumber
+                    ? "Choose any number of cards to Exhaust"
+                    : ("Choose up to " + std::to_string(b.cardSelectInfo.pickCount) + " card(s) to Exhaust");
+            case CardSelectTask::EXHUME: return "Choose a card from your Exhaust Pile to return to hand";
+            case CardSelectTask::FORETHOUGHT: return "Choose a card to place on the bottom of your Draw Pile";
+            case CardSelectTask::GAMBLE: return "Choose any cards to Discard and Redraw";
+            case CardSelectTask::HEADBUTT: return "Choose a card from your Discard Pile to put on top of your Draw Pile";
+            case CardSelectTask::HOLOGRAM: return "Choose a card from your Discard Pile to return to hand";
+            case CardSelectTask::LIQUID_MEMORIES_POTION: return "Choose a card from your Discard Pile (costs 0 this turn)";
+            case CardSelectTask::MEDITATE: return "Choose a card from your Discard Pile to return to hand";
+            case CardSelectTask::NIGHTMARE: return "Choose a card to copy next turn";
+            case CardSelectTask::RECYCLE: return "Choose a card to Exhaust for Energy";
+            case CardSelectTask::SECRET_TECHNIQUE: return "Choose a Skill from your Draw Pile to put into your hand";
+            case CardSelectTask::SECRET_WEAPON: return "Choose an Attack from your Draw Pile to put into your hand";
+            case CardSelectTask::SEEK: return "Choose a card from your Draw Pile to put into your hand";
+            case CardSelectTask::SETUP: return "Choose a card to put on top of your Draw Pile";
+            case CardSelectTask::WARCRY: return "Choose a card from your hand to place on top of your Draw Pile";
+            default: return "Choose a card";
+        }
+    }
+
+    std::map<int, std::string> getConsoleEventLabels() {
+        std::map<int, std::string> labels;
+        if (gc.screenState != ScreenState::EVENT_SCREEN) return labels;
+        if (gc.curEvent == Event::NEOW || gc.curEvent == Event::MATCH_AND_KEEP ||
+            gc.curEvent == Event::INVALID || gc.curEvent == Event::MONSTER ||
+            gc.curEvent == Event::TREASURE || gc.curEvent == Event::SHOP ||
+            gc.curEvent == Event::LAB || gc.curEvent == Event::BONFIRE_SPIRITS) {
+            return labels;
+        }
+        ConsoleSimulator cs;
+        cs.gc = &gc;
+        std::ostringstream oss;
+        cs.printEventActions(oss);
+        cs.gc = nullptr;
+
+        std::istringstream iss(oss.str());
+        std::string line;
+        while (std::getline(iss, line)) {
+            auto colon = line.find(':');
+            if (colon == std::string::npos || colon == 0) continue;
+            std::string numStr = line.substr(0, colon);
+            if (!std::all_of(numStr.begin(), numStr.end(), [](unsigned char c) { return std::isdigit(c); })) {
+                continue;
+            }
+            int idx = std::stoi(numStr);
+            std::string text = line.substr(colon + 1);
+            while (!text.empty() && (text.front() == ' ' || text.front() == '\t')) text.erase(text.begin());
+            while (!text.empty() && (text.back() == ' ' || text.back() == '\r' || text.back() == '\n')) text.pop_back();
+            labels[idx] = text;
+        }
+        return labels;
+    }
+
+    json serializeBattleUI() {
+        if (!bc) return nullptr;
+        const BattleContext &b = *bc;
+
+        json playerSnap = serializeCombatPlayer(b, gc);
+        json handUi = json::array();
+        for (int i = 0; i < b.cards.cardsInHand; ++i) {
+            const auto &c = b.cards.hand[i];
+            json cj = serializeCardInstance(c, b);
+            cj["hand_idx"] = i;
+            bool reqTarget = c.requiresTarget();
+            cj["requires_target"] = reqTarget;
+            bool playable = false;
+            json validTargets = json::array();
+            std::uint32_t untargetedBits = 0;
+
+            if (b.inputState == InputState::PLAYER_NORMAL) {
+                if (!reqTarget) {
+                    search::Action ca(search::ActionType::CARD, i, 0);
+                    if (ca.isValidAction(b)) {
+                        playable = true;
+                        untargetedBits = ca.bits;
+                    }
+                } else {
+                    for (int t = 0; t < b.monsters.monsterCount; ++t) {
+                        search::Action ca(search::ActionType::CARD, i, t);
+                        if (ca.isValidAction(b)) {
+                            validTargets.push_back(json{{"idx", t}, {"bits", ca.bits}});
+                        }
+                    }
+                    playable = !validTargets.empty();
+                }
+            }
+            cj["playable"] = playable;
+            if (!reqTarget && playable) {
+                cj["action_bits"] = untargetedBits;
+            }
+            cj["valid_targets"] = validTargets;
+            handUi.push_back(std::move(cj));
+        }
+        playerSnap["hand"] = std::move(handUi);
+
+        json potionsUi = json::array();
+        int cap = std::min(b.potionCapacity, 5);
+        for (int s = 0; s < cap; ++s) {
+            Potion p = b.potions[s];
+            int pInt = static_cast<int>(p);
+            bool filled = (pInt >= static_cast<int>(Potion::AMBROSIA) && pInt <= static_cast<int>(Potion::WEAK_POTION));
+            if (!filled) {
+                potionsUi.push_back(json{{"slot", s}, {"empty", true}});
+                continue;
+            }
+            bool reqTarget = potionRequiresTarget(p);
+            bool usable = false;
+            std::uint32_t actBits = 0;
+            json validTargets = json::array();
+            if (b.inputState == InputState::PLAYER_NORMAL) {
+                if (!reqTarget) {
+                    search::Action pa(search::ActionType::POTION, s, 0);
+                    if (pa.isValidAction(b)) {
+                        usable = true;
+                        actBits = pa.bits;
+                    }
+                } else {
+                    for (int t = 0; t < b.monsters.monsterCount; ++t) {
+                        search::Action pa(search::ActionType::POTION, s, t);
+                        if (pa.isValidAction(b)) {
+                            validTargets.push_back(json{{"idx", t}, {"bits", pa.bits}});
+                        }
+                    }
+                    usable = !validTargets.empty();
+                }
+            }
+            search::Action disc(search::ActionType::POTION, s, 6);
+            potionsUi.push_back(json{
+                {"slot", s},
+                {"empty", false},
+                {"id", potionEnumNames[pInt]},
+                {"name", potionNames[pInt]},
+                {"usable", usable},
+                {"requires_target", reqTarget},
+                {"action_bits", actBits},
+                {"valid_targets", validTargets},
+                {"discard_bits", disc.bits}
+            });
+        }
+
+        json monstersJson = serializeMonsters(b);
+        for (auto &mj : monstersJson) {
+            int midx = mj["idx"].get<int>();
+            mj["targetable"] = (midx >= 0 && midx < b.monsters.monsterCount) && b.monsters.arr[midx].isTargetable();
+        }
+
+        auto serializePile = [&](const auto &pile, bool sortForPlayer) {
+            json arr = json::array();
+            std::vector<int> idxs(pile.size());
+            for (size_t i = 0; i < pile.size(); ++i) idxs[i] = static_cast<int>(i);
+            if (sortForPlayer && !b.player.hasRelic<R::FROZEN_EYE>()) {
+                std::sort(idxs.begin(), idxs.end(), [&](int a, int c) {
+                    return std::string(pile[a].getName()) < std::string(pile[c].getName());
+                });
+            }
+            for (int idx : idxs) {
+                arr.push_back(serializeCardInstance(pile[idx], b));
+            }
+            return arr;
+        };
+
+        json cardSelectUi = nullptr;
+        if (b.inputState == InputState::CARD_SELECT) {
+            auto task = b.cardSelectInfo.cardSelectTask;
+            bool isMulti = (task == CardSelectTask::EXHAUST_MANY || task == CardSelectTask::GAMBLE);
+            json options = json::array();
+            json skipBits = nullptr;
+
+            if (isMulti) {
+                for (int i = 0; i < b.cards.cardsInHand; ++i) {
+                    options.push_back(json{
+                        {"idx", i},
+                        {"card", serializeCardInstance(b.cards.hand[i], b)}
+                    });
+                }
+            } else {
+                auto addHandOpt = [&](int i) {
+                    search::Action a(search::ActionType::SINGLE_CARD_SELECT, i);
+                    if (a.isValidAction(b)) {
+                        options.push_back(json{
+                            {"idx", i},
+                            {"card", serializeCardInstance(b.cards.hand[i], b)},
+                            {"bits", a.bits}
+                        });
+                    }
+                };
+                switch (task) {
+                    case CardSelectTask::ARMAMENTS:
+                    case CardSelectTask::DUAL_WIELD:
+                    case CardSelectTask::EXHAUST_ONE:
+                    case CardSelectTask::FORETHOUGHT:
+                    case CardSelectTask::NIGHTMARE:
+                    case CardSelectTask::RECYCLE:
+                    case CardSelectTask::SETUP:
+                    case CardSelectTask::WARCRY:
+                        for (int i = 0; i < b.cards.cardsInHand; ++i) addHandOpt(i);
+                        break;
+                    case CardSelectTask::HEADBUTT:
+                    case CardSelectTask::HOLOGRAM:
+                    case CardSelectTask::LIQUID_MEMORIES_POTION:
+                    case CardSelectTask::MEDITATE:
+                        for (int i = 0; i < static_cast<int>(b.cards.discardPile.size()); ++i) {
+                            search::Action a(search::ActionType::SINGLE_CARD_SELECT, i);
+                            if (a.isValidAction(b)) {
+                                options.push_back(json{
+                                    {"idx", i},
+                                    {"card", serializeCardInstance(b.cards.discardPile[i], b)},
+                                    {"bits", a.bits}
+                                });
+                            }
+                        }
+                        break;
+                    case CardSelectTask::EXHUME:
+                        for (int i = 0; i < static_cast<int>(b.cards.exhaustPile.size()); ++i) {
+                            search::Action a(search::ActionType::SINGLE_CARD_SELECT, i);
+                            if (a.isValidAction(b)) {
+                                options.push_back(json{
+                                    {"idx", i},
+                                    {"card", serializeCardInstance(b.cards.exhaustPile[i], b)},
+                                    {"bits", a.bits}
+                                });
+                            }
+                        }
+                        break;
+                    case CardSelectTask::SECRET_TECHNIQUE:
+                    case CardSelectTask::SECRET_WEAPON:
+                    case CardSelectTask::SEEK:
+                        for (int i = 0; i < static_cast<int>(b.cards.drawPile.size()); ++i) {
+                            search::Action a(search::ActionType::SINGLE_CARD_SELECT, i);
+                            if (a.isValidAction(b)) {
+                                options.push_back(json{
+                                    {"idx", i},
+                                    {"card", serializeCardInstance(b.cards.drawPile[i], b)},
+                                    {"bits", a.bits}
+                                });
+                            }
+                        }
+                        break;
+                    case CardSelectTask::CODEX:
+                    case CardSelectTask::DISCOVERY:
+                        for (int i = 0; i < 3; ++i) {
+                            Card tmp(b.cardSelectInfo.cards[i], false);
+                            search::Action a(search::ActionType::SINGLE_CARD_SELECT, i);
+                            if (a.isValidAction(b)) {
+                                options.push_back(json{
+                                    {"idx", i},
+                                    {"card", serializeCard(tmp)},
+                                    {"bits", a.bits}
+                                });
+                            }
+                        }
+                        if (task == CardSelectTask::CODEX) {
+                            skipBits = search::Action(search::ActionType::SINGLE_CARD_SELECT, 3).bits;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            cardSelectUi = json{
+                {"task", cardSelectTaskStrings[static_cast<int>(task)]},
+                {"prompt", battleCardSelectPrompt(b)},
+                {"mode", isMulti ? "multi" : "single"},
+                {"pick_count", task == CardSelectTask::GAMBLE ? b.cards.cardsInHand : b.cardSelectInfo.pickCount},
+                {"can_pick_zero", task == CardSelectTask::GAMBLE ? true : b.cardSelectInfo.canPickZero},
+                {"can_pick_any", task == CardSelectTask::GAMBLE ? true : b.cardSelectInfo.canPickAnyNumber},
+                {"options", std::move(options)},
+                {"skip_bits", skipBits}
+            };
+        }
+
+        return json{
+            {"encounter", monsterEncounterEnumNames[battleEncIdx]},
+            {"encounter_name", monsterEncounterStrings[battleEncIdx]},
+            {"room", roomStrings[static_cast<int>(battleRoom)]},
+            {"turn", b.turn + 1},
+            {"input_state", b.inputState == InputState::CARD_SELECT ? "CARD_SELECT" : "PLAYER_NORMAL"},
+            {"player", std::move(playerSnap)},
+            {"potions_ui", std::move(potionsUi)},
+            {"monsters", std::move(monstersJson)},
+            {"draw_pile", serializePile(b.cards.drawPile, true)},
+            {"discard_pile", serializePile(b.cards.discardPile, false)},
+            {"exhaust_pile", serializePile(b.cards.exhaustPile, false)},
+            {"end_turn_bits", search::Action(search::ActionType::END_TURN).bits},
+            {"card_select", std::move(cardSelectUi)}
+        };
+    }
+
+    json serializeRoomUI() {
+        if (gc.outcome != GameOutcome::UNDECIDED || gc.screenState == ScreenState::BATTLE) {
+            return nullptr;
+        }
+
+        switch (gc.screenState) {
+            case ScreenState::MAP_SCREEN: {
+                json nodes = json::array();
+                auto valid = search::GameAction::getAllActionsInState(gc);
+                for (const auto &a : valid) {
+                    if (gc.curMapNodeY == 14 && gc.act < 4) {
+                        nodes.push_back(json{
+                            {"x", 3},
+                            {"y", 15},
+                            {"room", "BOSS"},
+                            {"bits", a.bits}
+                        });
+                    } else {
+                        int nx = a.getIdx1();
+                        int ny = gc.curMapNodeY + 1;
+                        std::string rm = "MONSTER";
+                        if (gc.map != nullptr && nx >= 0 && nx < 7 && ny >= 0 && ny < 15) {
+                            rm = roomStrings[static_cast<int>(gc.map->getNode(nx, ny).room)];
+                        }
+                        nodes.push_back(json{
+                            {"x", nx},
+                            {"y", ny},
+                            {"room", rm},
+                            {"bits", a.bits}
+                        });
+                    }
+                }
+                return json{
+                    {"kind", "MAP_SCREEN"},
+                    {"selectable_nodes", std::move(nodes)}
+                };
+            }
+
+            case ScreenState::EVENT_SCREEN: {
+                if (gc.curEvent == Event::NEOW) {
+                    json opts = json::array();
+                    for (int i = 0; i < 4; ++i) {
+                        search::GameAction a(i);
+                        opts.push_back(json{
+                            {"idx", i},
+                            {"label", neowOptionText(gc.info.neowRewards[i])},
+                            {"bits", a.bits},
+                            {"valid", a.isValidAction(gc)}
+                        });
+                    }
+                    return json{
+                        {"kind", "EVENT_SCREEN"},
+                        {"event_id", "NEOW"},
+                        {"title", "Neow's Blessing"},
+                        {"is_neow", true},
+                        {"is_match_keep", false},
+                        {"options", std::move(opts)}
+                    };
+                }
+                if (gc.curEvent == Event::MATCH_AND_KEEP) {
+                    json grid = json::array();
+                    for (int i = 0; i < gc.info.toSelectCards.size(); ++i) {
+                        const auto &c = gc.info.toSelectCards[i];
+                        std::string st = (c.deckIdx == 0) ? "matched" : (c.deckIdx == 1 ? "revealed" : "hidden");
+                        json cell = json{{"idx", i}, {"state", st}};
+                        if (st == "revealed") {
+                            cell["card"] = serializeCard(c.card);
+                        }
+                        grid.push_back(std::move(cell));
+                    }
+                    return json{
+                        {"kind", "EVENT_SCREEN"},
+                        {"event_id", "MATCH_AND_KEEP"},
+                        {"title", "Match and Keep"},
+                        {"is_neow", false},
+                        {"is_match_keep", true},
+                        {"attempts_remaining", gc.info.eventData},
+                        {"grid", std::move(grid)}
+                    };
+                }
+
+                auto labelMap = getConsoleEventLabels();
+                auto valid = search::GameAction::getAllActionsInState(gc);
+                json opts = json::array();
+                for (const auto &a : valid) {
+                    int idx = a.getIdx1();
+                    auto it = labelMap.find(idx);
+                    std::string label = (it != labelMap.end() && !it->second.empty())
+                        ? it->second
+                        : ("Option " + std::to_string(idx + 1));
+                    opts.push_back(json{
+                        {"idx", idx},
+                        {"label", label},
+                        {"bits", a.bits},
+                        {"valid", true}
+                    });
+                }
+                return json{
+                    {"kind", "EVENT_SCREEN"},
+                    {"event_id", getEventEnumId(gc.curEvent)},
+                    {"title", eventGameNames[static_cast<int>(gc.curEvent)]},
+                    {"is_neow", false},
+                    {"is_match_keep", false},
+                    {"options", std::move(opts)}
+                };
+            }
+
+            case ScreenState::REST_ROOM: {
+                int healAmt = static_cast<int>(static_cast<float>(gc.maxHp) * 0.3f);
+                if (gc.relics.has(RelicId::REGAL_PILLOW)) healAmt += 15;
+                struct RestDef { int idx; const char *id; const char *label; std::string desc; };
+                std::vector<RestDef> defs = {
+                    {0, "REST", "Rest", "Heal " + std::to_string(healAmt) + " HP (30% of Max HP)"},
+                    {1, "SMITH", "Smith", "Upgrade a card in your deck"},
+                    {2, "RECALL", "Recall", "Obtain the Ruby Key"},
+                    {3, "LIFT", "Lift", "Gain +1 Strength at the start of each combat (Girya)"},
+                    {4, "TOKE", "Toke", "Remove a card from your deck (Peace Pipe)"},
+                    {5, "DIG", "Dig", "Unearth a random relic (Shovel)"},
+                    {6, "SKIP", "Proceed", "Continue on your journey"}
+                };
+                json opts = json::array();
+                for (const auto &d : defs) {
+                    search::GameAction a(d.idx);
+                    if (a.isValidAction(gc)) {
+                        opts.push_back(json{
+                            {"idx", d.idx},
+                            {"id", d.id},
+                            {"label", d.label},
+                            {"desc", d.desc},
+                            {"bits", a.bits}
+                        });
+                    }
+                }
+                return json{
+                    {"kind", "REST_ROOM"},
+                    {"title", "Rest Site"},
+                    {"options", std::move(opts)}
+                };
+            }
+
+            case ScreenState::TREASURE_ROOM: {
+                static const char *chestNames[] = {"SMALL", "MEDIUM", "LARGE"};
+                static const char *chestPretty[] = {"Small", "Medium", "Large"};
+                int cIdx = std::clamp(static_cast<int>(gc.info.chestSize), 0, 2);
+                json opts = json::array({
+                    json{
+                        {"idx", 0},
+                        {"label", std::string("Open ") + chestPretty[cIdx] + " Chest"},
+                        {"desc", gc.relics.has(RelicId::CURSED_KEY) ? "Warning: Cursed Key will add a Curse!" : "Claim treasure inside"},
+                        {"bits", search::GameAction(0).bits}
+                    },
+                    json{
+                        {"idx", 1},
+                        {"label", "Skip Chest"},
+                        {"desc", "Leave the chest unopened and continue"},
+                        {"bits", search::GameAction(1).bits}
+                    }
+                });
+                return json{
+                    {"kind", "TREASURE_ROOM"},
+                    {"title", std::string(chestPretty[cIdx]) + " Treasure Chest"},
+                    {"chest_size", chestNames[cIdx]},
+                    {"options", std::move(opts)}
+                };
+            }
+
+            case ScreenState::REWARDS: {
+                const auto &r = gc.info.rewardsContainer;
+                json goldRewards = json::array();
+                for (int i = 0; i < r.goldRewardCount; ++i) {
+                    goldRewards.push_back(json{
+                        {"idx", i},
+                        {"amount", r.gold[i]},
+                        {"bits", search::GameAction(search::GameAction::RewardsActionType::GOLD, i).bits}
+                    });
+                }
+                json relicRewards = json::array();
+                for (int i = 0; i < r.relicCount; ++i) {
+                    int rInt = static_cast<int>(r.relics[i]);
+                    relicRewards.push_back(json{
+                        {"idx", i},
+                        {"id", relicEnumNames[rInt]},
+                        {"name", relicNames[rInt]},
+                        {"loses_sapphire_key", r.sapphireKey && (i == r.relicCount - 1)},
+                        {"bits", search::GameAction(search::GameAction::RewardsActionType::RELIC, i).bits}
+                    });
+                }
+                json potionRewards = json::array();
+                for (int i = 0; i < r.potionCount; ++i) {
+                    int pInt = static_cast<int>(r.potions[i]);
+                    potionRewards.push_back(json{
+                        {"idx", i},
+                        {"id", potionEnumNames[pInt]},
+                        {"name", potionNames[pInt]},
+                        {"belt_full", gc.potionCount >= gc.potionCapacity},
+                        {"bits", search::GameAction(search::GameAction::RewardsActionType::POTION, i).bits}
+                    });
+                }
+                json cardRewards = json::array();
+                for (int i = 0; i < r.cardRewardCount; ++i) {
+                    json cards = json::array();
+                    for (int c = 0; c < r.cardRewards[i].size(); ++c) {
+                        cards.push_back(json{
+                            {"card_idx", c},
+                            {"card", serializeCard(r.cardRewards[i][c])},
+                            {"bits", search::GameAction(search::GameAction::RewardsActionType::CARD, i, c).bits}
+                        });
+                    }
+                    cardRewards.push_back(json{
+                        {"reward_idx", i},
+                        {"cards", std::move(cards)},
+                        {"skip_bits", search::GameAction(search::GameAction::RewardsActionType::CARD, i, 5).bits},
+                        {"singing_bowl", gc.hasRelic(RelicId::SINGING_BOWL)}
+                    });
+                }
+                return json{
+                    {"kind", "REWARDS"},
+                    {"title", "Rewards"},
+                    {"gold_rewards", std::move(goldRewards)},
+                    {"relic_rewards", std::move(relicRewards)},
+                    {"potion_rewards", std::move(potionRewards)},
+                    {"card_rewards", std::move(cardRewards)},
+                    {"emerald_key_bits", r.emeraldKey ? json(search::GameAction(search::GameAction::RewardsActionType::KEY).bits) : json(nullptr)},
+                    {"sapphire_key_bits", r.sapphireKey ? json(search::GameAction(search::GameAction::RewardsActionType::KEY).bits) : json(nullptr)},
+                    {"proceed_bits", search::GameAction(search::GameAction::RewardsActionType::SKIP).bits},
+                    {"has_remaining", r.getTotalCount() > 0}
+                };
+            }
+
+            case ScreenState::BOSS_RELIC_REWARDS: {
+                json relics = json::array();
+                for (int i = 0; i < 3; ++i) {
+                    int rInt = static_cast<int>(gc.info.bossRelics[i]);
+                    relics.push_back(json{
+                        {"idx", i},
+                        {"id", relicEnumNames[rInt]},
+                        {"name", relicNames[rInt]},
+                        {"bits", search::GameAction(i).bits}
+                    });
+                }
+                return json{
+                    {"kind", "BOSS_RELIC_REWARDS"},
+                    {"title", "Boss Chest"},
+                    {"relics", std::move(relics)},
+                    {"skip_bits", search::GameAction(3).bits}
+                };
+            }
+
+            case ScreenState::SHOP_ROOM: {
+                const auto &s = gc.info.shop;
+                json cards = json::array();
+                for (int i = 0; i < 7; ++i) {
+                    int price = s.cardPrice(i);
+                    bool sold = (price == -1 || s.cards[i].id == CardId::INVALID);
+                    json item = json{
+                        {"slot", i},
+                        {"sold", sold},
+                        {"price", price},
+                        {"affordable", !sold && gc.gold >= price},
+                        {"bits", search::GameAction(search::GameAction::RewardsActionType::CARD, i).bits}
+                    };
+                    if (!sold) item["card"] = serializeCard(s.cards[i]);
+                    cards.push_back(std::move(item));
+                }
+                json relics = json::array();
+                for (int i = 0; i < 3; ++i) {
+                    int price = s.relicPrice(i);
+                    bool sold = (price == -1 || s.relics[i] == RelicId::INVALID);
+                    int rInt = static_cast<int>(s.relics[i]);
+                    json item = json{
+                        {"slot", i},
+                        {"sold", sold},
+                        {"price", price},
+                        {"affordable", !sold && gc.gold >= price},
+                        {"bits", search::GameAction(search::GameAction::RewardsActionType::RELIC, i).bits}
+                    };
+                    if (!sold) {
+                        item["id"] = relicEnumNames[rInt];
+                        item["name"] = relicNames[rInt];
+                    }
+                    relics.push_back(std::move(item));
+                }
+                json potions = json::array();
+                for (int i = 0; i < 3; ++i) {
+                    int price = s.potionPrice(i);
+                    bool sold = (price == -1 || s.potions[i] == Potion::INVALID || s.potions[i] == Potion::EMPTY_POTION_SLOT);
+                    int pInt = static_cast<int>(s.potions[i]);
+                    json item = json{
+                        {"slot", i},
+                        {"sold", sold},
+                        {"price", price},
+                        {"belt_full", gc.potionCount >= gc.potionCapacity},
+                        {"affordable", !sold && gc.gold >= price && gc.potionCount < gc.potionCapacity},
+                        {"bits", search::GameAction(search::GameAction::RewardsActionType::POTION, i).bits}
+                    };
+                    if (!sold) {
+                        item["id"] = potionEnumNames[pInt];
+                        item["name"] = potionNames[pInt];
+                    }
+                    potions.push_back(std::move(item));
+                }
+                bool canRemove = (s.removeCost != -1 && gc.deck.getTransformableCount(1) > 0);
+                return json{
+                    {"kind", "SHOP_ROOM"},
+                    {"title", "Merchant's Shop"},
+                    {"cards", std::move(cards)},
+                    {"relics", std::move(relics)},
+                    {"potions", std::move(potions)},
+                    {"remove", json{
+                        {"available", canRemove},
+                        {"price", s.removeCost},
+                        {"affordable", canRemove && gc.gold >= s.removeCost},
+                        {"bits", search::GameAction(search::GameAction::RewardsActionType::CARD_REMOVE).bits}
+                    }},
+                    {"leave_bits", search::GameAction(search::GameAction::RewardsActionType::SKIP).bits}
+                };
+            }
+
+            case ScreenState::CARD_SELECT: {
+                json cards = json::array();
+                for (int i = 0; i < gc.info.toSelectCards.size(); ++i) {
+                    cards.push_back(json{
+                        {"idx", i},
+                        {"card", serializeCard(gc.info.toSelectCards[i].card)},
+                        {"bits", search::GameAction(i).bits}
+                    });
+                }
+                return json{
+                    {"kind", "CARD_SELECT"},
+                    {"title", cardSelectScreenPrompt(gc.info.selectScreenType)},
+                    {"select_type", cardSelectScreenTypeName(gc.info.selectScreenType)},
+                    {"selected_count", static_cast<int>(gc.info.haveSelectedCards.size())},
+                    {"to_select_count", gc.info.toSelectCount},
+                    {"cards", std::move(cards)}
+                };
+            }
+
+            default:
+                return nullptr;
+        }
+    }
+
+    json buildSnapshot(bool ok, const std::string &error = "") {
+        std::string outcomeStr = gc.outcome == GameOutcome::PLAYER_VICTORY
+            ? "VICTORY"
+            : (gc.outcome == GameOutcome::PLAYER_LOSS ? "DEFEAT" : "UNDECIDED");
+
+        const json &vis = visitedByAct[gc.act];
+        json curCoord = nullptr;
+        json prevCoord = nullptr;
+        if (vis.is_array() && !vis.empty()) {
+            curCoord = vis.back();
+            if (vis.size() >= 2) prevCoord = vis[vis.size() - 2];
+        }
+
+        // Enrich out-of-combat potions with usable/discardable metadata
+        json hudPotions = json::array();
+        if (bc) {
+            hudPotions = serializePotions(bc->potions, bc->potionCapacity);
+        } else {
+            int cap = std::min(gc.potionCapacity, 5);
+            for (int i = 0; i < cap; ++i) {
+                Potion p = gc.potions[i];
+                int pInt = static_cast<int>(p);
+                if (pInt >= static_cast<int>(Potion::AMBROSIA) && pInt <= static_cast<int>(Potion::WEAK_POTION)) {
+                    hudPotions.push_back(json{
+                        {"id", potionEnumNames[pInt]},
+                        {"name", potionNames[pInt]},
+                        {"slot", i},
+                        {"usable_out_of_combat", isPotionUsableOutOfCombat(gc, i)},
+                        {"discardable", !(gc.curEvent == Event::WE_MEET_AGAIN && gc.screenState == ScreenState::EVENT_SCREEN)}
+                    });
+                }
+            }
+        }
+
+        int curHp = bc ? bc->player.curHp : gc.curHp;
+        int curMaxHp = bc ? bc->player.maxHp : gc.maxHp;
+        int curGold = bc ? static_cast<int>(bc->player.gold) : gc.gold;
+        int curPotCap = bc ? bc->potionCapacity : gc.potionCapacity;
+
+        json snap = json{
+            {"ok", ok},
+            {"meta", json{
+                {"seed", seed},
+                {"seed_str", SeedHelper::getString(seed)},
+                {"ascension", ascension},
+                {"mode", "play"},
+                {"agent", "human"},
+                {"character", "IRONCLAD"},
+                {"outcome", outcomeStr},
+                {"final_floor", gc.floorNum},
+                {"final_act", gc.act},
+                {"total_turns", totalTurns},
+                {"total_cards_played", totalCardsPlayed}
+            }},
+            {"screen", screenStateString(gc)},
+            {"maps", maps},
+            {"state", json{
+                {"act", gc.act},
+                {"floor", gc.floorNum},
+                {"room", roomStrings[static_cast<int>(gc.curRoom)]},
+                {"hp", curHp},
+                {"max_hp", curMaxHp},
+                {"gold", curGold},
+                {"potion_capacity", curPotCap},
+                {"deck", serializeDeck(gc.deck)},
+                {"relics", serializeRelics(gc.relics)},
+                {"potions", std::move(hudPotions)},
+                {"visited_coords", vis.is_array() ? vis : json::array()},
+                {"current_coord", curCoord},
+                {"prev_coord", prevCoord}
+            }},
+            {"battle", serializeBattleUI()},
+            {"room_ui", serializeRoomUI()},
+            {"delta_events", deltaEvents}
+        };
+        if (!ok && !error.empty()) {
+            snap["error"] = error;
+        }
+        return snap;
+    }
+
+    void applyBattleSingleSelect(BattleContext &b, int idx) {
+        switch (b.cardSelectInfo.cardSelectTask) {
+            case CardSelectTask::ARMAMENTS: b.chooseArmamentsCard(idx); break;
+            case CardSelectTask::CODEX:
+                if (idx != 3) b.chooseCodexCard(b.cardSelectInfo.codexCards()[idx]);
+                break;
+            case CardSelectTask::DISCOVERY: b.chooseDiscoveryCard(b.cardSelectInfo.discovery_Cards()[idx]); break;
+            case CardSelectTask::DUAL_WIELD: b.chooseDualWieldCard(idx); break;
+            case CardSelectTask::EXHAUST_ONE: b.chooseExhaustOneCard(idx); break;
+            case CardSelectTask::EXHUME: b.chooseExhumeCard(idx); break;
+            case CardSelectTask::FORETHOUGHT: b.chooseForethoughtCard(idx); break;
+            case CardSelectTask::HEADBUTT: b.chooseHeadbuttCard(idx); break;
+            case CardSelectTask::HOLOGRAM: b.chooseDiscardToHandCard(idx, false); break;
+            case CardSelectTask::LIQUID_MEMORIES_POTION: b.chooseDiscardToHandCard(idx, true); break;
+            case CardSelectTask::MEDITATE: b.chooseDiscardToHandCard(idx, false); break;
+            case CardSelectTask::RECYCLE: b.chooseRecycleCard(idx); break;
+            case CardSelectTask::SECRET_TECHNIQUE:
+            case CardSelectTask::SECRET_WEAPON:
+            case CardSelectTask::SEEK:
+                b.chooseDrawToHandCards(&idx, 1);
+                break;
+            case CardSelectTask::WARCRY: b.chooseWarcryCard(idx); break;
+            default: break;
+        }
+    }
+
+    json handleBattleAction(std::uint32_t bits) {
+        if (!bc || gc.screenState != ScreenState::BATTLE || gc.outcome != GameOutcome::UNDECIDED) {
+            return buildSnapshot(false, "Not currently in an active battle");
+        }
+        BattleContext &b = *bc;
+        search::Action a(bits);
+        if (!a.isValidAction(b)) {
+            return buildSnapshot(false, "Invalid battle action");
+        }
+
+        switch (a.getActionType()) {
+            case search::ActionType::CARD: {
+                int handIdx = a.getSourceIdx();
+                const auto &c = b.cards.hand[handIdx];
+                json cardJson = serializeCardInstance(c, b);
+                int targetIdx = c.requiresTarget() ? a.getTargetIdx() : -1;
+                int turnNum = b.turn + 1;
+                int hpBefore = b.player.curHp;
+                int blockBefore = b.player.block;
+                int monsterVitBefore = totalMonsterVitality(b);
+
+                const CardQueueItem item(c, a.getTargetIdx(), b.player.energy);
+                b.addToBotCard(item);
+                b.inputState = InputState::EXECUTING_ACTIONS;
+
+                bool emitted = false;
+                auto emitCardPlay = [&]() {
+                    if (emitted) return;
+                    emitted = true;
+                    ++totalCardsPlayed;
+                    int dmgDealt = std::max(0, monsterVitBefore - totalMonsterVitality(b));
+                    int blockGained = std::max(0, b.player.block - blockBefore);
+                    int hpDelta = b.player.curHp - hpBefore;
+                    pushDelta(json{
+                        {"type", "card_play"},
+                        {"turn", turnNum},
+                        {"card", cardJson},
+                        {"hand_idx", handIdx},
+                        {"target_idx", targetIdx},
+                        {"dmg_dealt", dmgDealt},
+                        {"block_gained", blockGained},
+                        {"hp_delta", hpDelta},
+                        {"player", serializeCombatPlayer(b, gc)},
+                        {"monsters", serializeMonsters(b)}
+                    });
+                };
+
+                executeBattleActionsTraced(emitCardPlay);
+                emitCardPlay();
+                break;
+            }
+
+            case search::ActionType::POTION: {
+                int slotIdx = a.getSourceIdx();
+                Potion p = b.potions[slotIdx];
+                if (a.getTargetIdx() > 5) {
+                    b.discardPotion(slotIdx);
+                    b.inputState = InputState::EXECUTING_ACTIONS;
+                    executeBattleActionsTraced();
+                    break;
+                }
+                int targetIdx = potionRequiresTarget(p) ? a.getTargetIdx() : -1;
+                int turnNum = b.turn + 1;
+                int hpBefore = b.player.curHp;
+                int blockBefore = b.player.block;
+                int monsterVitBefore = totalMonsterVitality(b);
+
+                b.drinkPotion(slotIdx, a.getTargetIdx());
+                b.inputState = InputState::EXECUTING_ACTIONS;
+
+                bool emitted = false;
+                auto emitPotion = [&]() {
+                    if (emitted) return;
+                    emitted = true;
+                    int dmgDealt = std::max(0, monsterVitBefore - totalMonsterVitality(b));
+                    int blockGained = std::max(0, b.player.block - blockBefore);
+                    int hpDelta = b.player.curHp - hpBefore;
+                    pushDelta(json{
+                        {"type", "potion_use"},
+                        {"turn", turnNum},
+                        {"potion_id", potionEnumNames[static_cast<int>(p)]},
+                        {"potion_name", potionNames[static_cast<int>(p)]},
+                        {"target_idx", targetIdx},
+                        {"dmg_dealt", dmgDealt},
+                        {"block_gained", blockGained},
+                        {"hp_delta", hpDelta},
+                        {"player", serializeCombatPlayer(b, gc)},
+                        {"monsters", serializeMonsters(b)}
+                    });
+                };
+
+                executeBattleActionsTraced(emitPotion);
+                emitPotion();
+                break;
+            }
+
+            case search::ActionType::SINGLE_CARD_SELECT: {
+                applyBattleSingleSelect(b, a.getSelectIdx());
+                b.inputState = InputState::EXECUTING_ACTIONS;
+                executeBattleActionsTraced();
+                break;
+            }
+
+            case search::ActionType::MULTI_CARD_SELECT: {
+                auto idxs = a.getSelectedIdxs();
+                if (b.cardSelectInfo.cardSelectTask == CardSelectTask::EXHAUST_MANY) {
+                    b.chooseExhaustCards(idxs);
+                } else if (b.cardSelectInfo.cardSelectTask == CardSelectTask::GAMBLE) {
+                    b.chooseGambleCards(idxs);
+                }
+                b.inputState = InputState::EXECUTING_ACTIONS;
+                executeBattleActionsTraced();
+                break;
+            }
+
+            case search::ActionType::END_TURN:
+            default: {
+                b.endTurn();
+                b.inputState = InputState::EXECUTING_ACTIONS;
+                executeBattleActionsTraced();
+                break;
+            }
+        }
+
+        syncBattleLifecycle();
+        return buildSnapshot(true);
+    }
+
+    json handleBattleMultiSelect(const json &indicesJson) {
+        if (!bc || bc->inputState != InputState::CARD_SELECT) {
+            return buildSnapshot(false, "Not in combat card select");
+        }
+        std::uint32_t mask = 0;
+        if (indicesJson.is_array()) {
+            for (const auto &v : indicesJson) {
+                if (!v.is_number_integer()) return buildSnapshot(false, "Invalid index in multi-select");
+                int idx = v.get<int>();
+                if (idx < 0 || idx >= 10) return buildSnapshot(false, "Index out of range");
+                mask |= (1U << idx);
+            }
+        }
+        std::uint32_t bits = (static_cast<std::uint32_t>(search::ActionType::MULTI_CARD_SELECT) << 29) | mask;
+        return handleBattleAction(bits);
+    }
+
+    json handleGameAction(std::uint32_t bits) {
+        if (gc.outcome != GameOutcome::UNDECIDED || gc.screenState == ScreenState::BATTLE) {
+            return buildSnapshot(false, "Cannot execute out-of-combat game action right now");
+        }
+        search::GameAction a(bits);
+        if (a.isPotionAction()) {
+            return buildSnapshot(false, "Use drink_potion or discard_potion commands for out-of-combat potions");
+        }
+        if (!a.isValidAction(gc)) {
+            return buildSnapshot(false, "Invalid game action for current screen");
+        }
+
+        ScreenState prevScreen = gc.screenState;
+        Event prevEvent = gc.curEvent;
+        int hpBefore = gc.curHp;
+        int goldBefore = gc.gold;
+
+        // Capture pre-action metadata for rich delta event logging
+        std::string preLabel;
+        if (prevScreen == ScreenState::EVENT_SCREEN && prevEvent == Event::NEOW) {
+            preLabel = neowOptionText(gc.info.neowRewards[std::clamp(a.getIdx1(), 0, 3)]);
+        } else if (prevScreen == ScreenState::EVENT_SCREEN) {
+            auto labels = getConsoleEventLabels();
+            auto it = labels.find(a.getIdx1());
+            preLabel = (it != labels.end()) ? it->second : ("Option " + std::to_string(a.getIdx1() + 1));
+        }
+
+        a.execute(gc);
+
+        if (prevScreen == ScreenState::MAP_SCREEN) {
+            int outX = gc.curMapNodeX;
+            int outY = gc.curMapNodeY;
+            if (gc.curRoom == Room::BOSS && gc.act < 4) {
+                outX = 3;
+                outY = 15;
+            }
+            if (visitedByAct.find(gc.act) == visitedByAct.end()) {
+                visitedByAct[gc.act] = json::array();
+            }
+            visitedByAct[gc.act].push_back(json{
+                {"x", outX},
+                {"y", outY},
+                {"room", roomStrings[static_cast<int>(gc.curRoom)]},
+                {"floor", gc.floorNum}
+            });
+            pushDelta(json{
+                {"type", "map_move"},
+                {"x", outX},
+                {"y", outY},
+                {"room", roomStrings[static_cast<int>(gc.curRoom)]},
+                {"hp", gc.curHp},
+                {"max_hp", gc.maxHp},
+                {"gold", gc.gold}
+            });
+        } else if (prevScreen == ScreenState::EVENT_SCREEN) {
+            json ev = json{
+                {"type", prevEvent == Event::NEOW ? "neow" : "event"},
+                {"event_id", getEventEnumId(prevEvent)},
+                {"title", prevEvent == Event::NEOW ? "Neow's Blessing" : eventGameNames[static_cast<int>(prevEvent)]},
+                {"choice_text", preLabel},
+                {"hp_delta", gc.curHp - hpBefore},
+                {"gold_gained", std::max(0, gc.gold - goldBefore)},
+                {"gold_spent", std::max(0, goldBefore - gc.gold)}
+            };
+            attachGameSnapshot(ev, gc);
+            pushDelta(std::move(ev));
+        } else if (prevScreen == ScreenState::REST_ROOM) {
+            static const char *restNames[] = {"REST", "SMITH", "RECALL", "LIFT", "TOKE", "DIG", "SKIP"};
+            int rIdx = std::clamp(a.getIdx1(), 0, 6);
+            json ev = json{
+                {"type", "campfire"},
+                {"title", "Rest Site"},
+                {"action", restNames[rIdx]},
+                {"choice_text", std::string(restNames[rIdx])},
+                {"hp_delta", gc.curHp - hpBefore}
+            };
+            attachGameSnapshot(ev, gc);
+            pushDelta(std::move(ev));
+        } else if (prevScreen == ScreenState::BOSS_RELIC_REWARDS) {
+            std::string picked = (a.getIdx1() < 3) ? relicNames[static_cast<int>(gc.info.bossRelics[a.getIdx1()])] : "Skipped";
+            json ev = json{
+                {"type", "boss_relic"},
+                {"title", "Boss Chest"},
+                {"choice_text", "Picked " + picked},
+                {"picked_item", picked}
+            };
+            attachGameSnapshot(ev, gc);
+            pushDelta(std::move(ev));
+        } else if (prevScreen == ScreenState::SHOP_ROOM && a.getRewardsActionType() != search::GameAction::RewardsActionType::SKIP) {
+            json ev = json{
+                {"type", "shop"},
+                {"title", "Merchant's Shop"},
+                {"choice_text", "Purchased item"},
+                {"gold_spent", std::max(0, goldBefore - gc.gold)}
+            };
+            attachGameSnapshot(ev, gc);
+            pushDelta(std::move(ev));
+        } else if (prevScreen == ScreenState::REWARDS && a.getRewardsActionType() != search::GameAction::RewardsActionType::SKIP) {
+            json ev = json{
+                {"type", "card_reward"},
+                {"title", "Rewards"},
+                {"choice_text", "Claimed reward"},
+                {"gold_gained", std::max(0, gc.gold - goldBefore)}
+            };
+            attachGameSnapshot(ev, gc);
+            pushDelta(std::move(ev));
+        } else if (prevScreen == ScreenState::TREASURE_ROOM) {
+            json ev = json{
+                {"type", "treasure"},
+                {"title", "Treasure Chest"},
+                {"choice_text", a.getIdx1() == 0 ? "Opened Chest" : "Skipped Chest"}
+            };
+            attachGameSnapshot(ev, gc);
+            pushDelta(std::move(ev));
+        }
+
+        syncBattleLifecycle();
+        return buildSnapshot(true);
+    }
+
+    json handleOutOfCombatPotion(bool discard, int slot) {
+        if (gc.outcome != GameOutcome::UNDECIDED || gc.screenState == ScreenState::BATTLE) {
+            return buildSnapshot(false, "Out-of-combat potion command invalid during combat");
+        }
+        if (gc.curEvent == Event::WE_MEET_AGAIN && gc.screenState == ScreenState::EVENT_SCREEN) {
+            return buildSnapshot(false, "Cannot use or discard potions during We Meet Again");
+        }
+        if (slot < 0 || slot >= gc.potionCapacity) {
+            return buildSnapshot(false, "Invalid potion slot");
+        }
+        Potion p = gc.potions[slot];
+        int pInt = static_cast<int>(p);
+        if (pInt < static_cast<int>(Potion::AMBROSIA) || pInt > static_cast<int>(Potion::WEAK_POTION)) {
+            return buildSnapshot(false, "Potion slot is empty");
+        }
+        if (discard) {
+            gc.discardPotionAtIdx(slot);
+        } else {
+            if (!isPotionUsableOutOfCombat(gc, slot)) {
+                return buildSnapshot(false, "This potion can only be used in combat");
+            }
+            gc.drinkPotionAtIdx(slot);
+        }
+        syncBattleLifecycle();
+        return buildSnapshot(true);
+    }
+
+    json handleMatchAndKeep(int idx1, int idx2) {
+        if (gc.outcome != GameOutcome::UNDECIDED ||
+            gc.screenState != ScreenState::EVENT_SCREEN ||
+            gc.curEvent != Event::MATCH_AND_KEEP) {
+            return buildSnapshot(false, "Not currently in Match and Keep event");
+        }
+        int sz = gc.info.toSelectCards.size();
+        if (idx1 < 0 || idx1 >= sz || idx2 < 0 || idx2 >= sz || idx1 == idx2) {
+            return buildSnapshot(false, "Choose two distinct cards");
+        }
+        if (gc.info.toSelectCards[idx1].deckIdx == 0 || gc.info.toSelectCards[idx2].deckIdx == 0) {
+            return buildSnapshot(false, "One of those cards was already matched");
+        }
+        gc.chooseMatchAndKeepCards(idx1, idx2);
+        syncBattleLifecycle();
+        return buildSnapshot(true);
+    }
+
+    int runLoop(std::ostream &out) {
+        out << buildSnapshot(true).dump() << "\n" << std::flush;
+
+        std::string line;
+        while (std::getline(std::cin, line)) {
+            if (line.empty()) continue;
+            deltaEvents = json::array();
+            json req;
+            try {
+                req = json::parse(line);
+            } catch (const std::exception &ex) {
+                out << buildSnapshot(false, std::string("Invalid JSON: ") + ex.what()).dump() << "\n" << std::flush;
+                continue;
+            }
+            if (!req.is_object() || !req.contains("cmd") || !req["cmd"].is_string()) {
+                out << buildSnapshot(false, "Missing string 'cmd' field").dump() << "\n" << std::flush;
+                continue;
+            }
+            std::string cmd = req["cmd"].get<std::string>();
+            if (cmd == "quit") {
+                out << json{{"ok", true}, {"quit", true}}.dump() << "\n" << std::flush;
+                break;
+            } else if (cmd == "state") {
+                out << buildSnapshot(true).dump() << "\n" << std::flush;
+            } else if (cmd == "game_action") {
+                if (!req.contains("bits") || !req["bits"].is_number_unsigned()) {
+                    out << buildSnapshot(false, "Missing uint32 'bits'").dump() << "\n" << std::flush;
+                } else {
+                    out << handleGameAction(req["bits"].get<std::uint32_t>()).dump() << "\n" << std::flush;
+                }
+            } else if (cmd == "battle_action") {
+                if (!req.contains("bits") || !req["bits"].is_number_unsigned()) {
+                    out << buildSnapshot(false, "Missing uint32 'bits'").dump() << "\n" << std::flush;
+                } else {
+                    out << handleBattleAction(req["bits"].get<std::uint32_t>()).dump() << "\n" << std::flush;
+                }
+            } else if (cmd == "battle_multi_select") {
+                out << handleBattleMultiSelect(req.value("indices", json::array())).dump() << "\n" << std::flush;
+            } else if (cmd == "drink_potion") {
+                out << handleOutOfCombatPotion(false, req.value("slot", -1)).dump() << "\n" << std::flush;
+            } else if (cmd == "discard_potion") {
+                out << handleOutOfCombatPotion(true, req.value("slot", -1)).dump() << "\n" << std::flush;
+            } else if (cmd == "match_keep") {
+                out << handleMatchAndKeep(req.value("idx1", -1), req.value("idx2", -1)).dump() << "\n" << std::flush;
+            } else {
+                out << buildSnapshot(false, "Unknown cmd: " + cmd).dump() << "\n" << std::flush;
+            }
+        }
+        return 0;
+    }
+};
+
 std::uint64_t generateRandomSeed() {
     std::random_device rd;
     std::uint64_t now = static_cast<std::uint64_t>(
@@ -2482,6 +3937,7 @@ bool isAllDigits(const std::string &s) {
 
 int main(int argc, char **argv) {
     bool hasSeed = false;
+    bool interactive = false;
     std::uint64_t seed = 0;
     int ascension = 0;
     AgentKind agent = AgentKind::SIMPLE;
@@ -2489,7 +3945,9 @@ int main(int argc, char **argv) {
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
-        if (arg == "--seed" && i + 1 < argc) {
+        if (arg == "--interactive") {
+            interactive = true;
+        } else if (arg == "--seed" && i + 1 < argc) {
             std::string val = argv[++i];
             if (isAllDigits(val)) {
                 try {
@@ -2528,7 +3986,7 @@ int main(int argc, char **argv) {
                 return 2;
             }
         } else if (arg == "--help" || arg == "-h") {
-            std::cerr << "Usage: sts_trace_runner [--seed <u64|seed_str>] [--ascension <0-20>] [--agent simple|mcts] [--sims <N>]\n";
+            std::cerr << "Usage: sts_trace_runner [--interactive] [--seed <u64|seed_str>] [--ascension <0-20>] [--agent simple|mcts] [--sims <N>]\n";
             return 0;
         }
     }
@@ -2540,6 +3998,24 @@ int main(int argc, char **argv) {
     // Redirect std::cout during simulation to guarantee pure JSON on stdout
     std::ostringstream sink;
     std::streambuf *origCout = std::cout.rdbuf(sink.rdbuf());
+    std::ostream realOut(origCout);
+
+    if (interactive) {
+        try {
+            InteractiveRunner runner(seed, ascension);
+            int rc = runner.runLoop(realOut);
+            std::cout.rdbuf(origCout);
+            return rc;
+        } catch (const std::exception &ex) {
+            std::cout.rdbuf(origCout);
+            std::cerr << "Interactive engine exception: " << ex.what() << "\n";
+            return 1;
+        } catch (...) {
+            std::cout.rdbuf(origCout);
+            std::cerr << "Unknown interactive engine exception\n";
+            return 1;
+        }
+    }
 
     json result;
     try {

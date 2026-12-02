@@ -63,6 +63,8 @@ export function renderSpireMap(container, {
   prevCoord = null,
   showLegend = true,
   isPeek = false,
+  selectableNodes = [],
+  onSelectNode = null,
 }) {
   if (!container) return;
 
@@ -183,12 +185,20 @@ export function renderSpireMap(container, {
     );
   }
 
+  const selectableMap = new Map();
+  for (const sn of selectableNodes || []) {
+    selectableMap.set(nodeKey(sn.x, sn.y), sn);
+  }
+  const hasSelectable = selectableMap.size > 0 && typeof onSelectNode === "function" && !isPeek;
+
   const nodeEls = [];
   for (const n of posMap.values()) {
     const k = nodeKey(n.x, n.y);
     const isBoss = n.room === "BOSS";
     const isCurrent = k === currentKey;
     const isVisited = visitedSet.has(k);
+    const selectableInfo = hasSelectable ? selectableMap.get(k) : null;
+    const isSelectable = Boolean(selectableInfo);
     const r = isBoss ? 27 : 15;
     const iconSize = isBoss ? 36 : 21;
     const parsed = stripOuterSvg(getMapNodeSvg(n.room));
@@ -197,6 +207,7 @@ export function renderSpireMap(container, {
     if (isBoss) classes.push("boss");
     if (isVisited) classes.push("visited");
     if (isCurrent) classes.push("current");
+    if (isSelectable) classes.push("selectable");
 
     const emeraldRing = n.has_emerald_key
       ? `<circle cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="${r + 5}" fill="none" stroke="#47e083" stroke-width="2" stroke-dasharray="4 3" opacity="0.9"/>`
@@ -204,12 +215,20 @@ export function renderSpireMap(container, {
 
     const pulseRing = isCurrent
       ? `<circle class="map-node-pulse" cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="${r + 4}"/>`
-      : "";
+      : isSelectable
+        ? `<circle class="map-node-selectable-pulse" cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="${r + 5}"/>`
+        : "";
 
     const title = `${ROOM_LABELS[n.room] || n.room}${n.has_emerald_key ? " (Burning Elite)" : ""}${isBoss && mapData.boss_name ? `: ${mapData.boss_name}` : ""}`;
+    const bodyText = isSelectable
+      ? `Click to enter · Floor ${floorOffset + n.y} · Col ${n.x + 1}`
+      : `Floor ${floorOffset + n.y} · Col ${n.x + 1}`;
+    const selectAttrs = isSelectable
+      ? ` data-select-key="${escapeHtml(k)}" role="button" tabindex="0"`
+      : "";
 
     nodeEls.push(`
-      <g class="${classes.join(" ")}" data-tooltip-title="${escapeHtml(title)}" data-tooltip-body="Floor ${floorOffset + n.y} · Col ${n.x + 1}">
+      <g class="${classes.join(" ")}"${selectAttrs} data-tooltip-title="${escapeHtml(title)}" data-tooltip-body="${escapeHtml(bodyText)}">
         ${emeraldRing}
         ${pulseRing}
         <circle class="map-node-ring" cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="${r}"/>
@@ -264,6 +283,12 @@ export function renderSpireMap(container, {
     `
     : "";
 
+  const bannerRightText = hasSelectable
+    ? "Choose a glowing node to ascend"
+    : currentCoord
+      ? `Climbing to Floor ${floorOffset + currentCoord.y} (${escapeHtml(ROOM_LABELS[currentCoord.room] || currentCoord.room)})`
+      : "Spire Overview";
+
   const headerHtml = isPeek
     ? ""
     : `
@@ -272,7 +297,7 @@ export function renderSpireMap(container, {
           <h2 class="map-banner-title">${actNames[act] || `ACT ${act}`}</h2>
           <div class="map-banner-sub">Act Boss: <strong>${escapeHtml(mapData.boss_name || mapData.boss || "Unknown")}</strong></div>
         </div>
-        <div class="map-banner-sub">${currentCoord ? `Climbing to Floor ${floorOffset + currentCoord.y} (${escapeHtml(ROOM_LABELS[currentCoord.room] || currentCoord.room)})` : "Spire Overview"}</div>
+        <div class="map-banner-sub${hasSelectable ? " map-choose-prompt" : ""}">${bannerRightText}</div>
       </div>
     `;
 
@@ -302,6 +327,22 @@ export function renderSpireMap(container, {
       </div>
     </div>
   `;
+
+  if (hasSelectable) {
+    const clickableEls = container.querySelectorAll(".map-node-group.selectable[data-select-key]");
+    clickableEls.forEach((el) => {
+      const key = el.getAttribute("data-select-key");
+      const info = selectableMap.get(key);
+      if (!info) return;
+      el.addEventListener("click", () => onSelectNode(info));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelectNode(info);
+        }
+      });
+    });
+  }
 
   // Animate Ironclad token smoothly from prevPos -> curPos on next animation frame
   if (curPos && prevPos && (prevPos.cx !== curPos.cx || prevPos.cy !== curPos.cy)) {

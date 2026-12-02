@@ -4,10 +4,10 @@
 // ==========================================================================
 
 const MUSIC_TRACKS = {
-  1: "/assets/solarpunk/audio/music/Insect%20Factory.mp3",
-  2: "/assets/solarpunk/audio/music/Apple%20Cider.mp3",
-  3: "/assets/solarpunk/audio/music/the_fun_run.mp3",
-  4: "/assets/solarpunk/audio/music/squashin_bugs_fixed.mp3",
+  1: "/assets/solarpunk/audio/music/OPAL_HEART/Insect%20Factory.mp3",
+  2: "/assets/solarpunk/audio/music/OPAL_HEART/Apple%20Cider.mp3",
+  3: "/assets/solarpunk/audio/music/OPAL_HEART/the_fun_run.mp3",
+  4: "/assets/solarpunk/audio/music/OPAL_HEART/squashin_bugs_fixed.mp3",
 };
 
 const SFX_URLS = {

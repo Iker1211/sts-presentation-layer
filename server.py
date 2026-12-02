@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
 """
-Local HTTP server for the Slay the Spire 2D Simulation Viewer.
+Local HTTP server for the Slay the Spire 2D Presentation Layer.
 
 Endpoints:
-  GET  /                 -> web/index.html (and static files from web/)
-  GET  /cards/<file>     -> Ironclad SVG cards from ironclad-cards-svg/cards/
-  GET  /api/manifest     -> ironclad-cards-svg/manifest.json
-  GET  /api/health       -> {"ok": true}
-  GET  /api/run?...      -> Run real sts_lightspeed trace & return JSON
-  POST /api/run          -> Run real sts_lightspeed trace & return JSON
+  GET  /                    -> web/index.html (and static files from web/)
+  GET  /cards/<file>        -> Ironclad SVG cards from ironclad-cards-svg/cards/
+  GET  /api/manifest        -> ironclad-cards-svg/manifest.json
+  GET  /api/health          -> {"ok": true}
+  GET  /api/run?...         -> Run real sts_lightspeed AI trace & return JSON
+  POST /api/run             -> Run real sts_lightspeed AI trace & return JSON
+  POST /api/session/start   -> Start interactive playable sts_lightspeed session
+  POST /api/session/action  -> Execute player action in interactive session
+  POST /api/session/end     -> Close interactive session
 """
 
 import argparse
+import atexit
 import json
 import mimetypes
 import os
 import subprocess
 import sys
+import threading
+import time
+import uuid
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -101,6 +108,173 @@ def parse_run_params(params: dict) -> tuple[list[str], str | None]:
         args.extend(["--sims", str(sims)])
 
     return args, None
+
+
+def parse_session_params(params: dict) -> tuple[list[str], str | None]:
+    """Validate interactive session parameters and return CLI args for sts_trace_runner --interactive."""
+    args: list[str] = ["--interactive"]
+
+    seed = params.get("seed")
+    if isinstance(seed, bool):
+        return [], "Invalid seed: must be alphanumeric or uint64"
+    if seed is not None and str(seed).strip() != "":
+        seed_str = str(seed).strip()
+        if len(seed_str) > 32 or not all(c.isalnum() for c in seed_str):
+            return [], "Invalid seed: must be alphanumeric or uint64"
+        if seed_str.isdigit() and int(seed_str) > (1 << 64) - 1:
+            return [], "Invalid seed: numeric seed exceeds 64-bit unsigned integer range"
+        args.extend(["--seed", seed_str])
+
+    asc_raw = params.get("ascension", 0)
+    if isinstance(asc_raw, bool):
+        return [], "Invalid ascension: must be integer 0-20"
+    if asc_raw is not None and str(asc_raw).strip() != "":
+        try:
+            asc = int(asc_raw)
+        except (TypeError, ValueError):
+            return [], "Invalid ascension: must be integer 0-20"
+        if asc < 0 or asc > 20:
+            return [], "Invalid ascension: must be between 0 and 20"
+        args.extend(["--ascension", str(asc)])
+
+    return args, None
+
+
+class InteractiveSession:
+    """Manages one persistent sts_trace_runner --interactive subprocess."""
+
+    def __init__(self, session_id: str, proc: subprocess.Popen):
+        self.session_id = session_id
+        self.proc = proc
+        self.lock = threading.Lock()
+        self.last_used = time.monotonic()
+
+    def send_command(self, payload: dict) -> dict:
+        with self.lock:
+            self.last_used = time.monotonic()
+            if self.proc.poll() is not None:
+                raise RuntimeError("Interactive engine process has already exited")
+            assert self.proc.stdin is not None and self.proc.stdout is not None
+            line = json.dumps(payload, separators=(",", ":")) + "\n"
+            self.proc.stdin.write(line)
+            self.proc.stdin.flush()
+            resp_line = self.proc.stdout.readline()
+            if not resp_line:
+                err_txt = ""
+                if self.proc.stderr is not None:
+                    try:
+                        err_txt = self.proc.stderr.read().strip()
+                    except Exception:
+                        pass
+                raise RuntimeError(f"Engine closed stream unexpectedly{': ' + err_txt if err_txt else ''}")
+            data = json.loads(resp_line)
+            data["session_id"] = self.session_id
+            return data
+
+    def close(self) -> None:
+        with self.lock:
+            if self.proc.poll() is None:
+                try:
+                    if self.proc.stdin is not None:
+                        self.proc.stdin.write('{"cmd":"quit"}\n')
+                        self.proc.stdin.flush()
+                        self.proc.stdin.close()
+                except Exception:
+                    pass
+                try:
+                    self.proc.wait(timeout=1.5)
+                except subprocess.TimeoutExpired:
+                    self.proc.terminate()
+                    try:
+                        self.proc.wait(timeout=1.5)
+                    except subprocess.TimeoutExpired:
+                        self.proc.kill()
+            for stream in (self.proc.stdin, self.proc.stdout, self.proc.stderr):
+                if stream is not None:
+                    try:
+                        stream.close()
+                    except Exception:
+                        pass
+
+
+class InteractiveSessionManager:
+    """Thread-safe registry of live interactive game sessions with idle reaping."""
+
+    MAX_SESSIONS = 16
+    IDLE_TTL_SECONDS = 1800.0
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._sessions: dict[str, InteractiveSession] = {}
+
+    def _prune_locked(self) -> None:
+        now = time.monotonic()
+        stale = [
+            sid
+            for sid, sess in self._sessions.items()
+            if sess.proc.poll() is not None or (now - sess.last_used) > self.IDLE_TTL_SECONDS
+        ]
+        for sid in stale:
+            sess = self._sessions.pop(sid, None)
+            if sess is not None:
+                sess.close()
+        while len(self._sessions) >= self.MAX_SESSIONS:
+            oldest_sid = min(self._sessions, key=lambda k: self._sessions[k].last_used)
+            sess = self._sessions.pop(oldest_sid, None)
+            if sess is not None:
+                sess.close()
+
+    def start(self, cli_args: list[str]) -> dict:
+        cmd = [str(ENGINE_BIN), *cli_args]
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            bufsize=1,
+        )
+        assert proc.stdout is not None
+        first_line = proc.stdout.readline()
+        if not first_line:
+            err_txt = proc.stderr.read().strip() if proc.stderr else ""
+            proc.terminate()
+            raise RuntimeError(f"Interactive engine failed to start{': ' + err_txt if err_txt else ''}")
+        initial = json.loads(first_line)
+        sid = uuid.uuid4().hex
+        sess = InteractiveSession(sid, proc)
+        with self._lock:
+            self._prune_locked()
+            self._sessions[sid] = sess
+        initial["session_id"] = sid
+        return initial
+
+    def action(self, session_id: str, payload: dict) -> dict | None:
+        with self._lock:
+            sess = self._sessions.get(session_id)
+        if sess is None:
+            return None
+        return sess.send_command(payload)
+
+    def end(self, session_id: str) -> bool:
+        with self._lock:
+            sess = self._sessions.pop(session_id, None)
+        if sess is None:
+            return False
+        sess.close()
+        return True
+
+    def close_all(self) -> None:
+        with self._lock:
+            sessions = list(self._sessions.values())
+            self._sessions.clear()
+        for sess in sessions:
+            sess.close()
+
+
+SESSION_MANAGER = InteractiveSessionManager()
+atexit.register(SESSION_MANAGER.close_all)
 
 
 class STSViewerHandler(BaseHTTPRequestHandler):
@@ -257,9 +431,91 @@ class STSViewerHandler(BaseHTTPRequestHandler):
         cache_ctrl = "public, max-age=3600" if rel_web.startswith("assets/solarpunk/") else "no-cache"
         self._serve_file(target, cache_control=cache_ctrl)
 
+    def _handle_session_start(self, params: dict) -> None:
+        if not ENGINE_BIN.is_file() or not os.access(ENGINE_BIN, os.X_OK):
+            self._send_json(
+                {"ok": False, "error": f"Engine binary not found or not executable: {ENGINE_BIN}"},
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+            )
+            return
+
+        cli_args, err = parse_session_params(params)
+        if err:
+            self._send_json({"ok": False, "error": err}, HTTPStatus.BAD_REQUEST)
+            return
+
+        try:
+            state = SESSION_MANAGER.start(cli_args)
+        except Exception as exc:
+            self._send_json(
+                {"ok": False, "error": f"Failed to start interactive session: {exc}"},
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+            )
+            return
+
+        self._send_json(state, HTTPStatus.OK, "no-store")
+
+    def _handle_session_action(self, params: dict) -> None:
+        sid = params.get("session_id")
+        if not isinstance(sid, str) or not sid.strip():
+            self._send_json({"ok": False, "error": "Missing or invalid session_id"}, HTTPStatus.BAD_REQUEST)
+            return
+
+        cmd = params.get("cmd")
+        allowed_cmds = {
+            "state",
+            "game_action",
+            "battle_action",
+            "battle_multi_select",
+            "drink_potion",
+            "discard_potion",
+            "match_keep",
+        }
+        if not isinstance(cmd, str) or cmd not in allowed_cmds:
+            self._send_json({"ok": False, "error": f"Invalid cmd: {cmd!r}"}, HTTPStatus.BAD_REQUEST)
+            return
+
+        engine_payload: dict = {"cmd": cmd}
+        for field in ("bits", "indices", "slot", "idx1", "idx2"):
+            if field in params:
+                engine_payload[field] = params[field]
+
+        try:
+            state = SESSION_MANAGER.action(sid, engine_payload)
+        except Exception as exc:
+            self._send_json(
+                {"ok": False, "error": f"Session error: {exc}"},
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+            )
+            return
+
+        if state is None:
+            self._send_json(
+                {"ok": False, "error": "Session not found or expired"},
+                HTTPStatus.NOT_FOUND,
+            )
+            return
+
+        status = HTTPStatus.OK if state.get("ok", True) else HTTPStatus.BAD_REQUEST
+        self._send_json(state, status, "no-store")
+
+    def _handle_session_end(self, params: dict) -> None:
+        sid = params.get("session_id")
+        if not isinstance(sid, str) or not sid.strip():
+            self._send_json({"ok": False, "error": "Missing or invalid session_id"}, HTTPStatus.BAD_REQUEST)
+            return
+        closed = SESSION_MANAGER.end(sid)
+        self._send_json({"ok": True, "closed": closed}, HTTPStatus.OK, "no-store")
+
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
-        if parsed.path != "/api/run":
+        valid_post_paths = {
+            "/api/run",
+            "/api/session/start",
+            "/api/session/action",
+            "/api/session/end",
+        }
+        if parsed.path not in valid_post_paths:
             self._send_json({"ok": False, "error": "Not found"}, HTTPStatus.NOT_FOUND)
             return
 
@@ -288,7 +544,14 @@ class STSViewerHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": False, "error": f"Invalid JSON body: {exc}"}, HTTPStatus.BAD_REQUEST)
                 return
 
-        self._handle_run(params)
+        if parsed.path == "/api/run":
+            self._handle_run(params)
+        elif parsed.path == "/api/session/start":
+            self._handle_session_start(params)
+        elif parsed.path == "/api/session/action":
+            self._handle_session_action(params)
+        elif parsed.path == "/api/session/end":
+            self._handle_session_end(params)
 
 
 class ReusableThreadingHTTPServer(ThreadingHTTPServer):
@@ -315,6 +578,7 @@ def main() -> int:
     except KeyboardInterrupt:
         print("\nShutting down server...", flush=True)
     finally:
+        SESSION_MANAGER.close_all()
         server.server_close()
     return 0
 

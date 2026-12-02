@@ -13,6 +13,8 @@ import {
 import { renderSpireMap } from "./map_view.js";
 import { BattleView, createCardElement } from "./battle_view.js";
 import { clearFx } from "./fx.js";
+import { GameClient } from "./game_client.js";
+import { renderInteractiveRoom } from "./room_interactive.js";
 import {
   initTheme,
   getTheme,
@@ -67,6 +69,10 @@ const BASE_EVENT_DELAY_MS = {
   battle_end: 1100,
   run_end: 0,
 };
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -138,7 +144,11 @@ function formatEventCaption(ev) {
 
 class SpireViewerApp {
   constructor() {
+    this.client = new GameClient();
     this.manifestMap = new Map();
+    this.mode = "watch"; // "watch" | "play"
+
+    // Watch (Emulation) state
     this.trace = null;
     this.derivedStates = [];
     this.currentIdx = -1;
@@ -148,6 +158,15 @@ class SpireViewerApp {
     this.runGeneration = 0;
     this.fetchAbort = null;
     this.lastRunConfig = { seed: "", ascension: 0, agent: "simple", sims: 200 };
+
+    // Interactive Play state
+    this.playSessionId = null;
+    this.playState = null;
+    this.playBusy = false;
+    this.playSelectedCardIdx = null;
+    this.playSelectedPotion = null;
+    this.playLogEvents = [];
+    this.activePileKind = "deck";
 
     // DOM refs
     this.els = {
@@ -192,6 +211,8 @@ class SpireViewerApp {
       inputSims: document.getElementById("input-sims"),
       fieldSims: document.getElementById("field-sims"),
       btnRandomSeed: document.getElementById("btn-random-seed"),
+      btnPlayRun: document.getElementById("btn-play-run"),
+      btnPlayLabel: document.getElementById("btn-play-label"),
       btnStartRun: document.getElementById("btn-start-run"),
       btnStartLabel: document.getElementById("btn-start-label"),
       btnCancelLaunch: document.getElementById("btn-cancel-launch"),
@@ -208,6 +229,7 @@ class SpireViewerApp {
       endInputSeed: document.getElementById("end-input-seed"),
       endInputAscension: document.getElementById("end-input-ascension"),
       endInputAgent: document.getElementById("end-input-agent"),
+      btnEndPlayRun: document.getElementById("btn-end-play-run"),
       btnEndNewRun: document.getElementById("btn-end-new-run"),
       btnEndReplay: document.getElementById("btn-end-replay"),
       btnEndInspect: document.getElementById("btn-end-inspect"),
@@ -220,6 +242,10 @@ class SpireViewerApp {
       logDrawer: document.getElementById("log-drawer"),
       btnCloseLog: document.getElementById("btn-close-log"),
       logList: document.getElementById("log-list"),
+
+      pbWatchControls: document.getElementById("pb-watch-controls"),
+      playStatusBar: document.getElementById("play-status-bar"),
+      playStatusText: document.getElementById("play-status-text"),
 
       btnPbRestart: document.getElementById("btn-pb-restart"),
       btnPbPrev: document.getElementById("btn-pb-prev"),
@@ -245,7 +271,7 @@ class SpireViewerApp {
 
     this.battleView = new BattleView(this.els.viewBattle, {
       manifestMap: this.manifestMap,
-      onInspectPile: () => this.openDeckModal(),
+      onInspectPile: (kind) => this.openDeckModal(kind || "deck"),
     });
   }
 
@@ -318,12 +344,16 @@ class SpireViewerApp {
     if (this.els.btnStartLabel && !this.els.btnStartRun?.disabled) {
       this.els.btnStartLabel.textContent = isSolarpunk ? "Ignite Aether" : "Begin Ascension";
     }
-    if (!this.trace && this.els.pbCaption) {
-      this.els.pbCaption.textContent = isSolarpunk
-        ? "Ready — click Ignite Aether to start a run"
-        : "Ready — click Begin Ascension to start a run";
+    if (this.els.btnPlayLabel && !this.els.btnPlayRun?.disabled) {
+      this.els.btnPlayLabel.textContent = isSolarpunk ? "☀ Play Alchemist" : "⚔ Play Run";
     }
-    if (!this.trace && this.els.hudActText) {
+    const hasActiveRun = this.mode === "play" ? Boolean(this.playState) : Boolean(this.trace);
+    if (!hasActiveRun && this.els.pbCaption) {
+      this.els.pbCaption.textContent = isSolarpunk
+        ? "Ready — Play Alchemist or click Ignite Aether to watch AI"
+        : "Ready — Play a Run or click Begin Ascension to watch AI";
+    }
+    if (!hasActiveRun && this.els.hudActText) {
       this.els.hudActText.textContent = isSolarpunk
         ? "ACT I · BRASS CITADEL"
         : "ACT I · EXORDIUM";
@@ -334,8 +364,11 @@ class SpireViewerApp {
       const stageHost = document.getElementById("stage-container");
       if (isSolarpunk) {
         const isLaunchVisible = this.els.launchOverlay && !this.els.launchOverlay.classList.contains("hidden");
-        const activeAct = this.trace && this.currentIdx >= 0 ? (this.derivedStates[this.currentIdx]?.act || 1) : 1;
-        setHd2dAct(activeAct, Boolean(isLaunchVisible || !this.trace));
+        const activeAct =
+          this.mode === "play"
+            ? (this.playState?.state?.act || 1)
+            : (this.trace && this.currentIdx >= 0 ? (this.derivedStates[this.currentIdx]?.act || 1) : 1);
+        setHd2dAct(activeAct, Boolean(isLaunchVisible || !hasActiveRun));
         startHd2dAtmosphere(this.els.motesCanvas);
         bindHd2dParallax(stageHost);
       } else {
@@ -350,6 +383,23 @@ class SpireViewerApp {
 
   handleThemeChanged(theme) {
     this.applyThemeUi(theme);
+
+    if (this.mode === "play" && this.playState) {
+      this.battleView.reset();
+      const wasRunEndHidden = this.els.runEndOverlay.classList.contains("hidden");
+      this.renderPlaySnapshot(this.playState);
+      if (!wasRunEndHidden && this.playState.screen === "RUN_END") {
+        this.renderPlayRunEndOverlay(this.playState);
+      }
+      if (!this.els.deckModal.classList.contains("hidden")) {
+        this.openDeckModal(this.activePileKind || "deck");
+      }
+      if (!this.els.mapPeekOverlay.classList.contains("hidden")) {
+        this.openMapPeek();
+      }
+      return;
+    }
+
     if (!this.trace || this.currentIdx < 0) return;
 
     this.battleView.reset();
@@ -374,7 +424,7 @@ class SpireViewerApp {
     }
 
     if (!this.els.deckModal.classList.contains("hidden")) {
-      this.openDeckModal();
+      this.openDeckModal("deck");
     }
     if (!this.els.mapPeekOverlay.classList.contains("hidden")) {
       this.openMapPeek();
@@ -383,9 +433,7 @@ class SpireViewerApp {
 
   async loadManifest() {
     try {
-      const resp = await fetch("/api/manifest");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
+      const data = await this.client.fetchManifest();
       const cards = Array.isArray(data.cards) ? data.cards : [];
       for (const c of cards) {
         if (c.enum_id) {
@@ -405,6 +453,7 @@ class SpireViewerApp {
     const sims = params.get("sims");
     const speed = params.get("speed");
     const autostart = params.get("autostart");
+    const mode = params.get("mode");
 
     if (seed) this.els.inputSeed.value = seed;
     if (asc !== null && !Number.isNaN(Number(asc))) {
@@ -422,13 +471,33 @@ class SpireViewerApp {
     }
 
     if (autostart === "1" || autostart === "true") {
-      this.startNewSimulation({
-        seed: this.els.inputSeed.value.trim(),
-        ascension: Number(this.els.inputAscension.value) || 0,
-        agent: this.els.inputAgent.value || "simple",
-        sims: Number(this.els.inputSims.value) || 200,
-      });
+      if (mode === "play") {
+        this.startPlayRun({
+          seed: this.els.inputSeed.value.trim(),
+          ascension: Number(this.els.inputAscension.value) || 0,
+        });
+      } else {
+        this.startNewSimulation({
+          seed: this.els.inputSeed.value.trim(),
+          ascension: Number(this.els.inputAscension.value) || 0,
+          agent: this.els.inputAgent.value || "simple",
+          sims: Number(this.els.inputSims.value) || 200,
+        });
+      }
     }
+  }
+
+  setMode(mode) {
+    this.mode = mode === "play" ? "play" : "watch";
+    const isPlay = this.mode === "play";
+    if (this.els.pbWatchControls) {
+      this.els.pbWatchControls.classList.toggle("hidden", isPlay);
+    }
+    if (this.els.playStatusBar) {
+      this.els.playStatusBar.classList.toggle("hidden", !isPlay);
+    }
+    document.body.classList.toggle("mode-play", isPlay);
+    document.body.classList.toggle("mode-watch", !isPlay);
   }
 
   bindEvents() {
@@ -462,6 +531,15 @@ class SpireViewerApp {
       this.els.inputSeed.value = String(rnd);
     });
 
+    if (this.els.btnPlayRun) {
+      this.els.btnPlayRun.addEventListener("click", () => {
+        this.startPlayRun({
+          seed: this.els.inputSeed.value.trim(),
+          ascension: Number(this.els.inputAscension.value) || 0,
+        });
+      });
+    }
+
     this.els.launchForm.addEventListener("submit", (e) => {
       e.preventDefault();
       this.startNewSimulation({
@@ -474,20 +552,34 @@ class SpireViewerApp {
 
     this.els.btnCancelLaunch.addEventListener("click", () => {
       this.els.launchOverlay.classList.add("hidden");
-      if (getTheme() === "solarpunk" && this.trace && this.currentIdx >= 0) {
-        setHd2dAct(this.derivedStates[this.currentIdx]?.act || 1, false);
+      if (getTheme() === "solarpunk") {
+        const act =
+          this.mode === "play"
+            ? (this.playState?.state?.act || 1)
+            : (this.trace && this.currentIdx >= 0 ? (this.derivedStates[this.currentIdx]?.act || 1) : 1);
+        setHd2dAct(act, false);
       }
     });
 
     this.els.btnOpenLaunch.addEventListener("click", () => {
       this.pause();
       this.els.runEndOverlay.classList.add("hidden");
-      this.els.btnCancelLaunch.classList.toggle("hidden", !this.trace);
+      const canResume = this.mode === "play" ? Boolean(this.playState) : Boolean(this.trace);
+      this.els.btnCancelLaunch.classList.toggle("hidden", !canResume);
       this.els.launchOverlay.classList.remove("hidden");
       if (getTheme() === "solarpunk") {
         setHd2dAct(1, true);
       }
     });
+
+    if (this.els.btnEndPlayRun) {
+      this.els.btnEndPlayRun.addEventListener("click", () => {
+        this.startPlayRun({
+          seed: this.els.endInputSeed.value.trim(),
+          ascension: Number(this.els.endInputAscension.value) || 0,
+        });
+      });
+    }
 
     this.els.btnEndNewRun.addEventListener("click", () => {
       this.startNewSimulation({
@@ -499,6 +591,16 @@ class SpireViewerApp {
     });
 
     this.els.btnEndReplay.addEventListener("click", () => {
+      if (this.mode === "play" && this.playState) {
+        // Watch AI play the exact seed the user just finished!
+        this.startNewSimulation({
+          seed: String(this.playState.meta?.seed ?? ""),
+          ascension: Number(this.playState.meta?.ascension ?? 0),
+          agent: this.els.endInputAgent.value || "simple",
+          sims: this.lastRunConfig.sims || 200,
+        });
+        return;
+      }
       if (!this.trace) return;
       this.els.runEndOverlay.classList.add("hidden");
       this.jumpToEvent(0, false);
@@ -510,7 +612,7 @@ class SpireViewerApp {
     });
 
     // HUD buttons
-    this.els.btnViewDeck.addEventListener("click", () => this.openDeckModal());
+    this.els.btnViewDeck.addEventListener("click", () => this.openDeckModal("deck"));
     this.els.btnCloseDeck.addEventListener("click", () => this.closeDeckModal());
     this.els.deckModal.addEventListener("click", (e) => {
       if (e.target === this.els.deckModal) this.closeDeckModal();
@@ -524,7 +626,7 @@ class SpireViewerApp {
 
     this.els.btnToggleLog.addEventListener("click", () => {
       const collapsed = this.els.logDrawer.classList.toggle("collapsed");
-      if (!collapsed && this.currentIdx >= 0) {
+      if (!collapsed && this.mode === "watch" && this.currentIdx >= 0) {
         requestAnimationFrame(() => this.scrollActiveLogIntoView(true));
       }
     });
@@ -583,19 +685,77 @@ class SpireViewerApp {
       });
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (both Play Mode and Watch Mode)
     window.addEventListener("keydown", (e) => {
       const tag = (e.target?.tagName || "").toUpperCase();
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
 
       if (e.code === "Escape") {
+        if (this.mode === "play" && (this.playSelectedCardIdx !== null || this.playSelectedPotion !== null)) {
+          this.cancelPlayTargeting();
+          return;
+        }
         this.closeDeckModal();
         this.closeMapPeek();
         return;
       }
 
-      if (!this.trace) return;
       if (!this.els.launchOverlay.classList.contains("hidden")) return;
+
+      if (this.mode === "play") {
+        if (!this.playState) return;
+        if (e.key === "d" || e.key === "D") {
+          this.els.deckModal.classList.contains("hidden")
+            ? this.openDeckModal("deck")
+            : this.closeDeckModal();
+          return;
+        }
+        if (e.key === "m" || e.key === "M") {
+          this.els.mapPeekOverlay.classList.contains("hidden")
+            ? this.openMapPeek()
+            : this.closeMapPeek();
+          return;
+        }
+        if (e.key === "l" || e.key === "L") {
+          this.els.logDrawer.classList.toggle("collapsed");
+          return;
+        }
+        if (
+          !this.playBusy &&
+          this.playState.screen === "BATTLE" &&
+          this.playState.battle &&
+          this.playState.battle.input_state === "PLAYER_NORMAL" &&
+          this.els.deckModal.classList.contains("hidden") &&
+          this.els.mapPeekOverlay.classList.contains("hidden")
+        ) {
+          if (e.key === "e" || e.key === "E") {
+            e.preventDefault();
+            this.dispatchPlayAction({ cmd: "battle_action", bits: this.playState.battle.end_turn_bits });
+            return;
+          }
+          if (/^[0-9]$/.test(e.key)) {
+            const idx = e.key === "0" ? 9 : Number(e.key) - 1;
+            const hand = this.playState.battle.player?.hand || [];
+            const card = hand[idx];
+            if (card && card.playable) {
+              e.preventDefault();
+              if (!card.requires_target && card.action_bits !== undefined) {
+                this.dispatchPlayAction({ cmd: "battle_action", bits: card.action_bits });
+              } else if (card.requires_target) {
+                const targets = card.valid_targets || [];
+                if (this.playSelectedCardIdx === card.hand_idx && targets.length === 1) {
+                  this.dispatchPlayAction({ cmd: "battle_action", bits: targets[0].bits });
+                } else {
+                  this.selectPlayCard(card.hand_idx);
+                }
+              }
+            }
+          }
+        }
+        return;
+      }
+
+      if (!this.trace) return;
 
       if (e.code === "Space") {
         e.preventDefault();
@@ -608,7 +768,7 @@ class SpireViewerApp {
         this.els.btnPbPrev.click();
       } else if (e.key === "d" || e.key === "D") {
         this.els.deckModal.classList.contains("hidden")
-          ? this.openDeckModal()
+          ? this.openDeckModal("deck")
           : this.closeDeckModal();
       } else if (e.key === "m" || e.key === "M") {
         this.els.mapPeekOverlay.classList.contains("hidden")
@@ -627,7 +787,9 @@ class SpireViewerApp {
     window.addEventListener("resize", () => {
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (this.currentIdx >= 0 && this.derivedStates[this.currentIdx]?.inBattle) {
+        if (this.mode === "play" && this.playState?.screen === "BATTLE" && this.playState.battle) {
+          this.battleView.updateHand(this.playState.battle.player?.hand || []);
+        } else if (this.currentIdx >= 0 && this.derivedStates[this.currentIdx]?.inBattle) {
           const hand = this.derivedStates[this.currentIdx].battlePlayer?.hand || [];
           this.battleView.updateHand(hand);
         }
@@ -695,9 +857,24 @@ class SpireViewerApp {
     }
   }
 
+  async closeActivePlaySession() {
+    if (this.playSessionId) {
+      const sid = this.playSessionId;
+      this.playSessionId = null;
+      await this.client.endInteractiveSession(sid);
+    }
+    this.playState = null;
+    this.playBusy = false;
+    this.playSelectedCardIdx = null;
+    this.playSelectedPotion = null;
+    this.playLogEvents = [];
+  }
+
   async startNewSimulation(config) {
     this.pause();
     clearFx();
+    await this.closeActivePlaySession();
+    this.setMode("watch");
     this.runGeneration += 1;
     const myGen = this.runGeneration;
 
@@ -709,35 +886,14 @@ class SpireViewerApp {
     this.lastRunConfig = { ...config };
     this.els.launchError.classList.add("hidden");
     this.els.btnStartRun.disabled = true;
+    if (this.els.btnPlayRun) this.els.btnPlayRun.disabled = true;
     this.els.btnEndNewRun.disabled = true;
     this.els.btnStartLabel.textContent = "Simulating in sts_lightspeed...";
     this.els.pbCaption.textContent = "Running headless sts_lightspeed simulation...";
 
-    const payload = {
-      ascension: Number(config.ascension) || 0,
-      agent: config.agent || "simple",
-    };
-    if (config.seed !== "" && config.seed !== null && config.seed !== undefined) {
-      payload.seed = config.seed;
-    }
-    if (payload.agent === "mcts" && config.sims) {
-      payload.sims = Number(config.sims) || 200;
-    }
-
     try {
-      const resp = await fetch("/api/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: this.fetchAbort.signal,
-      });
-
-      const data = await resp.json();
+      const data = await this.client.runEmulation(config, this.fetchAbort.signal);
       if (myGen !== this.runGeneration) return;
-
-      if (!resp.ok || data.ok === false) {
-        throw new Error(data.error || `Server error (HTTP ${resp.status})`);
-      }
 
       if (!data.events || !Array.isArray(data.events) || data.events.length === 0) {
         throw new Error("Engine returned an empty run trace.");
@@ -768,6 +924,7 @@ class SpireViewerApp {
     } finally {
       if (myGen === this.runGeneration) {
         this.els.btnStartRun.disabled = false;
+        if (this.els.btnPlayRun) this.els.btnPlayRun.disabled = false;
         this.els.btnEndNewRun.disabled = false;
         this.els.btnStartLabel.textContent =
           getTheme() === "solarpunk" ? "Ignite Aether" : "Begin Ascension";
@@ -1448,17 +1605,549 @@ class SpireViewerApp {
     }
     this.els.runEndDeckGrid.appendChild(frag);
 
+    if (this.els.btnEndReplay) {
+      this.els.btnEndReplay.textContent = "↺ Replay This Run";
+    }
     this.els.runEndOverlay.classList.remove("hidden");
   }
 
-  openDeckModal() {
-    if (!this.trace || this.currentIdx < 0) return;
-    const st = this.derivedStates[this.currentIdx];
-    const deck = st?.deck || [];
-    this.els.deckModalTitle.textContent = `Master Deck (${deck.length} Cards)`;
-    this.els.deckModalGrid.innerHTML = "";
+  // ========================================================================
+  // Interactive Play Mode (Decoupled from Watch Emulation)
+  // ========================================================================
+
+  async startPlayRun(config) {
+    this.pause();
+    clearFx();
+    await this.closeActivePlaySession();
+    this.setMode("play");
+    this.runGeneration += 1;
+    const myGen = this.runGeneration;
+
+    this.els.launchError.classList.add("hidden");
+    if (this.els.btnPlayRun) this.els.btnPlayRun.disabled = true;
+    this.els.btnStartRun.disabled = true;
+    if (this.els.btnPlayLabel) this.els.btnPlayLabel.textContent = "Starting Live Engine...";
+
+    try {
+      const snap = await this.client.startInteractiveSession({
+        seed: config.seed,
+        ascension: Number(config.ascension) || 0,
+      });
+      if (myGen !== this.runGeneration) return;
+
+      this.playSessionId = snap.session_id;
+      this.playState = snap;
+      this.playBusy = false;
+      this.playSelectedCardIdx = null;
+      this.playSelectedPotion = null;
+      this.playLogEvents = [];
+      this.els.logList.innerHTML = "";
+      this.battleView.reset();
+
+      // Enable HUD Deck & Map buttons
+      this.els.btnViewDeck.disabled = false;
+      this.els.btnViewMap.disabled = false;
+
+      // Update static meta chips
+      const meta = snap.meta || {};
+      this.els.hudSeedChip.textContent = `SEED ${meta.seed_str || meta.seed || "—"}`;
+      this.els.hudAgentChip.textContent = `A${meta.ascension ?? 0} · 🎮 PLAY`;
+
+      this.els.endInputSeed.value = "";
+      this.els.endInputAscension.value = String(meta.ascension ?? 0);
+
+      this.appendPlayLog(snap.delta_events || []);
+      this.els.launchOverlay.classList.add("hidden");
+      this.els.runEndOverlay.classList.add("hidden");
+      this.renderPlaySnapshot(snap);
+    } catch (err) {
+      this.setMode("watch");
+      this.els.launchError.textContent = `Failed to start Play Run: ${err.message}`;
+      this.els.launchError.classList.remove("hidden");
+      this.els.launchOverlay.classList.remove("hidden");
+      if (getTheme() === "solarpunk") {
+        setHd2dAct(1, true);
+      }
+    } finally {
+      if (myGen === this.runGeneration) {
+        if (this.els.btnPlayRun) this.els.btnPlayRun.disabled = false;
+        this.els.btnStartRun.disabled = false;
+        if (this.els.btnPlayLabel) {
+          this.els.btnPlayLabel.textContent =
+            getTheme() === "solarpunk" ? "☀ Play Alchemist" : "⚔ Play Run";
+        }
+      }
+    }
+  }
+
+  selectPlayCard(handIdx) {
+    if (this.mode !== "play" || this.playBusy || !this.playState) return;
+    this.playSelectedPotion = null;
+    this.playSelectedCardIdx = handIdx;
+    this.renderPlaySnapshot(this.playState);
+  }
+
+  selectPlayPotion(potUi) {
+    if (this.mode !== "play" || this.playBusy || !this.playState) return;
+    this.playSelectedCardIdx = null;
+    this.playSelectedPotion = potUi;
+    this.renderPlaySnapshot(this.playState);
+  }
+
+  cancelPlayTargeting() {
+    if (this.playSelectedCardIdx === null && this.playSelectedPotion === null) return;
+    this.playSelectedCardIdx = null;
+    this.playSelectedPotion = null;
+    if (this.playState) {
+      this.renderPlaySnapshot(this.playState);
+    }
+  }
+
+  appendPlayLog(deltaEvents) {
+    if (!Array.isArray(deltaEvents) || deltaEvents.length === 0) return;
+    const frag = document.createDocumentFragment();
+    for (const ev of deltaEvents) {
+      const idx = this.playLogEvents.length;
+      this.playLogEvents.push(ev);
+      const item = document.createElement("div");
+      item.className = `log-entry kind-${ev.type}`;
+      item.innerHTML = `
+        <span class="log-idx">#${idx + 1}</span>
+        <span class="log-type-dot" aria-hidden="true"></span>
+        <span>${escapeHtml(formatEventCaption(ev))}</span>
+      `;
+      frag.appendChild(item);
+    }
+    this.els.logList.appendChild(frag);
+    if (!this.els.logDrawer.classList.contains("collapsed") && this.els.logList.lastElementChild) {
+      this.els.logList.lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  async dispatchPlayAction(cmdPayload) {
+    if (this.mode !== "play" || !this.playSessionId || this.playBusy) return;
+
+    const myGen = this.runGeneration;
+    const prevSnap = this.playState;
+    const prevMonsters = prevSnap?.battle?.monsters || [];
+    this.playBusy = true;
+    this.playSelectedCardIdx = null;
+    this.playSelectedPotion = null;
+    if (prevSnap) {
+      this.renderPlaySnapshot(prevSnap);
+    }
+
+    try {
+      const nextSnap = await this.client.sendInteractiveAction(this.playSessionId, cmdPayload);
+      if (myGen !== this.runGeneration) return;
+
+      const deltas = Array.isArray(nextSnap.delta_events) ? nextSnap.delta_events : [];
+      this.appendPlayLog(deltas);
+
+      await this.animatePlayDeltaEvents(deltas, prevSnap, nextSnap, prevMonsters, myGen);
+      if (myGen !== this.runGeneration) return;
+
+      this.playState = nextSnap;
+      this.playBusy = false;
+      this.renderPlaySnapshot(nextSnap);
+
+      if (nextSnap.screen === "RUN_END") {
+        this.renderPlayRunEndOverlay(nextSnap);
+      }
+    } catch (err) {
+      if (myGen !== this.runGeneration) return;
+      this.playBusy = false;
+      if (this.els.playStatusText) {
+        this.els.playStatusText.textContent = `Action error: ${err.message}`;
+      }
+      if (this.playState) {
+        this.renderPlaySnapshot(this.playState);
+      }
+    }
+  }
+
+  async animatePlayDeltaEvents(deltas, prevSnap, nextSnap, prevMonsters, myGen) {
+    if (!Array.isArray(deltas) || deltas.length === 0) return;
+
+    let rollingMonsters = prevMonsters;
+    let firstMonsterTurn = true;
+    const act = nextSnap.state?.act || prevSnap?.state?.act || 1;
+    const floor = nextSnap.state?.floor ?? prevSnap?.state?.floor ?? 1;
+
+    for (const ev of deltas) {
+      if (myGen !== this.runGeneration) return;
+
+      if (ev.type === "battle_start") {
+        this.battleView.enemySignature = "";
+        this.showView("battle");
+        this.battleView.renderState({
+          act: ev.act ?? act,
+          floor: ev.floor ?? floor,
+          encounterName: ev.encounter_name || ev.encounter || "Combat",
+          turn: 1,
+          player: ev.player,
+          monsters: ev.monsters || [],
+          interactive: true,
+          busy: true,
+        });
+        rollingMonsters = ev.monsters || [];
+      } else if (ev.type === "card_play") {
+        this.showView("battle");
+        this.battleView.renderState({
+          act: ev.act ?? act,
+          floor: ev.floor ?? floor,
+          encounterName: prevSnap?.battle?.encounter_name || nextSnap?.battle?.encounter_name || "Combat",
+          turn: ev.turn || 1,
+          player: ev.player,
+          monsters: ev.monsters || [],
+          interactive: true,
+          busy: true,
+        });
+        this.battleView.playCardPlayFx(ev, rollingMonsters, 1.15);
+        rollingMonsters = ev.monsters || [];
+        // Pause briefly if enemy turns or battle_end follow
+        const hasFollowUp = deltas.some((d) => d.type === "monster_turn" || d.type === "battle_end");
+        if (hasFollowUp) {
+          await sleep(420);
+        }
+      } else if (ev.type === "potion_use") {
+        this.showView("battle");
+        this.battleView.renderState({
+          act: ev.act ?? act,
+          floor: ev.floor ?? floor,
+          encounterName: prevSnap?.battle?.encounter_name || nextSnap?.battle?.encounter_name || "Combat",
+          turn: ev.turn || 1,
+          player: ev.player,
+          monsters: ev.monsters || [],
+          interactive: true,
+          busy: true,
+        });
+        this.battleView.playPotionUseFx(ev, rollingMonsters, 1.15);
+        rollingMonsters = ev.monsters || [];
+        if (deltas.some((d) => d.type === "battle_end")) {
+          await sleep(420);
+        }
+      } else if (ev.type === "monster_turn") {
+        this.showView("battle");
+        if (this.els.playStatusText) {
+          this.els.playStatusText.textContent = formatEventCaption(ev);
+        }
+        this.battleView.renderState({
+          act: ev.act ?? act,
+          floor: ev.floor ?? floor,
+          encounterName: prevSnap?.battle?.encounter_name || nextSnap?.battle?.encounter_name || "Combat",
+          turn: ev.turn || 1,
+          player: ev.player,
+          monsters: ev.monsters || [],
+          interactive: true,
+          busy: true,
+        });
+        this.battleView.playMonsterTurnFx(ev, firstMonsterTurn, 1.1);
+        firstMonsterTurn = false;
+        rollingMonsters = ev.monsters || [];
+        await sleep(520);
+      } else if (ev.type === "turn_start") {
+        if (nextSnap.screen === "BATTLE" && nextSnap.battle) {
+          this.showView("battle");
+          this.battleView.playTurnStartFx(ev, 1.15);
+        }
+      } else if (ev.type === "battle_end") {
+        if (this.els.playStatusText) {
+          this.els.playStatusText.textContent = formatEventCaption(ev);
+        }
+        await sleep(360);
+      }
+    }
+  }
+
+  getPlayMapForAct(act) {
+    const maps = this.playState?.maps;
+    if (!Array.isArray(maps) || maps.length === 0) return null;
+    return maps.find((m) => Number(m.act) === Number(act)) || maps[maps.length - 1] || null;
+  }
+
+  renderPlayPotions(snap) {
+    const st = snap.state || {};
+    const cap = Math.max(1, Number(st.potion_capacity ?? 3));
+    const inBattle = snap.screen === "BATTLE" && Boolean(snap.battle);
+    const battlePotions = inBattle ? (snap.battle.potions_ui || []) : null;
+    const outPotionsMap = new Map((st.potions || []).map((p) => [Number(p.slot ?? 0), p]));
+
+    this.els.hudPotions.innerHTML = "";
+    for (let s = 0; s < cap; s++) {
+      const pot = inBattle
+        ? (battlePotions.find((p) => Number(p.slot) === s && !p.empty) || null)
+        : (outPotionsMap.get(s) || null);
+
+      if (!pot) {
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "potion-slot empty";
+        emptyEl.title = "Empty Potion Slot";
+        this.els.hudPotions.appendChild(emptyEl);
+        continue;
+      }
+
+      const usable = inBattle ? Boolean(pot.usable) : Boolean(pot.usable_out_of_combat);
+      const discardable = inBattle ? (snap.battle.input_state === "PLAYER_NORMAL") : Boolean(pot.discardable);
+      const isSelected = Boolean(this.playSelectedPotion && this.playSelectedPotion.slot === s);
+
+      const slotEl = document.createElement("div");
+      slotEl.className = `potion-slot filled is-play-potion${usable ? " is-usable" : ""}${isSelected ? " is-selected" : ""}`;
+      slotEl.dataset.tooltipTitle = pot.name || pot.id;
+      slotEl.dataset.tooltipBody = inBattle
+        ? (usable
+            ? `${pot.requires_target ? "Click to choose target" : "Click to drink"} · Right-click or × to discard`
+            : "Passive / unusable now · Right-click or × to discard")
+        : (usable
+            ? "Click to drink out of combat · Right-click or × to discard"
+            : "Usable in combat · Right-click or × to discard");
+
+      slotEl.innerHTML = getPotionSvg(pot.id, pot.name);
+
+      if (usable && !this.playBusy) {
+        slotEl.addEventListener("click", (e) => {
+          if (e.target.closest(".potion-discard-x")) return;
+          if (inBattle) {
+            if (!pot.requires_target) {
+              this.dispatchPlayAction({ cmd: "battle_action", bits: pot.action_bits });
+            } else if (isSelected) {
+              this.cancelPlayTargeting();
+            } else {
+              this.selectPlayPotion(pot);
+            }
+          } else {
+            this.dispatchPlayAction({ cmd: "drink_potion", slot: s });
+          }
+        });
+      }
+
+      if (discardable && !this.playBusy) {
+        const xBtn = document.createElement("button");
+        xBtn.type = "button";
+        xBtn.className = "potion-discard-x";
+        xBtn.title = `Discard ${pot.name || "Potion"}`;
+        xBtn.textContent = "×";
+        xBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (inBattle) {
+            this.dispatchPlayAction({ cmd: "battle_action", bits: pot.discard_bits });
+          } else {
+            this.dispatchPlayAction({ cmd: "discard_potion", slot: s });
+          }
+        });
+        slotEl.appendChild(xBtn);
+
+        slotEl.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          if (inBattle) {
+            this.dispatchPlayAction({ cmd: "battle_action", bits: pot.discard_bits });
+          } else {
+            this.dispatchPlayAction({ cmd: "discard_potion", slot: s });
+          }
+        });
+      }
+
+      this.els.hudPotions.appendChild(slotEl);
+    }
+  }
+
+  renderPlaySnapshot(snap) {
+    if (!snap) return;
+    const st = snap.state || {};
+    const hudState = {
+      act: st.act || 1,
+      floor: st.floor ?? 0,
+      room: snap.screen === "RUN_END" ? (snap.meta?.outcome || "DONE") : (st.room || snap.screen),
+      hp: st.hp ?? 0,
+      maxHp: st.max_hp ?? 80,
+      gold: st.gold ?? 0,
+      potionCapacity: st.potion_capacity ?? 3,
+      deck: st.deck || [],
+      relics: st.relics || [],
+      potions: st.potions || [],
+    };
+    this.renderHud(hudState);
+    this.renderPlayPotions(snap);
+
+    const setStatus = (txt) => {
+      if (this.els.playStatusText) this.els.playStatusText.textContent = txt;
+    };
+
+    if (snap.screen === "BATTLE" && snap.battle) {
+      this.showView("battle");
+      const b = snap.battle;
+      this.battleView.renderState({
+        act: st.act || 1,
+        floor: st.floor ?? 1,
+        encounterName: b.encounter_name || b.encounter || "Combat",
+        turn: b.turn || 1,
+        player: b.player,
+        monsters: b.monsters || [],
+        interactive: true,
+        busy: this.playBusy,
+        selectedCardIdx: this.playSelectedCardIdx,
+        selectedPotion: this.playSelectedPotion,
+        cardSelect: b.card_select || null,
+        endTurnBits: b.end_turn_bits,
+        callbacks: {
+          onBattleAction: (bits) => this.dispatchPlayAction({ cmd: "battle_action", bits }),
+          onBattleMultiSelect: (indices) => this.dispatchPlayAction({ cmd: "battle_multi_select", indices }),
+          onSelectCard: (handIdx) => this.selectPlayCard(handIdx),
+          onCancelTarget: () => this.cancelPlayTargeting(),
+          onEndTurn: () => this.dispatchPlayAction({ cmd: "battle_action", bits: b.end_turn_bits }),
+        },
+      });
+      if (this.playBusy) {
+        setStatus("Resolving combat action...");
+      } else if (b.card_select) {
+        setStatus(b.card_select.prompt || "Choose a card to continue");
+      } else if (this.playSelectedCardIdx !== null || this.playSelectedPotion !== null) {
+        setStatus("Targeting — click a glowing enemy, or press Esc / Right-click to cancel");
+      } else {
+        setStatus(`Turn ${b.turn || 1} vs ${b.encounter_name || "Enemy"} — Energy ${b.player?.energy ?? 0}/${b.player?.max_energy ?? 3}`);
+      }
+      return;
+    }
+
+    if (snap.screen === "MAP_SCREEN") {
+      this.showView("map");
+      const mapData = this.getPlayMapForAct(st.act || 1);
+      renderSpireMap(this.els.viewMap, {
+        mapData,
+        act: st.act || 1,
+        visitedCoords: st.visited_coords || [],
+        currentCoord: st.current_coord || null,
+        prevCoord: st.prev_coord || null,
+        showLegend: true,
+        selectableNodes: this.playBusy ? [] : (snap.room_ui?.selectable_nodes || []),
+        onSelectNode: (node) => {
+          if (!this.playBusy) {
+            this.dispatchPlayAction({ cmd: "game_action", bits: node.bits });
+          }
+        },
+      });
+      setStatus(`Act ${st.act || 1} Spire Map — Click a glowing node to choose your path`);
+      return;
+    }
+
+    if (snap.screen === "RUN_END") {
+      setStatus(`Run Complete — ${snap.meta?.outcome || "FINISHED"} on Act ${snap.meta?.final_act ?? st.act} Floor ${snap.meta?.final_floor ?? st.floor}`);
+      return;
+    }
+
+    if (snap.room_ui) {
+      this.showView("room");
+      renderInteractiveRoom(this.els.viewRoom, {
+        roomUi: snap.room_ui,
+        state: st,
+        manifestMap: this.manifestMap,
+        busy: this.playBusy,
+        onGameAction: (bits) => this.dispatchPlayAction({ cmd: "game_action", bits }),
+        onMatchKeep: (idx1, idx2) => this.dispatchPlayAction({ cmd: "match_keep", idx1, idx2 }),
+      });
+      setStatus(`${snap.room_ui.title || snap.screen} — Make your choice`);
+    }
+  }
+
+  renderPlayRunEndOverlay(snap) {
+    const meta = snap.meta || {};
+    const st = snap.state || {};
+    const themeMeta = getThemeMeta();
+    const actTitles = getTheme() === "solarpunk" ? SOLARPUNK_ACT_TITLES : ACT_TITLES;
+    const isVictory = String(meta.outcome || "").toUpperCase() === "VICTORY";
+    const fAct = meta.final_act ?? st.act;
+    const fFloor = meta.final_floor ?? st.floor;
+
+    this.els.runEndBanner.classList.toggle("is-victory", isVictory);
+    this.els.runEndKicker.textContent = "INTERACTIVE RUN COMPLETE";
+    this.els.runEndTitle.textContent = isVictory ? "VICTORY" : "DEFEAT";
+    this.els.runEndSubtitle.textContent = isVictory
+      ? `You conquered the Spire as ${themeMeta.heroDisplay} on Act ${fAct} · Floor ${fFloor}!`
+      : `Your ${themeMeta.heroDisplay} fell on Act ${fAct} (${actTitles[fAct] || ""}) · Floor ${fFloor}.`;
+
+    const stats = [
+      { label: "Seed", value: meta.seed_str || meta.seed || "—" },
+      { label: "Ascension", value: `A${meta.ascension ?? 0}` },
+      { label: "Mode", value: "Player (Interactive)" },
+      { label: "Act / Floor", value: `Act ${fAct} · F${fFloor}` },
+      { label: "Total Turns", value: String(meta.total_turns ?? 0) },
+      { label: "Cards Played", value: String(meta.total_cards_played ?? 0) },
+      { label: "Final HP", value: `${st.hp ?? 0} / ${st.max_hp ?? 80}` },
+      { label: "Final Gold", value: `${st.gold ?? 0}g` },
+    ];
+
+    this.els.runEndStats.innerHTML = stats
+      .map(
+        (s) => `
+          <div class="stat-tile">
+            <span class="stat-tile-label">${escapeHtml(s.label)}</span>
+            <span class="stat-tile-value">${escapeHtml(s.value)}</span>
+          </div>
+        `
+      )
+      .join("");
+
+    const relics = st.relics || [];
+    this.els.runEndRelics.innerHTML = relics.length
+      ? relics
+          .map(
+            (r) => `
+              <span class="end-relic-pill">
+                ${getRelicSvg(r.id, r.name)}
+                <span>${escapeHtml(r.name || r.id)}</span>
+              </span>
+            `
+          )
+          .join("")
+      : `<span class="meta-chip">None</span>`;
+
+    const deck = st.deck || [];
+    this.els.runEndDeckCount.textContent = String(deck.length);
+    this.els.runEndDeckGrid.innerHTML = "";
     const frag = document.createDocumentFragment();
     for (const card of deck) {
+      frag.appendChild(createCardElement(card, this.manifestMap));
+    }
+    this.els.runEndDeckGrid.appendChild(frag);
+
+    if (this.els.btnEndReplay) {
+      this.els.btnEndReplay.textContent = "🤖 Watch AI on Same Seed";
+    }
+    this.els.runEndOverlay.classList.remove("hidden");
+  }
+
+  openDeckModal(pileKind = "deck") {
+    this.activePileKind = pileKind;
+    let cards = [];
+    let title = "Master Deck";
+
+    if (this.mode === "play") {
+      if (!this.playState) return;
+      const b = this.playState.battle;
+      if (pileKind === "draw" && b && Array.isArray(b.draw_pile)) {
+        cards = b.draw_pile;
+        title = "Draw Pile";
+      } else if (pileKind === "discard" && b && Array.isArray(b.discard_pile)) {
+        cards = b.discard_pile;
+        title = "Discard Pile";
+      } else if (pileKind === "exhaust" && b && Array.isArray(b.exhaust_pile)) {
+        cards = b.exhaust_pile;
+        title = "Exhaust Pile";
+      } else {
+        cards = this.playState.state?.deck || [];
+        title = "Master Deck";
+      }
+    } else {
+      if (!this.trace || this.currentIdx < 0) return;
+      const st = this.derivedStates[this.currentIdx];
+      cards = st?.deck || [];
+      title = "Master Deck";
+    }
+
+    this.els.deckModalTitle.textContent = `${title} (${cards.length} Cards)`;
+    this.els.deckModalGrid.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    for (const card of cards) {
       frag.appendChild(createCardElement(card, this.manifestMap));
     }
     this.els.deckModalGrid.appendChild(frag);
@@ -1470,16 +2159,34 @@ class SpireViewerApp {
   }
 
   openMapPeek() {
-    if (!this.trace || this.currentIdx < 0) return;
-    const st = this.derivedStates[this.currentIdx];
-    const mapData = this.getMapForAct(st.act);
+    let act = 1;
+    let mapData = null;
+    let visitedCoords = [];
+    let currentCoord = null;
+
+    if (this.mode === "play") {
+      if (!this.playState) return;
+      const st = this.playState.state || {};
+      act = st.act || 1;
+      mapData = this.getPlayMapForAct(act);
+      visitedCoords = st.visited_coords || [];
+      currentCoord = st.current_coord || null;
+    } else {
+      if (!this.trace || this.currentIdx < 0) return;
+      const st = this.derivedStates[this.currentIdx];
+      act = st.act;
+      mapData = this.getMapForAct(act);
+      visitedCoords = st.visitedCoords;
+      currentCoord = st.currentCoord;
+    }
+
     const actTitles = getTheme() === "solarpunk" ? SOLARPUNK_ACT_TITLES : ACT_TITLES;
-    this.els.mapPeekTitle.textContent = `Act ${ACT_ROMAN[st.act] || st.act} — ${actTitles[st.act] || "Spire"} Map (Boss: ${mapData?.boss_name || "Unknown"})`;
+    this.els.mapPeekTitle.textContent = `Act ${ACT_ROMAN[act] || act} — ${actTitles[act] || "Spire"} Map (Boss: ${mapData?.boss_name || "Unknown"})`;
     renderSpireMap(this.els.mapPeekBody, {
       mapData,
-      act: st.act,
-      visitedCoords: st.visitedCoords,
-      currentCoord: st.currentCoord,
+      act,
+      visitedCoords,
+      currentCoord,
       prevCoord: null,
       showLegend: true,
       isPeek: true,

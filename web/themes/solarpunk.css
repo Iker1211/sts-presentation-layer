@@ -901,3 +901,68 @@
     font-size: 9.5px;
   }
 }
+
+/* ==========================================================================
+   Solarpunk HD-2D Overrides — Interactive Play Mode
+   ========================================================================== */
+:root[data-theme="solarpunk"] .btn-primary-play {
+  border-radius: 0;
+  border: 2px solid #b9f2a6;
+  background: linear-gradient(180deg, #1b6b57 0%, #0f3f36 100%);
+  color: #f6f2dc;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10.5px;
+  box-shadow: 0 3px 0 #071916, 0 0 18px rgba(132, 232, 168, 0.35);
+}
+
+:root[data-theme="solarpunk"] .btn-end-turn {
+  border-radius: 0;
+  border: 2px solid #efbf4c;
+  background: linear-gradient(180deg, #9b5a14 0%, #582d0b 100%);
+  color: #fff6d4;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9.5px;
+  box-shadow: 0 3px 0 #1f0e05;
+}
+
+:root[data-theme="solarpunk"] .play-mode-pill,
+:root[data-theme="solarpunk"] .room-player-badge {
+  border-radius: 0;
+  border: 2px solid #84e8a8;
+  background: #103730;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+}
+
+:root[data-theme="solarpunk"] .hand-fan .spire-card.is-playable {
+  filter: drop-shadow(0 0 8px rgba(132, 232, 168, 0.55));
+}
+
+:root[data-theme="solarpunk"] .hand-fan .spire-card.is-selected-card {
+  filter: drop-shadow(0 0 14px rgba(239, 191, 76, 0.9));
+}
+
+:root[data-theme="solarpunk"] .enemy-target-reticle,
+:root[data-theme="solarpunk"] .target-hint-banner {
+  border-radius: 0;
+  border: 2px solid #efbf4c;
+  background: rgba(16, 39, 48, 0.94);
+  font-family: "Silkscreen", monospace;
+}
+
+:root[data-theme="solarpunk"] .interactive-choice-btn,
+:root[data-theme="solarpunk"] .rest-option-btn,
+:root[data-theme="solarpunk"] .reward-pill-btn,
+:root[data-theme="solarpunk"] .battle-card-select-panel {
+  border-radius: 0;
+  border: 2px solid rgba(239, 191, 76, 0.65);
+  background: rgba(12, 28, 34, 0.92);
+}
+
+:root[data-theme="solarpunk"] .interactive-choice-btn:hover:not(:disabled),
+:root[data-theme="solarpunk"] .rest-option-btn:hover:not(:disabled),
+:root[data-theme="solarpunk"] .reward-pill-btn:hover:not(:disabled) {
+  border-color: #b9f2a6;
+  background: rgba(24, 58, 64, 0.96);
+}
+
